@@ -2,9 +2,20 @@
 
 Date du contrôle : 31 décembre 2026.
 
+## Prototype du nouveau site web
+
+- Socle local créé avec `index.html`, `assets/styles.css`, `assets/site-core.js` et `assets/home-v3.js`, sans modifier `assets/quiz-bts.js`. Le quiz conserve le SHA-256 `6c3a858dc3bf80e51a31e66379d219bf24d83739cd7e7a0652c56fd152b86237`.
+- Fonctions réalisées : accueil responsive, 3 parcours, 25 chapitres, 250 QCM, recherche locale insensible aux accents, lecteur avec correction et règle, scores dans le stockage local, export et import `.cahier`, effacement des traces.
+- Protection des données : polices système, aucune URL tierce, aucun appel `fetch` ou `XMLHttpRequest`, aucun compte ou traceur, politique de sécurité de contenu avec `connect-src 'none'`.
+- Contrôles réussis : 11 syntaxes JavaScript, 8 tests existants, 9 tests du site, références HTML et ancres valides, socle hors banque et tests limité à moins de 60 000 octets.
+- Smoke test HTTP sur `127.0.0.1` : les 5 ressources testées répondent HTTP 200 et la banque servie est identique au fichier local. Ce contrôle ne remplace pas un test dans un navigateur.
+- Audit de production sur 8 fichiers et 250 QCM : 30 alertes `qcm-length-bias` déjà documentées, 0 erreur et aucune nouvelle alerte sur les fichiers du site.
+- Un aperçu React interactif utilisant la même banque a été créé pour la revue visuelle et fonctionnelle.
+- Limites : aucun test dans un navigateur réel, sur iPhone, iPad ou TBI, et aucune recette Wix. Ce prototype ne vaut ni validation pédagogique ni autorisation d’usage élève ou de publication Wix. Les 18 corrections récentes et le signalement de la ligne 162 restent à arbitrer.
+
 ## Contrôles réussis
 
-- Syntaxe JavaScript validée avec `node --check` pour les huit fichiers du paquet, scripts, tests et fixtures compris.
+- Syntaxe JavaScript validée avec `node --check` pour les onze fichiers du paquet, scripts, tests et fixtures compris.
 - Banque BTS : 3 cours, 25 chapitres et 250 QCM.
 - Répartition : 120 QCM CEJM, 80 QCM NDRC et 50 QCM SAM.
 - Dix questions par chapitre.
@@ -12,7 +23,7 @@ Date du contrôle : 31 décembre 2026.
 - Index de bonne réponse compris entre 0 et 3.
 - Explication `rule` présente pour chaque question.
 - Aucune question dupliquée détectée après normalisation des énoncés.
-- Aucun e-mail, identifiant personnel, nom d’établissement, jeton ou clé privée détecté lors du balayage des quatre fichiers.
+- Aucun e-mail, identifiant personnel, nom d’établissement, jeton ou clé privée détecté lors du balayage des huit fichiers de production.
 
 ## Point pédagogique à traiter
 

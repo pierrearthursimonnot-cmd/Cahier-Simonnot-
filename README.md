@@ -20,7 +20,7 @@ Dépôt public contenant les fichiers du portail pédagogique validés technique
 
 Ce dépôt contient un prototype technique, pas le site final. Les documents encore marqués comme brouillons en attente de validation, les notebooks non validés, les doublons d’archives et le code miroir contenant des URLs fictives ont été exclus.
 
-La validation effectuée est technique. Elle ne remplace ni une revue pédagogique, ni une recette dans Wix, ni des tests sur iPhone, iPad et TBI. Les 18 corrections récentes et le signalement de la ligne 162 restent à arbitrer avant usage élève ou publication Wix.
+La validation effectuée est technique. Elle ne remplace ni une revue pédagogique, ni une recette dans Wix, ni des tests sur iPhone, iPad et TBI. Les 24 corrections récentes et les signalements des lignes 162, 213 et 244 restent à arbitrer avant usage élève ou publication Wix.
 
 ## Lancer le prototype en local
 

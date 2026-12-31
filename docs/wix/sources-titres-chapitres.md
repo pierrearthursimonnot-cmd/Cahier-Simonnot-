@@ -70,6 +70,40 @@ Après autorisation X07 du 31 décembre 2026, l'extraction a été poussée jusq
 
 Conséquence : produire `assets/chapter-titles.js` exigerait d'apparier chaque `chNN` à un intitulé, c'est-à-dire un arbitrage pédagogique du même type que X06, hors de portée d'une session sans décision. Options à trancher par le pilote : arbitrer la correspondance chapitre par chapitre depuis les documents sources, aligner la banque sur l'ordre d'une des séries observées, ou maintenir « Chapitre NN ». Le présent inventaire et le tableau de bord restent la preuve d'exécution de la partie lecture seule du lot J.
 
+## Aide à l'arbitrage — constats observés, propositions non appliquées
+
+Tableau soumis à l'arbitrage du pilote. Colonne « énoncés » : extraits verbatim des deux premières questions de chaque chapitre de `assets/quiz-bts.js` (source dépôt). Colonne « candidats » : intitulés observés ci-dessus (source Drive) qui pourraient correspondre, avec le signe `?` quand la correspondance n'est pas certaine et « aucun » quand aucun intitulé observé ne couvre le thème. Rien de tout cela n'est appliqué : pas de `chapter-titles.js`, pas de fiche régénérée.
+
+| Banque | Énoncés (extraits, `assets/quiz-bts.js`) | Candidats (source Drive) |
+| --- | --- | --- |
+| cejm ch01 | Drucker, finalité première de l'entreprise ; parties prenantes (Freeman) | Intitulé 1 ? ; intitulé 4 ? (finalités, parties prenantes) |
+| cejm ch02 | Article 1112 du Code civil ; rupture fautive des négociations précontractuelles | Intitulé 3 ? (relations contractuelles) — décalé d'un rang |
+| cejm ch03 | GES sans compensation ; bien public pur | Intitulé 2 ? (marchés et mécanismes concurrentiels) |
+| cejm ch04 | Mécanismes de coordination de Mintzberg ; configurations organisationnelles | Intitulé 12 ? (management opérationnel) |
+| cejm ch05 | Responsabilité civile contractuelle ; article 1242 alinéa 5 | Intitulé 11 ? (responsabilité civile et pénale) |
+| cejm ch06 | Effet de réseau (Metcalfe) ; désintermédiation | Aucun : l'économie numérique n'apparaît pas dans les intitulés observés |
+| cejm ch07 | Salaire d'équilibre néoclassique ; chômage structurel | Intitulé 2 ou 6 ? (marchés ; politiques conjoncturelles) |
+| cejm ch08 | GEPP ; facteurs moteurs de Herzberg | Intitulé 12 ? (organisation des ressources humaines) |
+| cejm ch09 | Évolution du contrat de travail ; refus de changement | Aucun : le droit du travail n'apparaît pas dans les intitulés observés |
+| cejm ch10 | FRNG par analyse fonctionnelle ; égalité trésorerie | Intitulé 13 ? (financement de l'exploitation et des investissements) |
+| cejm ch11 | Innovation de produit (Schumpeter) ; délivrance des brevets | Intitulé 6 ? (politiques structurelles) |
+| cejm ch12 | SWOT ; domination par les coûts (Porter) | Aucun net : ni la stratégie (SWOT, Porter) ni l'intitulé 8 ne se recouvrent clairement |
+| ndrc ch01 | Distribution continue ; ATAWADAC | Série B, intitulé 1 ? (écosystème digital, parcours omnicanal) |
+| ndrc ch02 | CMS headless ; CMS e-commerce open-source | Série B, intitulé 3 ? (CMS WordPress/PrestaShop) ; série A, module 1 ? (architecture WordPress) |
+| ndrc ch03 | Trois piliers SEO ; balise title | Série B, intitulé 3 ? ; série A, module 2 ? (SEO) |
+| ndrc ch04 | Quatre phases Inbound Marketing ; buyer persona | Série A, module 2 ? (Inbound) ; série B, intitulé 4 ? (acquisition, prospection) |
+| ndrc ch05 | Zero-party data ; third-party data | Série B, intitulé 6 ? (donnée client, CRM) |
+| ndrc ch06 | Lead nurturing ; hard bounce / soft bounce | Série A, module 3 ? (génération de prospects) ; série B, intitulé 4 ? |
+| ndrc ch07 | Relance téléphonique ; SONCAS | Série B, intitulé 2 ? (relation client à distance) |
+| ndrc ch08 | Équation du CA e-commerce ; taux de rebond | Série B, intitulé 7 ? (webanalyse, KPI) |
+| sam ch01 | Définition AFNOR d'un projet ; triangle d'or | Intitulé ch01 ? (cadrage, QCD, cahier des charges) |
+| sam ch02 | WBS ; jalons (milestones) | Intitulé ch03 ? (WBS, Gantt, PERT) — décalé d'un rang |
+| sam ch03 | Lissage ; nivellement des ressources | Intitulé ch03 ? (planification opérationnelle) — chevauche ch02 |
+| sam ch04 | Écoute active ; assertivité | Aucun : aucun intitulé observé ne couvre la communication professionnelle |
+| sam ch05 | COPIL vs comité de projet ; écart de coût | Intitulé ch04 ? (conduite du projet, suivi et contrôle) |
+
+Constat général qui découle du tableau : même arbitré, le jeu d'intitulés observé ne couvre pas tous les thèmes de la banque (économie numérique, droit du travail, communication professionnelle pour CEJM et SAM). L'option « aligner la banque sur une série » laisserait des chapitres sans intitulé ; il faudrait soit compléter les sources, soit garder « Chapitre NN » pour ces chapitres.
+
 ## Rappel de périmètre
 
 - Aucune écriture pédagogique dans le dépôt : pas de `chapter-titles.js`, pas de fiche régénérée, aucun intitulé importé dans la banque ou `VALIDATION.md`.

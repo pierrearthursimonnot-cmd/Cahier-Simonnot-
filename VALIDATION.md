@@ -38,6 +38,7 @@ Le contenu initial n’a pas été modifié pendant le contrôle. Une permutatio
 - Six autres QCM ont été retravaillés : CRM analytique, CAP, ROAS et ROI, MOE, accompagnement des utilisateurs et communication non verbale. Les questions, index `answer` et règles sont de nouveau conservés. Après validation de la syntaxe et des 8 tests, le rapport compte 100 alertes `qcm-length-bias` et 0 erreur de lecture.
 - Six QCM supplémentaires ont été retravaillés : NPS, RACI C, WBS, jalon, évitement du risque et résistance au changement. Les questions, index `answer` et règles sont conservés. Après validation de la syntaxe et des 8 tests, le rapport compte 94 alertes `qcm-length-bias` et 0 erreur de lecture.
 - Quatre QCM sourcés ont été retravaillés : droit sui generis des bases de données, subordination juridique, Core Web Vitals et ratio LTV/CAC. Les questions et index `answer` sont conservés. Les règles sont précisées et celle du LTV/CAC ne présente plus le seuil de 3:1 comme une garantie de rentabilité. Après validation de la syntaxe et des 8 tests, le rapport compte 90 alertes `qcm-length-bias` et 0 erreur de lecture. Aucune des quatre lignes modifiées n’est signalée.
+- Six QCM supplémentaires ont été retravaillés : ZMOT, up-selling, réassurance sur une fiche produit, calendrier éditorial, lead magnet et date au plus tôt dans un réseau PERT. Les questions, index `answer`, règles et options correctes sont conservés. Les distracteurs sont réécrits pour être plus plausibles et de longueur comparable. La comparaison structurelle confirme exactement six objets modifiés et une répartition des réponses inchangée. Après validation de la syntaxe et des 8 tests, le rapport compte 84 alertes `qcm-length-bias` et 0 erreur de lecture. Aucune des six lignes modifiées n’est signalée.
 - Statut du paquet : instantané technique sans validation pédagogique par l’enseignant et sans publication Wix. Les publications GitHub sont journalisées séparément dans le tableau de suivi.
 
 ### Sources du quatrième lot
@@ -47,12 +48,21 @@ Le contenu initial n’a pas été modifié pendant le contrôle. Une permutatio
 - Core Web Vitals : [web.dev, Web Vitals](https://web.dev/articles/vitals?hl=fr) et [définition des seuils](https://web.dev/articles/defining-core-web-vitals-thresholds?hl=fr).
 - LTV/CAC : [David Skok, modèle de vente reproductible](https://www.forentrepreneurs.com/accelerate-your-startup-develop-a-repeatable-sales-model/), [précautions d’usage du ratio](https://www.forentrepreneurs.com/ltv-cac/) et [Bessemer Venture Partners, Scaling to $100 Million](https://www.bvp.com/atlas/scaling-to-100-million).
 
+### Sources du cinquième lot
+
+- ZMOT : [Think with Google, Why it matters now more than ever](https://www.thinkwithgoogle.com/_qs/documents/2014/zmot-why-it-matters-now-more-than-ever_articles_KjXNzhH.pdf), qui décrit la recherche d’informations en ligne et la décision des consommateurs.
+- Up-selling : [HubSpot, définition et différence avec le cross-selling](https://blog.hubspot.fr/sales/upsell).
+- Réassurance produit : [DGCCRF, règles du e-commerce entre professionnels et consommateurs](https://www.economie.gouv.fr/dgccrf/les-fiches-pratiques/e-commerce-les-regles-entre-professionnels-et-consommateurs), notamment les informations sur la livraison, les frais de retour et la rétractation.
+- Calendrier éditorial : [France Num, outil de planification des contenus](https://www.francenum.gouv.fr/guides-et-conseils/communication-et-publicite/strategie-de-communication/le-calendrier-editorial-un).
+- Lead magnet : [HubSpot, définition et fonctionnement](https://blog.hubspot.fr/marketing/lead-magnet).
+- PERT : [F2School, calcul des dates au plus tôt et au plus tard](https://f2school.com/pert-definition-diagramme-dates-et-marges/), avec la formule `tj = Max(ti + dij)` pour les tâches convergentes.
+
 ## Limites
 
 - Aucun test d’import réel dans Wix n’a été effectué.
 - Aucun test navigateur, iPhone, iPad ou TBI n’a été effectué.
 - Les scripts médias n’ont pas été exécutés avec un véritable `assets/media-bank.js`, car ce fichier validé n’est pas disponible.
-- L’exactitude pédagogique des 250 questions n’a pas été intégralement revérifiée. Les vingt-deux questions des quatre lots correctifs restent à valider par l’enseignant avant utilisation avec les élèves ou publication Wix, malgré les sources consultées pour le quatrième lot.
+- L’exactitude pédagogique des 250 questions n’a pas été intégralement revérifiée. Les vingt-huit questions des cinq lots correctifs restent à valider par l’enseignant avant utilisation avec les élèves ou publication Wix, malgré les sources consultées pour les quatrième et cinquième lots.
 
 ## Fichiers exclus
 

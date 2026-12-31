@@ -37,14 +37,22 @@ Le contenu initial n’a pas été modifié pendant le contrôle. Une permutatio
 - Six QCM prioritaires ont été retravaillés : RFM, objection client, triangle d’or, RACI A, RACI I et modèle de Lewin. Leurs questions, index `answer` et règles pédagogiques sont inchangés. Après validation de la syntaxe et des 8 tests, le rapport compte 106 alertes `qcm-length-bias` et 0 erreur de lecture.
 - Six autres QCM ont été retravaillés : CRM analytique, CAP, ROAS et ROI, MOE, accompagnement des utilisateurs et communication non verbale. Les questions, index `answer` et règles sont de nouveau conservés. Après validation de la syntaxe et des 8 tests, le rapport compte 100 alertes `qcm-length-bias` et 0 erreur de lecture.
 - Six QCM supplémentaires ont été retravaillés : NPS, RACI C, WBS, jalon, évitement du risque et résistance au changement. Les questions, index `answer` et règles sont conservés. Après validation de la syntaxe et des 8 tests, le rapport compte 94 alertes `qcm-length-bias` et 0 erreur de lecture.
-- Statut du paquet : instantané technique sans validation pédagogique des corrections et sans publication Wix. Les publications GitHub sont journalisées séparément dans le tableau de suivi.
+- Quatre QCM sourcés ont été retravaillés : droit sui generis des bases de données, subordination juridique, Core Web Vitals et ratio LTV/CAC. Les questions et index `answer` sont conservés. Les règles sont précisées et celle du LTV/CAC ne présente plus le seuil de 3:1 comme une garantie de rentabilité. Après validation de la syntaxe et des 8 tests, le rapport compte 90 alertes `qcm-length-bias` et 0 erreur de lecture. Aucune des quatre lignes modifiées n’est signalée.
+- Statut du paquet : instantané technique sans validation pédagogique par l’enseignant et sans publication Wix. Les publications GitHub sont journalisées séparément dans le tableau de suivi.
+
+### Sources du quatrième lot
+
+- Bases de données : [Your Europe, protection des bases de données](https://europa.eu/youreurope/business/growing/protecting-intellectual-property/database-protection/index_fr.htm) et [Commission européenne, législation sur les bases de données](https://digital-strategy.ec.europa.eu/fr/policies/protection-databases).
+- Subordination juridique : [Code du travail numérique, contrat de travail](https://code.travail.gouv.fr/fiche-ministere-travail/contrat-de-travail-les-principales-caracteristiques) et [glossaire du lien de subordination](https://code.travail.gouv.fr/glossaire/lien-de-subordination).
+- Core Web Vitals : [web.dev, Web Vitals](https://web.dev/articles/vitals?hl=fr) et [définition des seuils](https://web.dev/articles/defining-core-web-vitals-thresholds?hl=fr).
+- LTV/CAC : [David Skok, modèle de vente reproductible](https://www.forentrepreneurs.com/accelerate-your-startup-develop-a-repeatable-sales-model/), [précautions d’usage du ratio](https://www.forentrepreneurs.com/ltv-cac/) et [Bessemer Venture Partners, Scaling to $100 Million](https://www.bvp.com/atlas/scaling-to-100-million).
 
 ## Limites
 
 - Aucun test d’import réel dans Wix n’a été effectué.
 - Aucun test navigateur, iPhone, iPad ou TBI n’a été effectué.
 - Les scripts médias n’ont pas été exécutés avec un véritable `assets/media-bank.js`, car ce fichier validé n’est pas disponible.
-- L’exactitude pédagogique des 250 questions n’a pas été intégralement revérifiée. Les dix-huit questions des trois lots correctifs restent à valider par l’enseignant avant utilisation avec les élèves ou publication Wix.
+- L’exactitude pédagogique des 250 questions n’a pas été intégralement revérifiée. Les vingt-deux questions des quatre lots correctifs restent à valider par l’enseignant avant utilisation avec les élèves ou publication Wix, malgré les sources consultées pour le quatrième lot.
 
 ## Fichiers exclus
 

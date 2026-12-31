@@ -1,0 +1,40 @@
+name: Contrôles du socle
+
+on:
+  push:
+    branches:
+      - "**"
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  controles:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Récupérer le dépôt
+        uses: actions/checkout@v4
+
+      - name: Installer Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Vérifier la syntaxe JavaScript
+        run: |
+          for file in assets/*.js scripts/*.mjs tests/*.mjs tests/fixtures/*.js; do
+            node --check "$file"
+          done
+
+      - name: Tester le scanner anti-IA
+        run: node tests/run-tests.mjs
+
+      - name: Tester le socle et les fiches statiques
+        run: node --test tests/site-tests.mjs
+
+      - name: Vérifier que les fiches de cours sont à jour
+        run: node scripts/build-course-pages.mjs --check
+
+      - name: Vérifier la construction du plan de site
+        run: node scripts/build-sitemap.mjs --base-url https://exemple.invalid > /dev/null

@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+# Les fiches de revision et l'accueil sont ouvertes a l'indexation.
+# Le futur tableau-de-bord.html portera une directive noindex dans sa balise meta.

@@ -13,6 +13,21 @@ Date du contrôle : 31 décembre 2026.
 - Un aperçu React interactif utilisant la même banque a été créé pour la revue visuelle et fonctionnelle.
 - Limites : aucun test dans un navigateur réel, sur iPhone, iPad ou TBI, et aucune recette Wix. Ce prototype ne vaut ni validation pédagogique ni autorisation d’usage élève ou de publication Wix. Les 24 corrections récentes et les signalements des lignes 162, 213 et 244 restent à arbitrer.
 
+## Consolidation locale du 31 décembre 2026
+
+- Contrat de progression aligné sur le référentiel maître V2.1 : clé `portail_acad_progress_v2`, structure `courses` avec `chaptersCompleted`, `quizScores`, `bestScore`, `lastVisitedChapter` et `updatedAt`, seuil de maîtrise à 8 sur 10.
+- `recordScore` conserve le meilleur score par chapitre, refuse les scores hors de 0 à 10 et les identifiants inconnus, et n'écrase jamais un meilleur résultat.
+- Migration des états locaux et des exports `.cahier` de la version 1 vers la version 2, sans perte : l'ancienne clé `cahiers-simonnot-progress-v1` est absorbée, puis retirée après écriture réussie.
+- Événement `portail:progress-updated` diffusé à chaque écriture, avec `progress` et `summary` dans `detail`, pour synchroniser les jauges sans rechargement.
+- Trois fiches de révision statiques générées depuis la banque : `bts-cejm.html`, `bts-ndrc.html` et `bts-sam.html`. Chacune contient un `h1` unique, une section `id="ch01"` à `id="chNN"` par chapitre, les énoncés et les options, sans publier les règles pédagogiques ni l'index de la bonne réponse.
+- Chaque fiche porte une `title` de 55 à 58 caractères, une `meta description` de 152 à 155 caractères et des données structurées `Course` anonymes, sans entité `Person`. La génération échoue si ces cibles ne sont pas tenues.
+- `scripts/build-course-pages.mjs` régénère les fiches et son mode `--check` échoue en cas de dérive. L'accueil lie les trois fiches et affiche leurs volumes, contrôlés par test.
+- `robots.txt` est ouvert aux moteurs. `scripts/build-sitemap.mjs --base-url` produit le plan de site. `sitemap.xml` n'est pas versionné et aucune balise canonique absolue n'est publiée, faute de domaine définitif arrêté, conformément à la zone d'annotations encore vide du document maître.
+- Chaîne d'intégration continue `.github/workflows/ci.yml` : `node --check` sur les scripts et modules, 8 tests du scanner, 14 tests du site, contrôle de dérive des fiches et construction du plan de site.
+- Contrôles réussis le 31 décembre 2026 : syntaxe validée sur 11 fichiers JavaScript et modules, 8 tests du scanner, 14 tests du site, génération et contrôle de dérive des trois fiches, construction du plan de site, socle hors banque à 56 340 octets pour une limite de 60 000.
+- Audit anti-IA sur 13 fichiers et 250 QCM : 24 constats `qcm-length-bias` inchangés, 0 erreur, aucun nouveau constat. Le scanner ne relit pas les QCM des fichiers HTML : la cohérence des fiches repose sur leur génération depuis `assets/quiz-bts.js` et sur les tests.
+- Limites propres à cette consolidation : les fiches statiques n'ont été ouvertes dans aucun navigateur ni lecteur d'écran, la recette iPhone, iPad, TBI et Wix reste à faire, et la cible V2.1 (11 parcours, 97 chapitres, 970 QCM, PWA, tableau de bord, banque média) reste hors périmètre.
+
 ## Contrôles réussis
 
 - Syntaxe JavaScript validée avec `node --check` pour les onze fichiers du paquet, scripts, tests et fixtures compris.

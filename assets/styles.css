@@ -1357,4 +1357,41 @@ dialog::backdrop {
     inline-size: 100%;
     justify-content: center;
   }
+
+.youtube-lite {
+  margin: 0;
+}
+
+.youtube-lite-play {
+  align-items: center;
+  aspect-ratio: 16 / 9;
+  background: linear-gradient(160deg, var(--blue-deep), var(--blue));
+  border: 0;
+  border-radius: var(--radius);
+  color: #ffffff;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  font: inherit;
+  gap: 0.6rem;
+  inline-size: 100%;
+  justify-content: center;
+  min-height: 44px;
+  padding: 1rem;
+}
+
+.youtube-lite-poster {
+  block-size: 2.5rem;
+  inline-size: 2.5rem;
+}
+
+.youtube-lite-label {
+  font-weight: 600;
+}
+
+.youtube-lite-frame {
+  aspect-ratio: 16 / 9;
+  border: 0;
+  border-radius: var(--radius);
+  inline-size: 100%;
 }

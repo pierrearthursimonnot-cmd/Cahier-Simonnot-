@@ -181,7 +181,7 @@ test("Le brief de lecture seule interdit toute écriture", () => {
 });
 
 test("Le kit ne contient aucun secret", () => {
-  const files = ["README.md", "plan-de-pages.md", "runbook-mcp.md", "recette.md", "brief-lecture-seule.md", "seo.csv", "volumes.csv", "collections.csv", "medias.csv"];
+  const files = ["README.md", "plan-de-pages.md", "runbook-mcp.md", "recette.md", "brief-lecture-seule.md", "seo.csv", "volumes.csv", "collections.csv", "medias.csv", "etat-des-lieux.md", "preparation-ecriture-cms.md"];
   for (const file of files) {
     const source = read(`docs/wix/${file}`);
     assert.ok(!/Bearer\s+[A-Za-z0-9._-]{20,}/.test(source), `Jeton apparent dans ${file}`);

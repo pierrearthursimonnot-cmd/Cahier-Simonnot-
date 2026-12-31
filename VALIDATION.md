@@ -46,6 +46,28 @@ Date du contrôle : 31 décembre 2026.
 - Éléments non couverts et raison : ELV-26-QRC1B (encodeur QR SVG) n'est pas livré, faute de décodeur disponible pour prouver la validité de la matrice. ELV-26-UIB1A et ELV-26-UIB1B ciblent `course-reader.js`, absent de ce dépôt. ELV-26-QA1A et ELV-26-QA1B restent des recettes sur appareil.
 - Limites : aucun test dans un navigateur réel, la copie presse-papiers et `navigator.storage.persist()` dépendent du navigateur, la recette iPhone, iPad et TBI n'a pas été faite. Le format de code plafonne à 15 chapitres par parcours, ce qui couvre les 11 parcours cibles dont le maximum annoncé est de 12 chapitres.
 
+## Rail local exécuté le 31 décembre 2026
+
+Lot exécuté depuis le tableau de bord, sur les seules tâches réalisables dans ce dépôt.
+
+- COD-10-SW1 : `sw.js` précache un app-shell de 9 entrées, mesuré sous 150 Ko, et laisse la banque de 250 QCM en cache à l'usage.
+- COD-10-SW2A : `CACHE_VERSION` pilote `CACHE_NAME`, l'activation purge tout cache d'une autre version. Vérifié par test avec un cache `v0` résiduel.
+- Repli hors ligne vérifié : une navigation dont le réseau échoue renvoie `offline.html` ; une ressource précachée n'émet aucune requête ; une requête POST ou hors origine est ignorée.
+- Manifeste et icône : 1 icône SVG locale, `display: standalone`, `start_url` relative, aucune URL externe, `theme-color` cohérent avec la charte.
+- CAR-12-YT1A : façade vidéo en SVG local, `aspect-ratio: 16 / 9`, aucune occurrence de `i.ytimg.com` ni du domaine `youtube.com` avec cookie.
+- CAR-12-YT1B : iframe injectée au seul clic, sur `youtube-nocookie.com`, avec `loading="lazy"`, `referrerpolicy` et `allowfullscreen` restreints.
+- CAR-12-GTM1A : `consent-analytics.js` refuse par défaut, exige un consentement explicite, exclut durablement les pages élèves, refuse toute URL non HTTPS et n'embarque aucun identifiant de conteneur.
+- CAR-12-FNT1 : vérifié, la feuille n'utilise que la pile système et aucun import de police.
+- COD-10-CSS3A, COD-10-CSS3B, COD-10-CSS4A, COD-10-CSS4B : `scripts/audit-css.mjs` détecte classes mortes, at-rules dupliquées, animations et variables inutilisées, et `--mode prune` retire les règles mortes y compris imbriquées. Constat sur `assets/styles.css` : 85 classes déclarées, 0 classe morte, 0 media query dupliquée, 0 variable inutilisée. Aucune suppression n'a donc été appliquée, faute de règle morte à retirer.
+- COD-11-PRG1B : la feuille ne contient aucun commentaire, il n'y a rien à purger.
+- ELV-24-VEC1A : `assets/icons-sprite.svg` fournit 12 symboles en 3 280 octets, sous la cible de 8 Ko, avec le seul namespace SVG comme URL.
+- CAR-10-LNK9 : `assets/docs-links.js` normalise vers `/preview`, refuse HTTP, un autre hôte et les schémas douteux, garde un registre vide par défaut et masque la zone quand aucun lien n'existe.
+- CAR-10-LEG1A : `mentions-legales.html` couvre éditeur, hébergeur, données personnelles, stockage local, propriété intellectuelle, accessibilité et contact. Aucune identité n'a été inventée : les champs restent entre crochets et un test vérifie l'absence de numéro d'immatriculation ou de code postal fabriqué.
+- COD-11-QA1 : scan final exécuté sur 19 fichiers de production, 250 QCM, 24 constats `qcm-length-bias` inchangés et 0 erreur. Aucun nouveau constat. Le scan appliqué au dépôt entier remonte les déclencheurs volontaires de `tests/fixtures/findings.js`, d'où le périmètre de production retenu.
+- Contrôles réussis : 8 tests du scanner, 9 tests du socle, 7 tests PWA, 6 tests RGPD, 4 tests CSS et 6 tests d'assets, soit 32 tests de portail au vert. Syntaxe validée sur 21 fichiers JavaScript et modules.
+- Tâches non exécutables et raison : COD-11-PRG4A, COD-11-PRG4B, COD-10-IIF1 et COD-10-IIF2 ciblent `quiz-1stmg.js`, `quiz-sup.js` et les `ecrit-*.js`, absents du dépôt. Les 357 tâches du rail A supposent un renommage ou un déplacement de fichiers Drive existants, que le connecteur refuse. Les 138 tâches du rail B supposent un accès Wix Studio, absent de cette session.
+- Limites : aucun test dans un navigateur réel, donc ni installation PWA, ni mode avion, ni lecture vidéo, ni copie presse-papiers n'ont été observés. Les recettes iPhone, iPad et TBI restent à faire, ainsi que la recette Wix.
+
 ## Contrôles réussis
 
 - Syntaxe JavaScript validée avec `node --check` pour les onze fichiers du paquet, scripts, tests et fixtures compris.

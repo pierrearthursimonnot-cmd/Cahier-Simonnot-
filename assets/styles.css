@@ -1179,6 +1179,14 @@ dialog::backdrop {
     max-height: 92vh;
     padding: 18px 14px;
   }
+
+  .dashboard-actions .button {
+    inline-size: 100%;
+    justify-content: center;
+  }
+
+.youtube-lite {
+  margin: 0;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -1352,15 +1360,6 @@ dialog::backdrop {
   margin-block: 1rem;
 }
 
-@media (max-width: 520px) {
-  .dashboard-actions .button {
-    inline-size: 100%;
-    justify-content: center;
-  }
-
-.youtube-lite {
-  margin: 0;
-}
 
 .youtube-lite-play {
   align-items: center;

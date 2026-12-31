@@ -10,6 +10,10 @@ Dépôt public contenant les fichiers du portail pédagogique validés technique
 - `assets/site-core.js` : noyau pur du portail, contrat de progression version 2, validation des scores, recherche et comptage.
 - `assets/home-v3.js` : navigation, lecteur de QCM, export et import local, diffusion de `portail:progress-updated`.
 - `assets/quiz-bts.js` : banque de 250 QCM pour BTS CEJM, BTS NDRC et BTS SAM.
+- `sw.js`, `manifest.webmanifest`, `offline.html`, `assets/pwa-register.js`, `assets/icon.svg` : app-shell hors ligne, installation sur écran d'accueil et page de repli.
+- `assets/youtube-lite-rgpd.js`, `assets/consent-analytics.js` : façade vidéo sans cookie et coupe-circuit de mesure d'audience.
+- `assets/docs-links.js`, `assets/icons-sprite.svg`, `mentions-legales.html` : liens vers les supports Google Docs, sprite d'icônes et modèle de mentions légales.
+- `scripts/audit-css.mjs` : détection et purge des règles CSS mortes, avec constat sur la feuille courante.
 - `tableau-de-bord.html` : suivi de progression local, en `noindex`, avec panier de rattrapage et code de progression.
 - `assets/student-passport.js` : code de progression base64url signé par CRC16, fusion des scores, export et import `.cahier`.
 - `assets/dashboard-app.js` : calcul des acquis, de la moyenne et des chapitres à rattraper, puis rendu du tableau de bord.
@@ -21,6 +25,10 @@ Dépôt public contenant les fichiers du portail pédagogique validés technique
 - `scripts/audit-anti-ia.mjs` : analyse statique des tics, typographie, commentaires et biais possibles des QCM.
 - `tests/run-tests.mjs` : 8 tests automatisés du scanner, avec fixtures propres et déclencheurs.
 - `tests/site-tests.mjs` : 14 tests du socle, du contrat de progression, de la recherche, des scores, des fiches statiques et du plan de site.
+- `tests/pwa-tests.mjs` : 7 tests du précache, du repli hors ligne, du manifeste et de l'enregistrement.
+- `tests/rgpd-tests.mjs` : 6 tests de la façade vidéo et du coupe-circuit d'analytique.
+- `tests/css-tests.mjs` : 4 tests de l'audit et de la purge de la feuille de style.
+- `tests/assets-tests.mjs` : 6 tests du sprite, des liens Docs et des mentions légales.
 - `tests/passport-tests.mjs` : 13 tests du code de progression, du stockage, du rendu et de la page de suivi.
 - `robots.txt` : règles de crawling, ouvertes aux moteurs légitimes.
 - `.github/workflows/ci.yml` : un workflow unique, syntaxe, suites, audits et scan de production à chaque poussée.
@@ -81,6 +89,26 @@ Le fragment `#sync=<code>` est lu côté client et propose la fusion en un clic,
 
 Restent hors de portée dans ce dépôt : `ELV-26-QRC1B`, faute de décodeur QR disponible pour vérifier la sortie vectorielle, et `ELV-26-UIB1A` avec `UIB1B`, qui ciblent `course-reader.js`, absent du dépôt.
 
+## Hors ligne et installation
+
+`sw.js` versionne son cache en `cahiers-shell-vN` et précache l'app-shell sous 150 Ko : accueil, feuille de style, noyau, lecteur, page de repli, manifeste et icône. La banque de 250 QCM reste hors du précache et entre en cache à l'usage, ce qui garde l'app-shell léger. Les navigations sont servies en network-first avec repli sur `offline.html`, les autres ressources en cache-first, les anciens caches sont purgés à l'activation et les requêtes non sûres ou hors origine sont ignorées.
+
+`manifest.webmanifest` et `assets/icon.svg` permettent l'installation sur écran d'accueil en affichage autonome. `assets/pwa-register.js` enregistre le service worker après le chargement de la page, sans bloquer le rendu.
+
+Pour changer le contenu précaché, incrémenter `CACHE_VERSION` dans `sw.js` à chaque mise en ligne.
+
+## Médias et mesure d'audience
+
+`assets/youtube-lite-rgpd.js` affiche une façade locale en SVG au format 16/9, sans aucune miniature `i.ytimg.com`. L'iframe n'est injectée qu'au clic de l'élève, sur `https://www.youtube-nocookie.com`. La page hôte doit autoriser `frame-src https://www.youtube-nocookie.com` dans sa politique de sécurité de contenu : l'accueil reste volontairement sans vidéo ni exception `frame-src`.
+
+`assets/consent-analytics.js` refuse par défaut. Il n'autorise un chargement qu'après un consentement explicite, uniquement sur les pages institutionnelles (`index.html`, `mentions-legales.html`). Les pages de cours, de quiz et de suivi restent exclues même avec consentement. Les URL non HTTPS, les guillemets et les schémas douteux sont refusés, et aucun identifiant de conteneur n'est écrit en dur.
+
+## Feuille de style, icônes et supports
+
+`scripts/audit-css.mjs` relève les classes mortes, les at-rules dupliquées, les animations et les variables inutilisées. Le mode `--mode prune` retire les règles mortes, y compris celles imbriquées dans une at-rule, sans toucher aux autres. Constat sur `assets/styles.css` : 85 classes déclarées, aucune classe morte, aucune media query dupliquée, aucune variable inutilisée.
+
+`assets/icons-sprite.svg` fournit 12 symboles vectoriels sous 4 Ko. `assets/docs-links.js` normalise un lien Google Docs vers `/preview` et masque totalement la zone quand aucun lien n'est renseigné : le registre est vide par défaut, aucune URL fictive n'est versionnée. `mentions-legales.html` est un modèle dont les champs d'identité restent entre crochets, à compléter avant publication.
+
 ## Périmètre important
 
 Ce dépôt contient un prototype technique et une consolidation locale, pas le site final. Les documents encore marqués comme brouillons en attente de validation, les notebooks non validés, les doublons d'archives et le code miroir contenant des URLs fictives ont été exclus.
@@ -103,6 +131,7 @@ Commandes de contrôle :
 node tests/run-tests.mjs
 node --test tests/site-tests.mjs
 node --test tests/passport-tests.mjs
+node --test tests/pwa-tests.mjs
 node scripts/build-course-pages.mjs --check
 ```
 

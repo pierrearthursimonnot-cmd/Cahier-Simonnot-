@@ -1,0 +1,21 @@
+{
+  "name": "Cahiers Simonnot, portail pédagogique",
+  "short_name": "Cahiers",
+  "description": "Portail pédagogique BTS : parcours, QCM corrigés et suivi de progression local, sans compte ni traceur.",
+  "lang": "fr",
+  "dir": "ltr",
+  "start_url": "index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#f3f6fb",
+  "theme_color": "#1d4ed8",
+  "icons": [
+    {
+      "src": "assets/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

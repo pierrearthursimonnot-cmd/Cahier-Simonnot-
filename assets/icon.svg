@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Cahiers Simonnot">
+  <rect width="512" height="512" rx="112" fill="#102d73"/>
+  <rect x="96" y="120" width="240" height="272" rx="28" fill="none" stroke="#f2c14e" stroke-width="20"/>
+  <path d="M160 120v272M208 208h96M208 264h96M208 320h64" fill="none" stroke="#f2c14e" stroke-width="20" stroke-linecap="round"/>
+  <path d="M336 168h80v224h-80" fill="none" stroke="#f7f9ff" stroke-width="20" stroke-linejoin="round"/>

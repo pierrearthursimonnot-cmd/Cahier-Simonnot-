@@ -10,6 +10,9 @@ Dépôt public contenant les fichiers du portail pédagogique validés technique
 - `assets/site-core.js` : noyau pur du portail, contrat de progression version 2, validation des scores, recherche et comptage.
 - `assets/home-v3.js` : navigation, lecteur de QCM, export et import local, diffusion de `portail:progress-updated`.
 - `assets/quiz-bts.js` : banque de 250 QCM pour BTS CEJM, BTS NDRC et BTS SAM.
+- `tableau-de-bord.html` : suivi de progression local, en `noindex`, avec panier de rattrapage et code de progression.
+- `assets/student-passport.js` : code de progression base64url signé par CRC16, fusion des scores, export et import `.cahier`.
+- `assets/dashboard-app.js` : calcul des acquis, de la moyenne et des chapitres à rattraper, puis rendu du tableau de bord.
 - `scripts/build-course-pages.mjs` : génération des fiches statiques, avec mode `--check` de contrôle de dérive.
 - `scripts/build-sitemap.mjs` : construction du plan de site à partir d'une URL de base absolue.
 - `scripts/audit-media-bank.mjs` : audit du registre `assets/media-bank.js`.
@@ -18,8 +21,9 @@ Dépôt public contenant les fichiers du portail pédagogique validés technique
 - `scripts/audit-anti-ia.mjs` : analyse statique des tics, typographie, commentaires et biais possibles des QCM.
 - `tests/run-tests.mjs` : 8 tests automatisés du scanner, avec fixtures propres et déclencheurs.
 - `tests/site-tests.mjs` : 14 tests du socle, du contrat de progression, de la recherche, des scores, des fiches statiques et du plan de site.
+- `tests/passport-tests.mjs` : 13 tests du code de progression, du stockage, du rendu et de la page de suivi.
 - `robots.txt` : règles de crawling, ouvertes aux moteurs légitimes.
-- `.github/workflows/ci.yml` : syntaxe, tests et contrôle de dérive des fiches à chaque poussée.
+- `.github/workflows/ci.yml` : un workflow unique, syntaxe, suites, audits et scan de production à chaque poussée.
 
 ## Contrat de progression version 2
 
@@ -65,6 +69,18 @@ node scripts/build-sitemap.mjs --base-url https://exemple.fr --output sitemap.xm
 
 Tant que le domaine définitif n'est pas fixé, `sitemap.xml` n'est pas versionné et aucune balise canonique absolue n'est publiée. Les en-têtes de sécurité des fiches, dont la politique de sécurité de contenu, relèvent de la configuration du serveur : les fiches ne contiennent aucun script exécutable.
 
+## Passeport élève et tableau de bord
+
+`assets/student-passport.js` encode la progression dans un code court, transmissible sans serveur : base64url, un octet par chapitre portant son numéro et son score, puis une signature CRC16. Un code complet des trois parcours fait moins de 200 caractères, contre une limite de 2 Ko. Le décodeur rejette toute altération, tout octet superflu et tout score hors de 1 à 10. La fusion conserve le meilleur score par chapitre.
+
+Le fragment `#sync=<code>` est lu côté client et propose la fusion en un clic, sans aucune requête réseau. Le stockage accepte les deux contrats existants : `portail_acad_progress_v2` en priorité, `cahiers-simonnot-progress-v1` en repli, chaque écriture respectant le schéma de la clé utilisée. Avant d'écrire, le tableau de bord demande `navigator.storage.persist()` pour résister à la purge de Safari iOS.
+
+`tableau-de-bord.html` affiche les chapitres terminés, la moyenne générale, les chapitres maîtrisés au seuil de 8 sur 10 et le panier de rattrapage sous 7 sur 10, trié du plus faible au plus élevé. La page est en `noindex, follow`, ne contient aucun script tiers et ne fait aucun envoi réseau.
+
+Éléments du tableau de bord couverts par ce socle : `ELV-26-COD1A`, `ELV-26-COD1B`, `ELV-26-COD2A`, `ELV-26-COD2B`, `ELV-26-PRS1A`, `ELV-26-PRS1B`, `ELV-26-QRC1A`, `COD-10-JS4A` et `COD-10-JS4B`.
+
+Restent hors de portée dans ce dépôt : `ELV-26-QRC1B`, faute de décodeur QR disponible pour vérifier la sortie vectorielle, et `ELV-26-UIB1A` avec `UIB1B`, qui ciblent `course-reader.js`, absent du dépôt.
+
 ## Périmètre important
 
 Ce dépôt contient un prototype technique et une consolidation locale, pas le site final. Les documents encore marqués comme brouillons en attente de validation, les notebooks non validés, les doublons d'archives et le code miroir contenant des URLs fictives ont été exclus.
@@ -86,6 +102,7 @@ Commandes de contrôle :
 ```bash
 node tests/run-tests.mjs
 node --test tests/site-tests.mjs
+node --test tests/passport-tests.mjs
 node scripts/build-course-pages.mjs --check
 ```
 

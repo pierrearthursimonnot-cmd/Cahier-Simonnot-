@@ -28,6 +28,24 @@ Date du contrôle : 31 décembre 2026.
 - Audit anti-IA sur 13 fichiers et 250 QCM : 24 constats `qcm-length-bias` inchangés, 0 erreur, aucun nouveau constat. Le scanner ne relit pas les QCM des fichiers HTML : la cohérence des fiches repose sur leur génération depuis `assets/quiz-bts.js` et sur les tests.
 - Limites propres à cette consolidation : les fiches statiques n'ont été ouvertes dans aucun navigateur ni lecteur d'écran, la recette iPhone, iPad, TBI et Wix reste à faire, et la cible V2.1 (11 parcours, 97 chapitres, 970 QCM, PWA, tableau de bord, banque média) reste hors périmètre.
 
+## Passeport élève et tableau de bord du 31 décembre 2026
+
+- `assets/student-passport.js` : code de progression base64url, un octet par chapitre portant le numéro sur 4 bits et le score sur 4 bits, signature CRC16-CCITT, lecteur tolérant des contrats v2 et v1.
+- Aller-retour vérifié sur trois parcours : code de 36 à 79 caractères selon le nombre de chapitres, très en dessous de la limite de 2 Ko visée par ELV-26-PRS1B.
+- Rejet vérifié de toute altération : la permutation d'un seul caractère, sur chaque position du code, produit `crc-invalide`. Un code tronqué, allongé ou non canonique est refusé.
+- Bornes vérifiées : score hors de 1 à 10 écarté à la lecture, chapitre au-delà de 15 refusé à l'encodage, identifiant de parcours hors `[a-z0-9-]` rejeté.
+- Fusion vérifiée : le meilleur score par chapitre est conservé dans les deux sens.
+- Fragment `#sync=` : construction et relecture vérifiées, y compris le préfixe `sync=` sans dièse. Aucun envoi réseau, la valeur reste dans le fragment de l'URL.
+- Stockage : `portail_acad_progress_v2` lu en priorité, `cahiers-simonnot-progress-v1` en repli. L'écriture reprend le schéma de la clé utilisée, avec `chaptersCompleted` et `bestScore` recalculés pour la version 2. La purge efface les deux clés.
+- `navigator.storage.persist()` demandé avant chaque écriture, conformément à ELV-26-PRS1A. Ce comportement n'est pas vérifiable hors navigateur.
+- `tableau-de-bord.html` : `noindex, follow`, un seul `h1`, CSP avec `connect-src 'none'`, aucune URL externe, aucun tiret cadratin, liens et ancres locales validés.
+- Indicateurs vérifiés par test : chapitres terminés sur le total, moyenne arrondie au dixième, chapitres maîtrisés au seuil de 8, rattrapage sous 7, panier trié du score le plus faible au plus élevé.
+- Câblage vérifié : chaque identifiant lu par `dashboard-app.js` existe dans la page ou y est injecté par le module.
+- Contrôles réussis : 8 tests du scanner, 9 tests du socle, 13 tests du passeport et du tableau de bord, syntaxe validée sur 14 fichiers JavaScript et modules, smoke HTTP 200 sur la page de suivi et les deux modules.
+- Éléments du tableau de bord couverts : ELV-26-COD1A, ELV-26-COD1B, ELV-26-COD2A, ELV-26-COD2B, ELV-26-PRS1A, ELV-26-PRS1B, ELV-26-QRC1A, COD-10-JS4A, COD-10-JS4B.
+- Éléments non couverts et raison : ELV-26-QRC1B (encodeur QR SVG) n'est pas livré, faute de décodeur disponible pour prouver la validité de la matrice. ELV-26-UIB1A et ELV-26-UIB1B ciblent `course-reader.js`, absent de ce dépôt. ELV-26-QA1A et ELV-26-QA1B restent des recettes sur appareil.
+- Limites : aucun test dans un navigateur réel, la copie presse-papiers et `navigator.storage.persist()` dépendent du navigateur, la recette iPhone, iPad et TBI n'a pas été faite. Le format de code plafonne à 15 chapitres par parcours, ce qui couvre les 11 parcours cibles dont le maximum annoncé est de 12 chapitres.
+
 ## Contrôles réussis
 
 - Syntaxe JavaScript validée avec `node --check` pour les onze fichiers du paquet, scripts, tests et fixtures compris.

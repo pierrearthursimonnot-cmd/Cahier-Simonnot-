@@ -58,8 +58,19 @@ Source observée : document Google unique « COURS - GESTION DE PROJET - ANNEE 1
 
 Le choix de la série (et la règle « libellé dérivé de l'identifiant, aucun titre inventé » de `collections.csv`) reste à trancher à l'exécution du lot J.
 
+## Correspondance chNN vers intitulé : non établissable sans arbitrage
+
+Après autorisation X07 du 31 décembre 2026, l'extraction a été poussée jusqu'à la vérification de la correspondance entre les identifiants `chNN` de `assets/quiz-bts.js` et les intitulés observés. Elle n'est pas établissable sans invention ; le lot J s'arrête donc ici, conformément à la règle « ce qui n'est pas observé est écrit non observé ».
+
+Écarts constatés (thèmes des deux premières questions de chaque chapitre de la banque, comparés aux intitulés ci-dessus) :
+
+- **bts-cejm** : la banque suit une rotation droit / économie / management (ch01 agents économiques et parties prenantes, ch02 article 1112 du Code civil et rupture des négociations, ch03 externalités et biens publics, ch04 configurations organisationnelles de Mintzberg, ch05 responsabilité civile art. 1242, ch06 effets de réseau, ch07 marchés concurrentiels et chômage, ch08 GRH et Herzberg, ch09 droit du travail, ch10 analyse financière, ch11 innovation et État, ch12 SWOT et Porter). L'ordre de la progression observée est différent (ch02 de la banque relève de l'intitulé 3, ch03 de l'intitulé 2, ch04 des intitulés 8 ou 12) et plusieurs intitulés (6, 7, 9, 10, 11, 12) ne recouvrent pas un à un les thèmes de la banque.
+- **bts-sam** : ch01 correspond à l'intitulé observé (cadrage, QCD, cahier des charges), mais ch02 (WBS et planification opérationnelle) relève de l'intitulé 3 observé, ch03 (optimisation et nivellement des ressources) et ch04 (écoute active, assertivité — thème absent des intitulés observés) n'ont pas d'intitulé établi, ch05 (comité de pilotage, suivi d'exécution) recouvre l'intitulé 4.
+- **bts-ndrc** : aucune des deux séries observées ne se recouvre par l'ordre ni par le nombre (8 chapitres attendus, 4 modules titrés d'un côté, 7 chapitres de l'autre).
+
+Conséquence : produire `assets/chapter-titles.js` exigerait d'apparier chaque `chNN` à un intitulé, c'est-à-dire un arbitrage pédagogique du même type que X06, hors de portée d'une session sans décision. Options à trancher par le pilote : arbitrer la correspondance chapitre par chapitre depuis les documents sources, aligner la banque sur l'ordre d'une des séries observées, ou maintenir « Chapitre NN ». Le présent inventaire et le tableau de bord restent la preuve d'exécution de la partie lecture seule du lot J.
+
 ## Rappel de périmètre
 
-- Aucune écriture dans le dépôt au-delà de ce constat : pas de `chapter-titles.js`, pas de fiche régénérée, pas de ligne de titre importée dans `VALIDATION.md`.
-- Les intitulés ci-dessus sont observés et cités ; les correspondances chapitre de la banque vers document source (par exemple ch05 CEJM vers le document portant la case cochée) restent à établir lors du lot J.
-- Le lot J demeure soumis à la décision X07 du pilote : autoriser ou refuser l'import des archives Drive.
+- Aucune écriture pédagogique dans le dépôt : pas de `chapter-titles.js`, pas de fiche régénérée, aucun intitulé importé dans la banque ou `VALIDATION.md`.
+- Les intitulés ci-dessus sont observés et cités ; rien n'a été inventé, réordonné ni apparié.

@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import path from "node:path";
 import vm from "node:vm";
+import { spawnSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
@@ -146,7 +147,7 @@ test("La feuille de style couvre mobile, contraste et préférences utilisateur"
 
 test("Le moteur couvre recherche, lecture, export, import et effacement local", () => {
   const source = read("assets/home-v3.js");
-  for (const marker of ["localStorage", "filterQuestions", "showModal", "exportProgress", "importProgress", "clearProgress", "FormData", "storage"]) {
+  for (const marker of ["localStorage", "filterQuestions", "showModal", "exportProgress", "importProgress", "clearProgress", "FormData", "storage", "progressEvent", "legacyStorageKey", "CustomEvent", "dispatchEvent", "recordScore"]) {
     assert.ok(source.includes(marker), `Fonction absente: ${marker}`);
   }
   assert.ok(source.includes(".cahier"));
@@ -158,4 +159,56 @@ test("Le socle reste léger hors banque de QCM", () => {
   const bytes = files.reduce((total, file) => total + fs.statSync(path.join(root, file)).size, 0);
   assert.ok(bytes < 60000, `Socle trop lourd: ${bytes} octets`);
   return { bytes };
+});
+
+test("Les fiches de révision statiques reflètent la banque de QCM", () => {
+  const escape = core.escapeHtml;
+  for (const course of core.courses) {
+    const file = `${course.id}.html`;
+    const html = read(file);
+    const chapters = bank[course.id];
+    const chapterIds = Object.keys(chapters).sort();
+    const questionCount = chapterIds.reduce((total, chapterId) => total + chapters[chapterId].length, 0);
+    assert.equal((html.match(/<h1[\s>]/g) || []).length, 1, `Titre principal unique attendu dans ${file}`);
+    assert.ok(html.includes('lang="fr"'), `Langue absente dans ${file}`);
+    assert.ok(html.includes('name="viewport"'), `Viewport absent dans ${file}`);
+    assert.match(html, /<title>[^<]{50,65}<\/title>/, `Titre hors cible dans ${file}`);
+    assert.match(html, /name="description" content="[^"]{150,175}"/, `Description hors cible dans ${file}`);
+    assert.ok(html.includes('"@type":"Course"'), `Données structurées absentes dans ${file}`);
+    assert.ok(!html.includes('"@type":"Person"'), `Auteur nominatif interdit dans ${file}`);
+    assert.ok(html.includes(`${chapterIds.length} chapitres`), `Nombre de chapitres absent dans ${file}`);
+    assert.ok(html.includes(`${questionCount} questions`), `Nombre de questions absent dans ${file}`);
+    for (const chapterId of chapterIds) {
+      assert.ok(html.includes(`id="${chapterId}"`), `Section absente dans ${file}: ${chapterId}`);
+      assert.ok(html.includes(`>Chapitre ${chapterId.replace(/\D/g, "")}<`), `Titre de chapitre absent dans ${file}: ${chapterId}`);
+      for (const question of chapters[chapterId]) {
+        assert.ok(html.includes(escape(question.q)), `Question absente dans ${file}`);
+        assert.ok(!html.includes(escape(question.rule)), `Règle pédagogique publiée dans ${file}`);
+      }
+    }
+  }
+});
+
+test("Les fiches statiques sont liées depuis l’accueil avec les bons volumes", () => {
+  const index = read("index.html");
+  for (const course of core.courses) {
+    const chapters = bank[course.id];
+    const chapterCount = Object.keys(chapters).length;
+    const questionCount = Object.values(chapters).reduce((total, questions) => total + questions.length, 0);
+    const link = index.match(new RegExp(`href="${course.id}\\.html">([^<]+)<`));
+    assert.ok(link, `Lien absent vers ${course.id}.html`);
+    assert.ok(link[1].includes(`${chapterCount} chapitres`), `Chapitres désynchronisés: ${link[1]}`);
+    assert.ok(link[1].includes(`${questionCount} QCM`), `QCM désynchronisés: ${link[1]}`);
+  }
+});
+
+test("Les pages de cours générées sont à jour et le plan de site se construit", () => {
+  const check = spawnSync(process.execPath, ["scripts/build-course-pages.mjs", "--check"], { cwd: root, encoding: "utf8" });
+  assert.equal(check.status, 0, check.stderr || check.stdout);
+  const sitemap = spawnSync(process.execPath, ["scripts/build-sitemap.mjs", "--base-url", "https://exemple.fr"], { cwd: root, encoding: "utf8" });
+  assert.equal(sitemap.status, 0, sitemap.stderr);
+  assert.ok(sitemap.stdout.includes("https://exemple.fr/bts-cejm.html"));
+  assert.equal((sitemap.stdout.match(/<loc>/g) || []).length, core.courses.length + 1);
+  const missing = spawnSync(process.execPath, ["scripts/build-sitemap.mjs"], { cwd: root, encoding: "utf8" });
+  assert.notEqual(missing.status, 0);
 });

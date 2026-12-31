@@ -137,6 +137,55 @@ test("Les médias déclarés existent avec leur taille réelle", () => {
   }
 });
 
+test("chapitres.csv dérive de la banque sans titre inventé", () => {
+  const chapitres = table("chapitres.csv");
+  const { core, bank } = modules();
+  assert.equal(chapitres.length, 25);
+  const parCourse = {};
+  for (const row of chapitres) {
+    const questions = bank[row.parcours] && bank[row.parcours][row.id_chapitre];
+    assert.ok(Array.isArray(questions), `Chapitre absent de la banque : ${row.id_chapitre}`);
+    assert.equal(Number(row.nb_questions), questions.length, `Questions de ${row.id_chapitre}`);
+    assert.equal(row.id_chapitre, `ch${String(row.numero).padStart(2, "0")}`);
+    assert.equal(row.libelle, `Chapitre ${String(row.numero).padStart(2, "0")}`);
+    parCourse[row.parcours] = (parCourse[row.parcours] || 0) + 1;
+  }
+  assert.deepEqual(parCourse, { "bts-cejm": 12, "bts-ndrc": 8, "bts-sam": 5 });
+  assert.equal(JSON.stringify(chapitres.map((row) => row.parcours).filter((value, index, all) => all.indexOf(value) === index)), JSON.stringify(core.courses.map((course) => course.id)));
+});
+
+test("questions.csv reprend la banque mot pour mot", () => {
+  const questions = table("questions.csv");
+  const { core, bank } = modules();
+  assert.equal(questions.length, 250);
+  const byId = new Map(questions.map((row) => [row.id_question, row]));
+  assert.equal(byId.size, 250, "Identifiants de question uniques attendus");
+  const counts = {};
+  for (const course of core.courses) {
+    const chapters = Object.entries(bank[course.id]).sort(([a], [b]) => a.localeCompare(b));
+    for (const [chapterId, list] of chapters) {
+      list.forEach((question, index) => {
+        const id = `${course.id}-${chapterId}-${String(index + 1).padStart(2, "0")}`;
+        const row = byId.get(id);
+        assert.ok(row, `Ligne absente : ${id}`);
+        assert.equal(row.parcours, course.id);
+        assert.equal(row.chapitre, chapterId);
+        assert.equal(row.enonce, question.q);
+        assert.equal(JSON.stringify([row.option_a, row.option_b, row.option_c, row.option_d]), JSON.stringify(question.options));
+        assert.equal(Number(row.index_correct), question.answer);
+        assert.ok(Number(row.index_correct) >= 0 && Number(row.index_correct) <= 3, `Index hors bornes : ${id}`);
+        assert.equal(row.regle, question.rule);
+        counts[course.id] = (counts[course.id] || 0) + 1;
+      });
+    }
+  }
+  assert.deepEqual(counts, { "bts-cejm": 120, "bts-ndrc": 80, "bts-sam": 50 });
+  const header = read("docs/wix/questions.csv").split("\n")[0].toLowerCase();
+  for (const interdit of ["eleve", "élève", "progression", "score", "classe", "email", "adresse"]) {
+    assert.ok(!header.includes(interdit), `Champ interdit dans questions.csv : ${interdit}`);
+  }
+});
+
 test("Le plan de pages couvre les sept pages et leurs ancres", () => {
   const plan = read("docs/wix/plan-de-pages.md");
   for (const page of ["index.html", "bts-cejm.html", "tableau-de-bord.html", "mentions-legales.html", "offline.html"]) {
@@ -181,7 +230,7 @@ test("Le brief de lecture seule interdit toute écriture", () => {
 });
 
 test("Le kit ne contient aucun secret", () => {
-  const files = ["README.md", "plan-de-pages.md", "runbook-mcp.md", "recette.md", "brief-lecture-seule.md", "seo.csv", "volumes.csv", "collections.csv", "medias.csv", "etat-des-lieux.md", "preparation-ecriture-cms.md", "sources-titres-chapitres.md"];
+  const files = ["README.md", "plan-de-pages.md", "runbook-mcp.md", "recette.md", "brief-lecture-seule.md", "seo.csv", "volumes.csv", "collections.csv", "chapitres.csv", "questions.csv", "medias.csv", "etat-des-lieux.md", "preparation-ecriture-cms.md", "sources-titres-chapitres.md"];
   for (const file of files) {
     const source = read(`docs/wix/${file}`);
     assert.ok(!/Bearer\s+[A-Za-z0-9._-]{20,}/.test(source), `Jeton apparent dans ${file}`);

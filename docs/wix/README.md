@@ -25,6 +25,8 @@ Conséquence : les 138 tâches du lot X02 ne sont pas exécutables par ce chemin
 | `seo.csv` | Titre, description, robots, `og:type`, `og:locale` et canonical à générer, par page | Extrait des 7 pages HTML |
 | `volumes.csv` | Parcours, code court, ordre, nombre de chapitres et de questions | Calculé depuis la banque |
 | `collections.csv` | Modèle des trois collections CMS, champ par champ | Modèle de données du socle |
+| `chapitres.csv` | 25 lignes d'import : identifiant, parcours, numéro, libellé « Chapitre NN », nombre de questions | Dérivé de la banque, aucun titre inventé |
+| `questions.csv` | 250 lignes d'import : énoncé, quatre options, index correct et règle | Repris mot pour mot de `assets/quiz-bts.js` |
 | `medias.csv` | Médias à téléverser, taille réelle et cible | Fichiers du dépôt |
 | `plan-de-pages.md` | Blocs à construire page par page, et ce qui doit être réimplémenté | Structure réelle des pages |
 | `runbook-mcp.md` | Séquence d'appels MCP à exécuter dans une session outillée | Outils publiés par le connecteur |

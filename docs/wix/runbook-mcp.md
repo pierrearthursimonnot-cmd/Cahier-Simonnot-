@@ -41,6 +41,7 @@ Ordre imposé, une étape validée avant la suivante :
 2. **Parcours** : 3 lignes, d'après `volumes.csv`. Écriture idempotente, clé `id_parcours`.
 3. **Chapitres** : 25 lignes, libellés `Chapitre NN` uniquement.
 4. **Questions** : 250 lignes, par lots de 100, énoncés et règles repris mot pour mot de `assets/quiz-bts.js`. Toujours retourner les identifiants créés.
+   Données d'import versionnées : `chapitres.csv` (25 lignes) et `questions.csv` (250 lignes, mot pour mot de la banque), à reprendre telles quelles ou à relire depuis la banque.
 5. **Relecture de contrôle** : compter les éléments par collection et comparer à `volumes.csv` (3 / 25 / 250). Un écart arrête la suite.
 
 Interdits fermes à cette étape :

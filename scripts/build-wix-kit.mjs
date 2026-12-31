@@ -135,6 +135,44 @@ function collectionRows() {
   return rows;
 }
 
+function chapterRows(core, bank) {
+  const rows = [["id_chapitre", "parcours", "numero", "libelle", "nb_questions"]];
+  for (const course of core.courses) {
+    const chapters = bank[course.id] || {};
+    const ids = Object.keys(chapters).filter((id) => Array.isArray(chapters[id])).sort();
+    for (const id of ids) {
+      const numero = Number(id.replace(/\D/g, ""));
+      rows.push([id, course.id, numero, `Chapitre ${String(numero).padStart(2, "0")}`, chapters[id].length]);
+    }
+  }
+  return rows;
+}
+
+function questionRows(core, bank) {
+  const rows = [["id_question", "parcours", "chapitre", "enonce", "option_a", "option_b", "option_c", "option_d", "index_correct", "regle"]];
+  for (const course of core.courses) {
+    const chapters = bank[course.id] || {};
+    const ids = Object.keys(chapters).filter((id) => Array.isArray(chapters[id])).sort();
+    for (const id of ids) {
+      chapters[id].forEach((question, position) => {
+        rows.push([
+          `${course.id}-${id}-${String(position + 1).padStart(2, "0")}`,
+          course.id,
+          id,
+          question.q,
+          question.options[0],
+          question.options[1],
+          question.options[2],
+          question.options[3],
+          question.answer,
+          question.rule
+        ]);
+      });
+    }
+  }
+  return rows;
+}
+
 function mediaRows() {
   const rows = [["fichier", "octets", "role", "cible_wix"]];
   for (const [file, role, target] of MEDIAS) {
@@ -151,6 +189,8 @@ function outputs() {
     ["seo.csv", csv(seoRows())],
     ["volumes.csv", csv(volumeRows(core, bank))],
     ["collections.csv", csv(collectionRows())],
+    ["chapitres.csv", csv(chapterRows(core, bank))],
+    ["questions.csv", csv(questionRows(core, bank))],
     ["medias.csv", csv(mediaRows())]
   ]);
 }

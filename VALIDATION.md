@@ -39,6 +39,7 @@ Le contenu initial n’a pas été modifié pendant le contrôle. Une permutatio
 - Six QCM supplémentaires ont été retravaillés : NPS, RACI C, WBS, jalon, évitement du risque et résistance au changement. Les questions, index `answer` et règles sont conservés. Après validation de la syntaxe et des 8 tests, le rapport compte 94 alertes `qcm-length-bias` et 0 erreur de lecture.
 - Quatre QCM sourcés ont été retravaillés : droit sui generis des bases de données, subordination juridique, Core Web Vitals et ratio LTV/CAC. Les questions et index `answer` sont conservés. Les règles sont précisées et celle du LTV/CAC ne présente plus le seuil de 3:1 comme une garantie de rentabilité. Après validation de la syntaxe et des 8 tests, le rapport compte 90 alertes `qcm-length-bias` et 0 erreur de lecture. Aucune des quatre lignes modifiées n’est signalée.
 - Six QCM supplémentaires ont été retravaillés : ZMOT, up-selling, réassurance sur une fiche produit, calendrier éditorial, lead magnet et date au plus tôt dans un réseau PERT. Les questions, index `answer`, règles et options correctes sont conservés. Les distracteurs sont réécrits pour être plus plausibles et de longueur comparable. La comparaison structurelle confirme exactement six objets modifiés et une répartition des réponses inchangée. Après validation de la syntaxe et des 8 tests, le rapport compte 84 alertes `qcm-length-bias` et 0 erreur de lecture. Aucune des six lignes modifiées n’est signalée.
+- Six QCM supplémentaires ont été retravaillés : Social Selling Index LinkedIn, bad buzz, zero-party data, date au plus tard dans un réseau PERT, marge totale et marge libre. Les questions, index `answer`, règles et options correctes sont conservés. Les distracteurs sont réécrits pour être plausibles et de longueur comparable. La comparaison structurelle confirme exactement six objets modifiés et une répartition des réponses inchangée. Après validation de la syntaxe des 8 fichiers JavaScript et des 8 tests, le rapport compte 78 alertes `qcm-length-bias` et 0 erreur de lecture. Aucune des six lignes modifiées n’est signalée.
 - Statut du paquet : instantané technique sans validation pédagogique par l’enseignant et sans publication Wix. Les publications GitHub sont journalisées séparément dans le tableau de suivi.
 
 ### Sources du quatrième lot
@@ -57,12 +58,19 @@ Le contenu initial n’a pas été modifié pendant le contrôle. Une permutatio
 - Lead magnet : [HubSpot, définition et fonctionnement](https://blog.hubspot.fr/marketing/lead-magnet).
 - PERT : [F2School, calcul des dates au plus tôt et au plus tard](https://f2school.com/pert-definition-diagramme-dates-et-marges/), avec la formule `tj = Max(ti + dij)` pour les tâches convergentes.
 
+### Sources du sixième lot
+
+- Social Selling Index : [Shopify, les quatre catégories mesurées par le SSI](https://www.shopify.com/blog/social-selling-index) et [Neal Schaffer, composantes et limites du SSI](https://nealschaffer.com/linkedin-ssi-social-selling-index/). Ce dernier source signale aussi que l’accès au score a été retiré aux comptes sans Sales Navigator en septembre 2026. Le QCM porte sur les composantes, pas sur les conditions actuelles d’accès.
+- Bad buzz : [France Num, usage professionnel des réseaux sociaux](https://www.francenum.gouv.fr/guides-et-conseils/communication-et-publicite/reseaux-sociaux/comment-utiliser-les-reseaux-sociaux), qui définit le bad buzz comme un bouche-à-oreille négatif et recommande une veille des mentions, et [France Num, gestion de la réputation sur Internet](https://www.francenum.gouv.fr/guides-et-conseils/protection-contre-les-risques/gestion-de-la-reputation-de-lentreprise/comment-0).
+- Zero-party data : [Salesforce, définition et exemples](https://www.salesforce.com/ca/marketing/personalization/zero-party-data/), qui reprend la définition de Forrester et distingue ces données déclaratives des données comportementales et des données tierces.
+- PERT : [F2School, dates et marges](https://f2school.com/pert-definition-diagramme-dates-et-marges/), avec `Ti = Min(Tj - dij)`, `MLij = tj - ti - dij` et `MTij = Tj - ti - dij`.
+
 ## Limites
 
 - Aucun test d’import réel dans Wix n’a été effectué.
 - Aucun test navigateur, iPhone, iPad ou TBI n’a été effectué.
 - Les scripts médias n’ont pas été exécutés avec un véritable `assets/media-bank.js`, car ce fichier validé n’est pas disponible.
-- L’exactitude pédagogique des 250 questions n’a pas été intégralement revérifiée. Les vingt-huit questions des cinq lots correctifs restent à valider par l’enseignant avant utilisation avec les élèves ou publication Wix, malgré les sources consultées pour les quatrième et cinquième lots.
+- L’exactitude pédagogique des 250 questions n’a pas été intégralement revérifiée. Les trente-quatre questions des six lots correctifs restent à valider par l’enseignant avant utilisation avec les élèves ou publication Wix, malgré les sources consultées pour les quatrième, cinquième et sixième lots.
 
 ## Fichiers exclus
 

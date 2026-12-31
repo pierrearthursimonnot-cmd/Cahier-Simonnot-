@@ -36,14 +36,15 @@ Le contenu initial n’a pas été modifié pendant le contrôle. Une permutatio
 - Le tiret cadratin de l’en-tête de `assets/quiz-bts.js` a été remplacé par deux-points. Après nouvelle validation de la syntaxe et des 8 tests, le rapport compte 112 alertes, toutes de type `qcm-length-bias`, et 0 erreur de lecture.
 - Six QCM prioritaires ont été retravaillés : RFM, objection client, triangle d’or, RACI A, RACI I et modèle de Lewin. Leurs questions, index `answer` et règles pédagogiques sont inchangés. Après validation de la syntaxe et des 8 tests, le rapport compte 106 alertes `qcm-length-bias` et 0 erreur de lecture.
 - Six autres QCM ont été retravaillés : CRM analytique, CAP, ROAS et ROI, MOE, accompagnement des utilisateurs et communication non verbale. Les questions, index `answer` et règles sont de nouveau conservés. Après validation de la syntaxe et des 8 tests, le rapport compte 100 alertes `qcm-length-bias` et 0 erreur de lecture.
-- Statut du paquet : instantané technique publié sur GitHub, sans validation pédagogique des corrections ni publication Wix.
+- Six QCM supplémentaires ont été retravaillés : NPS, RACI C, WBS, jalon, évitement du risque et résistance au changement. Les questions, index `answer` et règles sont conservés. Après validation de la syntaxe et des 8 tests, le rapport compte 94 alertes `qcm-length-bias` et 0 erreur de lecture.
+- Statut du paquet : instantané technique sans validation pédagogique des corrections et sans publication Wix. Les publications GitHub sont journalisées séparément dans le tableau de suivi.
 
 ## Limites
 
 - Aucun test d’import réel dans Wix n’a été effectué.
 - Aucun test navigateur, iPhone, iPad ou TBI n’a été effectué.
 - Les scripts médias n’ont pas été exécutés avec un véritable `assets/media-bank.js`, car ce fichier validé n’est pas disponible.
-- L’exactitude pédagogique des 250 questions n’a pas été intégralement revérifiée. Les douze questions des deux lots correctifs restent à valider par l’enseignant avant utilisation avec les élèves ou publication Wix.
+- L’exactitude pédagogique des 250 questions n’a pas été intégralement revérifiée. Les dix-huit questions des trois lots correctifs restent à valider par l’enseignant avant utilisation avec les élèves ou publication Wix.
 
 ## Fichiers exclus
 

@@ -277,3 +277,8 @@ L’enseignant a déclaré le 31 décembre 2026 que sa validation couvrait égal
 - Les notebooks qui ne sont pas marqués comme validés.
 - Les doublons et anciennes banques d’archives.
 - Le code miroir contenant des liens Google Docs génériques et des URLs audio `placeholder`.
+
+## État des lieux Wix en lecture seule
+
+- Constaté le 31 décembre 2026 et consigné dans `docs/wix/etat-des-lieux.md`, selon `docs/wix/brief-lecture-seule.md`, avec les outils autorisés `WixREADME` (une fois), `GetBusinessDetails` et `SearchInSite` (sept recherches) ; `SearchSiteApiDocs` une fois, sans résultat exploitable. Aucune écriture, aucun jeton, aucun appel `ExecuteWixAPI`, `CallWixSiteAPI` ou `GenerateVisitorToken`.
+- Site observé : applications Blog, Bookings, CMS, E-commerce (panier et paiement) et Forms installées ; boutique, événements et restaurant absents. Une seule page régulière retournée par la recherche (`/`), portant une génération différente du projet (11 parcours, 97 chapitres, 291 quiz) : les six autres pages du plan sont absentes de la recherche ou non observables, ancres et navigation attendues non observées, description d'accueil non conforme à `docs/wix/seo.csv`, collections CMS non inventoriales sans les outils interdits de la phase. Chaque constat cite son outil ; les écarts sont des constats, pas des corrections.

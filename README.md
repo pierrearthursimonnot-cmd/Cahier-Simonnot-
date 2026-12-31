@@ -6,7 +6,7 @@ Dépôt public contenant les fichiers du portail pédagogique validés technique
 
 - `index.html` : accueil responsive du prototype, recherche, gestion de la progression et liens vers les fiches de révision.
 - `bts-cejm.html`, `bts-ndrc.html`, `bts-sam.html` : fiches de révision statiques générées depuis la banque de QCM, sans script et sans publication des règles pédagogiques.
-- `assets/styles.css` : thème Bleu et Or, polices système, mode sombre, mise en page mobile et styles des fiches.
+- `assets/styles.css` : thème Bleu et Or, polices système, thème clair, sombre et automatique, mise en page mobile, styles des fiches et feuille d'impression A4.
 - `assets/site-core.js` : noyau pur du portail, contrat de progression version 2, validation des scores, recherche et comptage.
 - `assets/home-v3.js` : navigation, lecteur de QCM, export et import local, diffusion de `portail:progress-updated`.
 - `assets/quiz-bts.js` : banque de 250 QCM pour BTS CEJM, BTS NDRC et BTS SAM.
@@ -18,7 +18,13 @@ Dépôt public contenant les fichiers du portail pédagogique validés technique
 - `assets/student-passport.js` : code de progression base64url signé par CRC16, fusion des scores, export et import `.cahier`.
 - `assets/dashboard-app.js` : calcul des acquis, de la moyenne et des chapitres à rattraper, puis rendu du tableau de bord.
 - `scripts/build-course-pages.mjs` : génération des fiches statiques, avec mode `--check` de contrôle de dérive.
+- `assets/theme.js` : choix du thème `automatique`, `clair` ou `sombre`, conservé dans le stockage local et appliqué avant le premier rendu.
 - `scripts/build-sitemap.mjs` : construction du plan de site à partir d'une URL de base absolue.
+- `scripts/build-seo.mjs` : publication complète dans un dossier de sortie, avec `canonical`, `og:url`, plan de site et `robots.txt` pointant vers le sitemap.
+- `scripts/audit-external-links.mjs` et `scripts/external-links-allow.json` : recensement des ressources et liens externes, avec liste d'exceptions motivées.
+- `scripts/bump-cache.mjs` : incrémentation contrôlée de `CACHE_VERSION`, qui refuse une version inférieure ou égale et accepte `--dry-run`.
+- `scripts/migrate-progress.mjs` : conversion d'un export version 1 ou d'un code de progression vers le contrat version 2.
+- `assets/sample-progress.cahier` : exemple de fichier `.cahier` importable, sans données d'élève.
 - `scripts/audit-media-bank.mjs` : audit du registre `assets/media-bank.js`.
 - `scripts/export-media-bank-csv.mjs` : export du registre vers un CSV de suivi des médias Wix.
 - `scripts/import-media-bank-csv.mjs` : réinjection des URLs Wix validées dans le registre média.
@@ -30,6 +36,10 @@ Dépôt public contenant les fichiers du portail pédagogique validés technique
 - `tests/css-tests.mjs` : 4 tests de l'audit et de la purge de la feuille de style.
 - `tests/assets-tests.mjs` : 6 tests du sprite, des liens Docs et des mentions légales.
 - `tests/passport-tests.mjs` : 13 tests du code de progression, du stockage, du rendu et de la page de suivi.
+- `tests/audits-tests.mjs` : 6 tests des audits de contraste, d'accessibilité, de sécurité, de données structurées et d'équilibre des QCM.
+- `tests/production-tests.mjs` : 8 tests de l'impression, des métadonnées OpenGraph, de l'activation du service worker, du versionnement du cache, de la migration, du fichier d'exemple et d'un fuzz du codec.
+- `tests/theme-tests.mjs` : 12 tests du sélecteur de thème, de la cohérence des jetons sombres et du pilotage clavier du lecteur.
+- `tests/publication-tests.mjs` : 10 tests de la publication, de l'idempotence des sorties et de l'audit des adresses externes.
 - `robots.txt` : règles de crawling, ouvertes aux moteurs légitimes.
 - `.github/workflows/ci.yml` : un workflow unique, syntaxe, suites, audits et scan de production à chaque poussée.
 
@@ -69,13 +79,34 @@ node scripts/build-course-pages.mjs --check
 
 Chaque fiche porte un `h1` unique, une section `id="ch01"` à `id="chNN"` par chapitre, les énoncés et leurs options, une `title` de 50 à 65 caractères, une `meta description` de 150 à 160 caractères et des données structurées `Course` anonymes. Les règles pédagogiques et l'index de la bonne réponse ne sont jamais publiés : les corrections restent dans le QCM interactif. Le mode `--check` échoue si les fichiers versionnés divergent de la banque, et la CI l'exécute.
 
+## Publication statique et adresses canoniques
+
 Le plan de site se construit à partir du domaine retenu, qui n'est pas encore arrêté :
 
 ```bash
 node scripts/build-sitemap.mjs --base-url https://exemple.fr --output sitemap.xml
 ```
 
-Tant que le domaine définitif n'est pas fixé, `sitemap.xml` n'est pas versionné et aucune balise canonique absolue n'est publiée. Les en-têtes de sécurité des fiches, dont la politique de sécurité de contenu, relèvent de la configuration du serveur : les fiches ne contiennent aucun script exécutable.
+La publication complète se prépare dans un dossier de sortie, ignoré par Git :
+
+```bash
+node scripts/build-seo.mjs --base-url https://exemple.fr --output build
+```
+
+Le script copie les ressources, écrit `canonical` et `og:url` sur chaque page publiée, génère `sitemap.xml` et complète `robots.txt` avec la ligne `Sitemap:`. Il refuse une adresse de base absente, un dossier hors du dépôt et la racine du dépôt comme cible, et deux exécutions successives produisent des octets identiques.
+
+Tant que le domaine définitif n'est pas fixé, ni `sitemap.xml` ni les balises `canonical` et `og:url` absolues ne sont versionnés : les sources restent propres, seule la sortie porte l'adresse de base. Les en-têtes de sécurité des fiches, dont la politique de sécurité de contenu, relèvent de la configuration du serveur : les fiches ne contiennent aucun script exécutable.
+
+## Adresses externes
+
+`scripts/audit-external-links.mjs` relève les ressources chargées (`script`, `link`, `img`, `iframe`, `video`, `object`, `form`), les liens sortants et les adresses codées en dur dans les modules. Tout hôte absent de `scripts/external-links-allow.json` fait échouer l'audit, `--no-fail` le rendant non bloquant :
+
+```bash
+node scripts/audit-external-links.mjs
+node scripts/audit-external-links.mjs --no-fail index.html assets
+```
+
+Le fichier d'exceptions ne contient que trois entrées, chacune motivée : `www.youtube-nocookie.com` pour le lecteur monté au clic, `docs.google.com` pour les liens documentaires, et les espaces de noms `schema.org`, `w3.org` et `sitemaps.org`, qui ne sont jamais requêtés. Constat actuel : aucune ressource externe chargée, aucun lien externe en dur dans les pages.
 
 ## Passeport élève et tableau de bord
 
@@ -91,11 +122,18 @@ Restent hors de portée dans ce dépôt : `ELV-26-QRC1B`, faute de décodeur QR 
 
 ## Hors ligne et installation
 
-`sw.js` versionne son cache en `cahiers-shell-vN` et précache l'app-shell sous 150 Ko : accueil, feuille de style, noyau, lecteur, page de repli, manifeste et icône. La banque de 250 QCM reste hors du précache et entre en cache à l'usage, ce qui garde l'app-shell léger. Les navigations sont servies en network-first avec repli sur `offline.html`, les autres ressources en cache-first, les anciens caches sont purgés à l'activation et les requêtes non sûres ou hors origine sont ignorées.
+`sw.js` versionne son cache en `cahiers-shell-vN` et précache l'app-shell sous 150 Ko : accueil, feuille de style, thème, noyau, lecteur, page de repli, manifeste et icône. La banque de 250 QCM reste hors du précache et entre en cache à l'usage, ce qui garde l'app-shell léger. Les navigations sont servies en network-first avec repli sur `offline.html`, les autres ressources en cache-first, les anciens caches sont purgés à l'activation et les requêtes non sûres ou hors origine sont ignorées.
 
 `manifest.webmanifest` et `assets/icon.svg` permettent l'installation sur écran d'accueil en affichage autonome. `assets/pwa-register.js` enregistre le service worker après le chargement de la page, sans bloquer le rendu.
 
-Pour changer le contenu précaché, incrémenter `CACHE_VERSION` dans `sw.js` à chaque mise en ligne.
+Pour changer le contenu précaché, incrémenter `CACHE_VERSION` dans `sw.js` à chaque mise en ligne :
+
+```bash
+node scripts/bump-cache.mjs --dry-run
+node scripts/bump-cache.mjs
+```
+
+Le service worker accepte un message `SKIP_WAITING`, ce qui permet d'activer une nouvelle version sans fermer les onglets ouverts.
 
 ## Médias et mesure d'audience
 
@@ -105,7 +143,9 @@ Pour changer le contenu précaché, incrémenter `CACHE_VERSION` dans `sw.js` à
 
 ## Feuille de style, icônes et supports
 
-`scripts/audit-css.mjs` relève les classes mortes, les at-rules dupliquées, les animations et les variables inutilisées. Le mode `--mode prune` retire les règles mortes, y compris celles imbriquées dans une at-rule, sans toucher aux autres. Constat sur `assets/styles.css` : 85 classes déclarées, aucune classe morte, aucune media query dupliquée, aucune variable inutilisée.
+`scripts/audit-css.mjs` relève les classes mortes, les at-rules dupliquées, les animations et les variables inutilisées. Le mode `--mode prune` retire les règles mortes, y compris celles imbriquées dans une at-rule, sans toucher aux autres. Constat sur `assets/styles.css` : 98 classes déclarées, aucune classe morte, aucune media query dupliquée, aucune variable inutilisée.
+
+Le thème suit le réglage du système par défaut. Le bouton d'en-tête parcourt `automatique`, `clair` puis `sombre` et conserve le choix dans la clé `portail_acad_theme`. En mode automatique, la page retire l'attribut `data-theme` pour laisser parler `prefers-color-scheme` ; un choix explicite écrit `data-theme="light"` ou `data-theme="dark"`, servi par un jeu de jetons dédié. L'impression neutralise ces jetons, quel que soit le thème choisi. Les fiches statiques, la page de mentions légales et la page hors ligne restent sans script, par choix de politique de sécurité, et suivent donc le réglage du système.
 
 `assets/icons-sprite.svg` fournit 12 symboles vectoriels sous 4 Ko. `assets/docs-links.js` normalise un lien Google Docs vers `/preview` et masque totalement la zone quand aucun lien n'est renseigné : le registre est vide par défaut, aucune URL fictive n'est versionnée. `mentions-legales.html` est un modèle dont les champs d'identité restent entre crochets, à compléter avant publication.
 
@@ -129,10 +169,11 @@ Commandes de contrôle :
 
 ```bash
 node tests/run-tests.mjs
-node --test tests/site-tests.mjs
-node --test tests/passport-tests.mjs
-node --test tests/pwa-tests.mjs
+for file in tests/*-tests.mjs; do node --test "$file"; done
 node scripts/build-course-pages.mjs --check
+node scripts/build-seo.mjs --base-url https://exemple.fr --output build
+node scripts/audit-css.mjs
+node scripts/audit-external-links.mjs
 ```
 
 ## Préparer une intégration Wix Headless

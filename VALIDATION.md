@@ -4,7 +4,7 @@ Date du contrôle : 31 décembre 2026.
 
 ## Contrôles réussis
 
-- Syntaxe JavaScript validée avec `node --check` pour les cinq fichiers de production et le lanceur de tests.
+- Syntaxe JavaScript validée avec `node --check` pour les huit fichiers du paquet, scripts, tests et fixtures compris.
 - Banque BTS : 3 cours, 25 chapitres et 250 QCM.
 - Répartition : 120 QCM CEJM, 80 QCM NDRC et 50 QCM SAM.
 - Dix questions par chapitre.
@@ -40,6 +40,7 @@ Le contenu initial n’a pas été modifié pendant le contrôle. Une permutatio
 - Quatre QCM sourcés ont été retravaillés : droit sui generis des bases de données, subordination juridique, Core Web Vitals et ratio LTV/CAC. Les questions et index `answer` sont conservés. Les règles sont précisées et celle du LTV/CAC ne présente plus le seuil de 3:1 comme une garantie de rentabilité. Après validation de la syntaxe et des 8 tests, le rapport compte 90 alertes `qcm-length-bias` et 0 erreur de lecture. Aucune des quatre lignes modifiées n’est signalée.
 - Six QCM supplémentaires ont été retravaillés : ZMOT, up-selling, réassurance sur une fiche produit, calendrier éditorial, lead magnet et date au plus tôt dans un réseau PERT. Les questions, index `answer`, règles et options correctes sont conservés. Les distracteurs sont réécrits pour être plus plausibles et de longueur comparable. La comparaison structurelle confirme exactement six objets modifiés et une répartition des réponses inchangée. Après validation de la syntaxe et des 8 tests, le rapport compte 84 alertes `qcm-length-bias` et 0 erreur de lecture. Aucune des six lignes modifiées n’est signalée.
 - Six QCM supplémentaires ont été retravaillés : Social Selling Index LinkedIn, bad buzz, zero-party data, date au plus tard dans un réseau PERT, marge totale et marge libre. Les questions, index `answer`, règles et options correctes sont conservés. Les distracteurs sont réécrits pour être plausibles et de longueur comparable. La comparaison structurelle confirme exactement six objets modifiés et une répartition des réponses inchangée. Après validation de la syntaxe des 8 fichiers JavaScript et des 8 tests, le rapport compte 78 alertes `qcm-length-bias` et 0 erreur de lecture. Aucune des six lignes modifiées n’est signalée.
+- Six QCM supplémentaires ont été retravaillés : clause de non-concurrence, télétravail, prospection électronique B2B, premier e-mail de panier abandonné, Cost Variance et clôture de projet. Les questions, index `answer`, règles et options correctes sont conservés. Les distracteurs sont réécrits pour être plausibles et de longueur comparable, avec un ratio entre la longueur de la réponse et la longueur moyenne des distracteurs compris entre 0,92 et 1,01. La comparaison structurelle confirme exactement six objets modifiés aux lignes 89, 92, 214, 225, 307 et 313, sans changement de la répartition des réponses. Après validation de la syntaxe des 8 fichiers JavaScript et des 8 tests, le rapport compte 72 alertes `qcm-length-bias` et 0 erreur de lecture. Aucune des six lignes modifiées n’est signalée.
 - Statut du paquet : instantané technique sans validation pédagogique par l’enseignant et sans publication Wix. Les publications GitHub sont journalisées séparément dans le tableau de suivi.
 
 ### Sources du quatrième lot
@@ -65,12 +66,21 @@ Le contenu initial n’a pas été modifié pendant le contrôle. Une permutatio
 - Zero-party data : [Salesforce, définition et exemples](https://www.salesforce.com/ca/marketing/personalization/zero-party-data/), qui reprend la définition de Forrester et distingue ces données déclaratives des données comportementales et des données tierces.
 - PERT : [F2School, dates et marges](https://f2school.com/pert-definition-diagramme-dates-et-marges/), avec `Ti = Min(Tj - dij)`, `MLij = tj - ti - dij` et `MTij = Tj - ti - dij`.
 
+### Sources du septième lot
+
+- Clause de non-concurrence : [Code du travail numérique, conditions de validité](https://code.travail.gouv.fr/fiche-service-public/quest-ce-quune-clause-de-non-concurrence), qui énumère les critères cumulatifs, la limitation dans le temps et l’espace, la protection des intérêts légitimes et la contrepartie financière. La fiche précise aussi que la contrepartie reste due en cas de démission ou de licenciement pour faute grave.
+- Télétravail : [Code du travail, article L. 1222-9](https://code.travail.gouv.fr/code-du-travail/l1222-9), qui prévoit l’accord collectif ou, à défaut, la charte de l’employeur après avis du CSE, puis la formalisation de l’accord mutuel en l’absence de ces deux dispositifs.
+- Prospection B2B : [CNIL, prospection commerciale électronique](https://www.cnil.fr/fr/la-prospection-commerciale-par-courrier-electronique-sms-mms-et-automate-dappel), qui demande une information et une opposition simple et gratuite lorsque la sollicitation est en rapport avec la profession de la personne démarchée.
+- Panier abandonné : [Mailchimp, conseils et délais](https://mailchimp.com/marketing-glossary/abandoned-cart/), qui recommande un premier e-mail sous 1 à 2 heures, [Klaviyo, création d’un flux](https://help.klaviyo.com/hc/fr-fr/articles/115002779411), qui recommande généralement 2 à 4 heures, et [Shopify, bonnes pratiques](https://www.shopify.com/blog/abandoned-cart-emails), qui propose aussi 2 à 4 heures en demandant d’affiner avec les statistiques de la boutique. La fourchette de 1 à 4 heures conservée dans le QCM est un repère pédagogique indicatif, pas une règle universelle.
+- Clôture de projet : [Visual Paradigm, clôture et leçons apprises](https://skills.visual-paradigm.com/fr/docs/pmbok-essentials-for-beginners/pmbok-practices-explained/pmbok-project-closure-complete-guide/), qui présente la libération des ressources, la clôture des contrats, l’archivage et la capitalisation des enseignements.
+- Cost Variance : [Project Management Institute, lecture de la valeur acquise](https://www.pmi.org/blog/earned-value-management), avec `CV = EV - AC` et l’interprétation d’un CV négatif comme un dépassement budgétaire.
+
 ## Limites
 
 - Aucun test d’import réel dans Wix n’a été effectué.
 - Aucun test navigateur, iPhone, iPad ou TBI n’a été effectué.
 - Les scripts médias n’ont pas été exécutés avec un véritable `assets/media-bank.js`, car ce fichier validé n’est pas disponible.
-- L’exactitude pédagogique des 250 questions n’a pas été intégralement revérifiée. Les trente-quatre questions des six lots correctifs restent à valider par l’enseignant avant utilisation avec les élèves ou publication Wix, malgré les sources consultées pour les quatrième, cinquième et sixième lots.
+- L’exactitude pédagogique des 250 questions n’a pas été intégralement revérifiée. Les quarante questions des sept lots correctifs restent à valider par l’enseignant avant utilisation avec les élèves ou publication Wix, malgré les sources consultées pour les quatrième, cinquième, sixième et septième lots.
 
 ## Fichiers exclus
 

@@ -51,17 +51,52 @@ test("La normalisation et l’échappement HTML sont stables", () => {
   assert.equal(core.escapeHtml("<b>A & B</b>\"'"), "&lt;b&gt;A &amp; B&lt;/b&gt;&quot;&#039;");
 });
 
-test("Les scores importés sont validés et le meilleur score est conservé", () => {
-  const current = { version: 1, scores: { "bts-cejm": { ch01: 8 } } };
-  const incoming = { version: 1, scores: { "bts-cejm": { ch01: 5, ch02: 9 }, "bts-sam": { ch01: 7 } } };
+test("Le contrat v2 valide les scores et conserve le meilleur score", () => {
+  assert.equal(core.version, 2);
+  assert.equal(core.storageKey, "portail_acad_progress_v2");
+  assert.equal(core.progressEvent, "portail:progress-updated");
+  assert.deepEqual(plain(core.emptyProgress()), { version: 2, courses: {} });
+  const current = { version: 2, courses: { "bts-cejm": { quizScores: { ch01: 8 } } } };
+  const incoming = { version: 2, courses: { "bts-cejm": { quizScores: { ch01: 5, ch02: 9 } }, "bts-sam": { quizScores: { ch01: 7 } } } };
   const merged = core.mergeProgress(current, incoming, bank);
-  assert.equal(merged.scores["bts-cejm"].ch01, 8);
-  assert.equal(merged.scores["bts-cejm"].ch02, 9);
-  assert.equal(merged.scores["bts-sam"].ch01, 7);
+  assert.equal(merged.version, 2);
+  assert.equal(merged.courses["bts-cejm"].quizScores.ch01, 8);
+  assert.equal(merged.courses["bts-cejm"].quizScores.ch02, 9);
+  assert.equal(merged.courses["bts-sam"].quizScores.ch01, 7);
   assert.deepEqual(plain(core.summarizeProgress(merged, bank)), { completed: 3, average: 8 });
-  const invalid = core.validateProgress({ version: 1, scores: { "bts-cejm": { ch01: 11, ch02: -2, ch03: null, ch04: "7", ch99: 4 }, inconnue: { ch01: 5 } } }, bank);
-  assert.deepEqual(plain(invalid), { version: 1, scores: {} });
+  const invalid = core.validateProgress({ version: 2, courses: { "bts-cejm": { quizScores: { ch01: 11, ch02: -2, ch03: null, ch04: "7", ch99: 4 } }, inconnue: { quizScores: { ch01: 5 } } } }, bank);
+  assert.deepEqual(plain(invalid), { version: 2, courses: {} });
+  assert.equal(core.validateProgress({ version: 1, scores: {} }, bank), null);
   assert.equal(core.validateProgress({ version: 2, scores: {} }, bank), null);
+});
+
+test("Le seuil de maîtrise et le dernier chapitre sont consignés", () => {
+  let progress = core.emptyProgress();
+  progress = core.recordScore(progress, "bts-cejm", "ch01", 9, bank);
+  progress = core.recordScore(progress, "bts-cejm", "ch02", 6, bank);
+  progress = core.recordScore(progress, "bts-cejm", "ch01", 4, bank);
+  const course = progress.courses["bts-cejm"];
+  assert.deepEqual(plain(course.chaptersCompleted), ["ch01"]);
+  assert.equal(course.quizScores.ch01, 9);
+  assert.equal(course.quizScores.ch02, 6);
+  assert.equal(course.bestScore, 9);
+  assert.equal(course.lastVisitedChapter, "ch01");
+  assert.equal(typeof course.updatedAt, "number");
+  assert.deepEqual(plain(core.recordScore(progress, "bts-cejm", "ch03", 11, bank)), plain(progress));
+  assert.deepEqual(plain(core.recordScore(progress, "inconnu", "ch01", 5, bank)), plain(progress));
+});
+
+test("Les exports version 1 sont migrés vers le contrat version 2", () => {
+  const legacy = { version: 1, scores: { "bts-cejm": { ch01: 8, ch02: 10 }, "bts-sam": { ch01: 7 } } };
+  const migrated = core.migrateProgress(legacy, bank);
+  assert.equal(migrated.version, 2);
+  assert.equal(migrated.courses["bts-cejm"].quizScores.ch01, 8);
+  assert.equal(migrated.courses["bts-cejm"].bestScore, 10);
+  assert.deepEqual(plain(migrated.courses["bts-cejm"].chaptersCompleted), ["ch01", "ch02"]);
+  assert.equal(migrated.courses["bts-sam"].chaptersCompleted.length, 0);
+  assert.deepEqual(plain(core.summarizeProgress(migrated, bank)), { completed: 3, average: 8.3 });
+  assert.equal(core.migrateProgress({ version: 3 }, bank), null);
+  assert.equal(core.migrateProgress(null, bank), null);
 });
 
 test("Les références HTML sont locales et les ancres existent", () => {

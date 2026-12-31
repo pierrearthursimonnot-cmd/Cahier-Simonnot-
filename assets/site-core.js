@@ -6,6 +6,13 @@ const CAHIERS_COURSES = Object.freeze([
   { id: "bts-sam", name: "BTS SAM", short: "SAM" }
 ]);
 
+const CAHIERS_VERSION = 2;
+const CAHIERS_STORAGE_KEY = "portail_acad_progress_v2";
+const CAHIERS_LEGACY_STORAGE_KEY = "cahiers-simonnot-progress-v1";
+const CAHIERS_EVENT = "portail:progress-updated";
+const CAHIERS_MASTERY = 8;
+const CAHIERS_CHAPTER = /^ch\d{2}$/;
+
 function cahiersNormalize(value) {
   return String(value ?? "")
     .normalize("NFD")
@@ -27,46 +34,104 @@ function cahiersEscapeHtml(value) {
 }
 
 function cahiersEmptyProgress() {
-  return { version: 1, scores: {} };
+  return { version: CAHIERS_VERSION, courses: {} };
+}
+
+function cahiersEntry(quizScores, lastVisitedChapter, updatedAt) {
+  const chaptersCompleted = Object.keys(quizScores)
+    .filter((chapterId) => quizScores[chapterId] >= CAHIERS_MASTERY)
+    .sort();
+  const entry = {
+    chaptersCompleted,
+    quizScores,
+    bestScore: Math.max(...Object.values(quizScores))
+  };
+  if (lastVisitedChapter) entry.lastVisitedChapter = lastVisitedChapter;
+  if (Number.isFinite(updatedAt)) entry.updatedAt = updatedAt;
+  return entry;
 }
 
 function cahiersValidateProgress(value, bank = null) {
-  if (!value || typeof value !== "object" || value.version !== 1) return null;
-  if (!value.scores || typeof value.scores !== "object" || Array.isArray(value.scores)) return null;
-  const scores = {};
-  for (const [courseId, chapters] of Object.entries(value.scores)) {
-    if (!CAHIERS_COURSES.some((course) => course.id === courseId)) continue;
-    if (!chapters || typeof chapters !== "object" || Array.isArray(chapters)) continue;
-    if (bank && (!bank[courseId] || typeof bank[courseId] !== "object")) continue;
-    for (const [chapterId, rawScore] of Object.entries(chapters)) {
-      if (!/^ch\d{2}$/.test(chapterId)) continue;
-      if (bank && !Array.isArray(bank[courseId][chapterId])) continue;
+  if (!value || typeof value !== "object" || value.version !== CAHIERS_VERSION) return null;
+  if (!value.courses || typeof value.courses !== "object" || Array.isArray(value.courses)) return null;
+  const courses = {};
+  for (const course of CAHIERS_COURSES) {
+    const raw = value.courses[course.id];
+    if (!raw || typeof raw !== "object" || Array.isArray(raw)) continue;
+    const known = bank && bank[course.id] && typeof bank[course.id] === "object"
+      ? Object.keys(bank[course.id])
+      : null;
+    const rawScores = raw.quizScores && typeof raw.quizScores === "object" && !Array.isArray(raw.quizScores)
+      ? raw.quizScores
+      : {};
+    const quizScores = {};
+    for (const [chapterId, rawScore] of Object.entries(rawScores)) {
+      if (!CAHIERS_CHAPTER.test(chapterId)) continue;
+      if (known && !known.includes(chapterId)) continue;
       const score = typeof rawScore === "number" ? rawScore : Number.NaN;
       if (!Number.isInteger(score) || score < 0 || score > 10) continue;
-      if (!scores[courseId]) scores[courseId] = {};
-      scores[courseId][chapterId] = score;
+      quizScores[chapterId] = score;
     }
+    if (!Object.keys(quizScores).length) continue;
+    const lastVisited = CAHIERS_CHAPTER.test(String(raw.lastVisitedChapter ?? "")) ? raw.lastVisitedChapter : null;
+    courses[course.id] = cahiersEntry(quizScores, lastVisited, raw.updatedAt);
   }
-  return { version: 1, scores };
+  return { version: CAHIERS_VERSION, courses };
+}
+
+function cahiersMigrateProgress(value, bank = null) {
+  const direct = cahiersValidateProgress(value, bank);
+  if (direct) return direct;
+  if (!value || typeof value !== "object" || value.version !== 1) return null;
+  if (!value.scores || typeof value.scores !== "object" || Array.isArray(value.scores)) return null;
+  const courses = {};
+  for (const [courseId, chapters] of Object.entries(value.scores)) {
+    if (!chapters || typeof chapters !== "object" || Array.isArray(chapters)) continue;
+    courses[courseId] = { quizScores: chapters };
+  }
+  return cahiersValidateProgress({ version: CAHIERS_VERSION, courses }, bank);
 }
 
 function cahiersMergeProgress(current, incoming, bank = null) {
   const left = cahiersValidateProgress(current, bank) || cahiersEmptyProgress();
-  const right = cahiersValidateProgress(incoming, bank) || cahiersEmptyProgress();
-  const merged = cahiersValidateProgress(left, bank);
-  for (const [courseId, chapters] of Object.entries(right.scores)) {
-    if (!merged.scores[courseId]) merged.scores[courseId] = {};
-    for (const [chapterId, score] of Object.entries(chapters)) {
-      const previous = merged.scores[courseId][chapterId];
-      merged.scores[courseId][chapterId] = typeof previous === "number" ? Math.max(previous, score) : score;
+  const right = cahiersMigrateProgress(incoming, bank) || cahiersEmptyProgress();
+  const courses = {};
+  for (const course of CAHIERS_COURSES) {
+    const mine = left.courses[course.id];
+    const theirs = right.courses[course.id];
+    if (!mine && !theirs) continue;
+    const quizScores = { ...(mine ? mine.quizScores : {}), ...(theirs ? theirs.quizScores : {}) };
+    for (const [chapterId, score] of Object.entries(mine ? mine.quizScores : {})) {
+      const other = theirs ? theirs.quizScores[chapterId] : undefined;
+      quizScores[chapterId] = typeof other === "number" ? Math.max(score, other) : score;
     }
+    const newest = !theirs || (mine && (mine.updatedAt || 0) >= (theirs.updatedAt || 0)) ? mine : theirs;
+    courses[course.id] = cahiersEntry(
+      quizScores,
+      newest ? newest.lastVisitedChapter : null,
+      newest ? newest.updatedAt : undefined
+    );
   }
-  return merged;
+  return { version: CAHIERS_VERSION, courses };
+}
+
+function cahiersRecordScore(value, courseId, chapterId, score, bank = null) {
+  const progress = cahiersValidateProgress(value, bank) || cahiersEmptyProgress();
+  const known = CAHIERS_COURSES.some((course) => course.id === courseId);
+  if (!known || !CAHIERS_CHAPTER.test(String(chapterId))) return progress;
+  if (bank && !Array.isArray(bank[courseId]?.[chapterId])) return progress;
+  if (!Number.isInteger(score) || score < 0 || score > 10) return progress;
+  const entry = progress.courses[courseId] || { quizScores: {} };
+  const previous = entry.quizScores[chapterId];
+  const best = typeof previous === "number" ? Math.max(previous, score) : score;
+  const courses = { ...progress.courses };
+  courses[courseId] = cahiersEntry({ ...entry.quizScores, [chapterId]: best }, chapterId, Date.now());
+  return { version: CAHIERS_VERSION, courses };
 }
 
 function cahiersSummarizeProgress(value, bank = null) {
   const progress = cahiersValidateProgress(value, bank) || cahiersEmptyProgress();
-  const scores = Object.values(progress.scores).flatMap((chapters) => Object.values(chapters));
+  const scores = Object.values(progress.courses).flatMap((course) => Object.values(course.quizScores));
   const completed = scores.length;
   const average = completed
     ? Math.round((scores.reduce((total, score) => total + score, 0) / completed) * 10) / 10
@@ -128,12 +193,19 @@ function cahiersFilterQuestions(bank, query, limit = 12) {
 
 window.CahiersCore = Object.freeze({
   courses: CAHIERS_COURSES,
+  version: CAHIERS_VERSION,
+  storageKey: CAHIERS_STORAGE_KEY,
+  legacyStorageKey: CAHIERS_LEGACY_STORAGE_KEY,
+  progressEvent: CAHIERS_EVENT,
+  masteryThreshold: CAHIERS_MASTERY,
   normalize: cahiersNormalize,
   escapeHtml: cahiersEscapeHtml,
   emptyProgress: cahiersEmptyProgress,
   validateProgress: cahiersValidateProgress,
+  migrateProgress: cahiersMigrateProgress,
   mergeProgress: cahiersMergeProgress,
   summarizeProgress: cahiersSummarizeProgress,
+  recordScore: cahiersRecordScore,
   countBank: cahiersCountBank,
   filterQuestions: cahiersFilterQuestions
 });

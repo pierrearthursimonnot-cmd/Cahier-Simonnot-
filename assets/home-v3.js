@@ -3,7 +3,7 @@
 window.addEventListener("DOMContentLoaded", () => {
   const core = window.CahiersCore;
   const bank = window.QUIZ_BANK || {};
-  const storageKey = "cahiers-simonnot-progress-v1";
+  const storageKey = core ? core.storageKey : "portail_acad_progress_v2";
   const elements = {
     courseList: document.getElementById("course-list"),
     searchInput: document.getElementById("search-input"),
@@ -60,8 +60,25 @@ window.addEventListener("DOMContentLoaded", () => {
   function loadProgress() {
     try {
       const raw = window.localStorage.getItem(storageKey);
+      if (raw) {
+        const parsed = core.validateProgress(JSON.parse(raw), bank);
+        if (parsed) return parsed;
+      }
+    } catch (error) {
+      return adoptLegacyProgress();
+    }
+    return adoptLegacyProgress();
+  }
+
+  function adoptLegacyProgress() {
+    try {
+      const raw = window.localStorage.getItem(core.legacyStorageKey);
       if (!raw) return core.emptyProgress();
-      return core.validateProgress(JSON.parse(raw), bank) || core.emptyProgress();
+      const migrated = core.migrateProgress(JSON.parse(raw), bank);
+      if (!migrated) return core.emptyProgress();
+      window.localStorage.setItem(storageKey, JSON.stringify(migrated));
+      window.localStorage.removeItem(core.legacyStorageKey);
+      return migrated;
     } catch (error) {
       return core.emptyProgress();
     }
@@ -70,11 +87,14 @@ window.addEventListener("DOMContentLoaded", () => {
   function saveProgress() {
     try {
       window.localStorage.setItem(storageKey, JSON.stringify(progress));
-      return true;
     } catch (error) {
       showToast("Le stockage local est indisponible. Exportez vos scores pour les conserver.");
       return false;
     }
+    window.dispatchEvent(new CustomEvent(core.progressEvent, {
+      detail: { progress, summary: core.summarizeProgress(progress, bank) }
+    }));
+    return true;
   }
 
   function courseById(courseId) {
@@ -86,7 +106,7 @@ window.addEventListener("DOMContentLoaded", () => {
   }
 
   function scoreFor(courseId, chapterId) {
-    const value = progress.scores[courseId]?.[chapterId];
+    const value = progress.courses[courseId]?.quizScores?.[chapterId];
     return typeof value === "number" ? value : null;
   }
 
@@ -232,9 +252,7 @@ window.addEventListener("DOMContentLoaded", () => {
     }, 0);
     state.score = score;
     state.finished = true;
-    const previous = scoreFor(state.courseId, state.chapterId);
-    if (!progress.scores[state.courseId]) progress.scores[state.courseId] = {};
-    progress.scores[state.courseId][state.chapterId] = previous === null ? score : Math.max(previous, score);
+    progress = core.recordScore(progress, state.courseId, state.chapterId, score, bank);
     saveProgress();
     renderCourses();
     renderProgress();
@@ -263,7 +281,7 @@ window.addEventListener("DOMContentLoaded", () => {
   function progressEntries() {
     const entries = [];
     for (const course of core.courses) {
-      const chapters = progress.scores[course.id] || {};
+      const chapters = progress.courses[course.id]?.quizScores || {};
       for (const chapterId of Object.keys(chapters).sort()) {
         entries.push({ course, chapterId, score: chapters[chapterId] });
       }
@@ -310,7 +328,7 @@ window.addEventListener("DOMContentLoaded", () => {
     if (!file) return;
     try {
       const parsed = JSON.parse(await file.text());
-      const incoming = core.validateProgress(parsed, bank);
+      const incoming = core.migrateProgress(parsed, bank);
       if (!incoming) throw new Error("Format invalide");
       progress = core.mergeProgress(progress, incoming, bank);
       saveProgress();
@@ -319,7 +337,7 @@ window.addEventListener("DOMContentLoaded", () => {
       elements.progressHelp.textContent = "Import terminé. Le meilleur score est conservé pour chaque chapitre.";
       showToast("Progression importée.");
     } catch (error) {
-      elements.progressHelp.textContent = "Fichier illisible. Utilisez un export .cahier version 1 avec des scores de 0 à 10.";
+      elements.progressHelp.textContent = "Fichier illisible. Utilisez un export .cahier version 1 ou 2 avec des scores de 0 à 10.";
       showToast("Import refusé, format invalide.");
     } finally {
       event.target.value = "";
@@ -332,6 +350,7 @@ window.addEventListener("DOMContentLoaded", () => {
     progress = core.emptyProgress();
     try {
       window.localStorage.removeItem(storageKey);
+      window.localStorage.removeItem(core.legacyStorageKey);
     } catch (error) {
       showToast("Le stockage local est indisponible.");
     }
@@ -374,7 +393,7 @@ window.addEventListener("DOMContentLoaded", () => {
   });
 
   window.addEventListener("storage", (event) => {
-    if (event.key !== storageKey) return;
+    if (event.key !== storageKey && event.key !== core.legacyStorageKey) return;
     progress = loadProgress();
     renderCourses();
     renderProgress();

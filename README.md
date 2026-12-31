@@ -21,6 +21,7 @@ Dépôt public contenant les fichiers du portail pédagogique validés technique
 - `scripts/build-course-pages.mjs` : génération des fiches statiques, avec mode `--check` de contrôle de dérive.
 - `assets/theme.js` : choix du thème `automatique`, `clair` ou `sombre`, conservé dans le stockage local et appliqué avant le premier rendu.
 - `scripts/build-sitemap.mjs` : construction du plan de site à partir d'une URL de base absolue.
+- `scripts/build-wix-kit.mjs` et `docs/wix/` : kit d'import Wix généré depuis les pages et la banque (SEO, volumes, modèle CMS, médias), avec plan de pages, runbook MCP et recette.
 - `scripts/build-seo.mjs` : publication complète dans un dossier de sortie, avec `canonical`, `og:url`, plan de site et `robots.txt` pointant vers le sitemap.
 - `scripts/audit-external-links.mjs` et `scripts/external-links-allow.json` : recensement des ressources et liens externes, avec liste d'exceptions motivées.
 - `scripts/bump-cache.mjs` : incrémentation contrôlée de `CACHE_VERSION`, qui refuse une version inférieure ou égale et accepte `--dry-run`.
@@ -42,6 +43,7 @@ Dépôt public contenant les fichiers du portail pédagogique validés technique
 - `tests/production-tests.mjs` : 8 tests de l'impression, des métadonnées OpenGraph, de l'activation du service worker, du versionnement du cache, de la migration, du fichier d'exemple et d'un fuzz du codec.
 - `tests/theme-tests.mjs` : 12 tests du sélecteur de thème, de la cohérence des jetons sombres et du pilotage clavier du lecteur.
 - `tests/publication-tests.mjs` : 10 tests de la publication, de l'idempotence des sorties et de l'audit des adresses externes.
+- `tests/wix-kit-tests.mjs` : 10 tests du kit Wix, de la cohérence SEO et des volumes, du modèle CMS et de l'absence de secret.
 - `robots.txt` : règles de crawling, ouvertes aux moteurs légitimes.
 - `.github/workflows/ci.yml` : un workflow unique, syntaxe, suites, audits et scan de production à chaque poussée.
 
@@ -162,6 +164,19 @@ Le service worker accepte un message `SKIP_WAITING`, ce qui permet d'activer une
 Le thème suit le réglage du système par défaut. Le bouton d'en-tête parcourt `automatique`, `clair` puis `sombre` et conserve le choix dans la clé `portail_acad_theme`. En mode automatique, la page retire l'attribut `data-theme` pour laisser parler `prefers-color-scheme` ; un choix explicite écrit `data-theme="light"` ou `data-theme="dark"`, servi par un jeu de jetons dédié. L'impression neutralise ces jetons, quel que soit le thème choisi. Les fiches statiques, la page de mentions légales et la page hors ligne restent sans script, par choix de politique de sécurité, et suivent donc le réglage du système.
 
 `assets/icons-sprite.svg` fournit 12 symboles vectoriels sous 4 Ko. `assets/docs-links.js` normalise un lien Google Docs vers `/preview` et masque totalement la zone quand aucun lien n'est renseigné : le registre est vide par défaut, aucune URL fictive n'est versionnée. `mentions-legales.html` est un modèle dont les champs d'identité restent entre crochets, à compléter avant publication.
+
+## Kit d'import Wix
+
+Le dossier `docs/wix/` prépare le portage dans Wix sans rien inventer : tout est généré depuis les pages et la banque, puis vérifié par test.
+
+```bash
+node scripts/build-wix-kit.mjs
+node scripts/build-wix-kit.mjs --check
+```
+
+Il contient le plan SEO page par page, les volumes par parcours, le modèle des trois collections CMS, les médias à téléverser, le plan de pages, un runbook d'appels MCP et une checklist de recette. Le modèle CMS exclut volontairement toute donnée d'élève : la progression reste sur l'appareil.
+
+Le connecteur Wix de la session expose une surface visiteur, sans authentification, avec deux outils destructifs (`CallWixSiteAPI`, `ExecuteWixAPI`) et sans les outils d'administration du site. Il permet un état des lieux, pas la création de pages, l'écriture des collections ni la publication. Les quatre fonctions interactives du portail (recherche, lecteur, progression, hors ligne) exigent du Velo ou une architecture Headless.
 
 ## Périmètre important
 

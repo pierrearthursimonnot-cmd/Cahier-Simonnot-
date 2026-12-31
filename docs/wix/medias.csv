@@ -1,0 +1,4 @@
+fichier,octets,role,cible_wix
+assets/icon.svg,503,Icône du site et de l'application installable,"Identité du site, favicon et icône PWA"
+assets/icons-sprite.svg,3280,Sprite de 12 icônes d'interface,"Icônes des sections, si le thème Wix ne les fournit pas"
+manifest.webmanifest,536,Manifeste d'installation,"Réglages PWA du site Wix, si l'offre les expose"

@@ -53,6 +53,11 @@ jobs:
           [ -f scripts/build-sitemap.mjs ] || exit 0
           node scripts/build-sitemap.mjs --base-url https://exemple.invalid > /dev/null
 
+      - name: Vérifier le kit d'import Wix
+        run: |
+          [ -f scripts/build-wix-kit.mjs ] || exit 0
+          node scripts/build-wix-kit.mjs --check
+
       - name: Vérifier la publication avec adresse de base
         run: |
           [ -f scripts/build-seo.mjs ] || exit 0

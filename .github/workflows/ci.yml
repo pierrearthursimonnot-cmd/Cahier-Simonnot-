@@ -53,6 +53,13 @@ jobs:
           [ -f scripts/build-sitemap.mjs ] || exit 0
           node scripts/build-sitemap.mjs --base-url https://exemple.invalid > /dev/null
 
+      - name: Auditer accessibilité, sécurité et données structurées
+        run: |
+          for script in scripts/audit-contrast.mjs scripts/audit-aria.mjs scripts/audit-csp.mjs scripts/audit-jsonld.mjs scripts/audit-qcm-balance.mjs; do
+            [ -f "$script" ] || continue
+            node "$script" > /dev/null
+          done
+
       - name: Scanner la production
         run: |
           fichiers="assets scripts"

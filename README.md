@@ -9,6 +9,7 @@ Dépôt public contenant les fichiers du portail pédagogique validés technique
 - `assets/styles.css` : thème Bleu et Or, polices système, thème clair, sombre et automatique, mise en page mobile, styles des fiches et feuille d'impression A4.
 - `assets/site-core.js` : noyau pur du portail, contrat de progression version 2, validation des scores, recherche et comptage.
 - `assets/home-v3.js` : navigation, lecteur de QCM, export et import local, diffusion de `portail:progress-updated`.
+- `assets/search-index.js` : index des 25 chapitres et des 250 questions, classement documenté, regroupement par parcours et navigation clavier dans les résultats.
 - `assets/quiz-bts.js` : banque de 250 QCM pour BTS CEJM, BTS NDRC et BTS SAM.
 - `sw.js`, `manifest.webmanifest`, `offline.html`, `assets/pwa-register.js`, `assets/icon.svg` : app-shell hors ligne, installation sur écran d'accueil et page de repli.
 - `assets/youtube-lite-rgpd.js`, `assets/consent-analytics.js` : façade vidéo sans cookie et coupe-circuit de mesure d'audience.
@@ -31,7 +32,8 @@ Dépôt public contenant les fichiers du portail pédagogique validés technique
 - `scripts/audit-anti-ia.mjs` : analyse statique des tics, typographie, commentaires et biais possibles des QCM.
 - `tests/run-tests.mjs` : 8 tests automatisés du scanner, avec fixtures propres et déclencheurs.
 - `tests/site-tests.mjs` : 14 tests du socle, du contrat de progression, de la recherche, des scores, des fiches statiques et du plan de site.
-- `tests/pwa-tests.mjs` : 7 tests du précache, du repli hors ligne, du manifeste et de l'enregistrement.
+- `tests/pwa-tests.mjs` : 8 tests du précache, du repli hors ligne, du manifeste, de l'enregistrement et du bandeau réseau.
+- `tests/search-tests.mjs` : 10 tests de l'index de recherche, du classement, du regroupement et du pilotage clavier.
 - `tests/rgpd-tests.mjs` : 6 tests de la façade vidéo et du coupe-circuit d'analytique.
 - `tests/css-tests.mjs` : 4 tests de l'audit et de la purge de la feuille de style.
 - `tests/assets-tests.mjs` : 6 tests du sprite, des liens Docs et des mentions légales.
@@ -108,6 +110,18 @@ node scripts/audit-external-links.mjs --no-fail index.html assets
 
 Le fichier d'exceptions ne contient que trois entrées, chacune motivée : `www.youtube-nocookie.com` pour le lecteur monté au clic, `docs.google.com` pour les liens documentaires, et les espaces de noms `schema.org`, `w3.org` et `sitemaps.org`, qui ne sont jamais requêtés. Constat actuel : aucune ressource externe chargée, aucun lien externe en dur dans les pages.
 
+## Recherche locale
+
+`assets/search-index.js` construit, au chargement, un index des chapitres et des questions à partir de `assets/quiz-bts.js` : aucun titre n'est inventé, les libellés sont dérivés des identifiants réels (`Chapitre 07`).
+
+Ordre de pertinence, appliqué avant la limite de douze résultats :
+
+1. une requête de type `chapitre 7`, `ch7` ou `ch 07` renvoie d'abord les chapitres demandés, un par parcours ;
+2. sinon, au plus trois chapitres dont le contenu contient la requête, du plus dense au moins dense ;
+3. puis les questions, par nombre d'occurrences décroissant, à égalité par ordre de parcours, de chapitre et de question.
+
+Les résultats sont regroupés par parcours, avec un compteur par groupe. Au clavier, la flèche bas depuis le champ de saisie ouvre la liste, les flèches parcourent les résultats, `Entrée` ouvre le premier résultat depuis la saisie, `Échap` efface la recherche et rend le focus au champ. `Ctrl` ou `Cmd` avec `K` mène à la recherche depuis n'importe où sur la page.
+
 ## Passeport élève et tableau de bord
 
 `assets/student-passport.js` encode la progression dans un code court, transmissible sans serveur : base64url, un octet par chapitre portant son numéro et son score, puis une signature CRC16. Un code complet des trois parcours fait moins de 200 caractères, contre une limite de 2 Ko. Le décodeur rejette toute altération, tout octet superflu et tout score hors de 1 à 10. La fusion conserve le meilleur score par chapitre.
@@ -122,7 +136,7 @@ Restent hors de portée dans ce dépôt : `ELV-26-QRC1B`, faute de décodeur QR 
 
 ## Hors ligne et installation
 
-`sw.js` versionne son cache en `cahiers-shell-vN` et précache l'app-shell sous 150 Ko : accueil, feuille de style, thème, noyau, lecteur, page de repli, manifeste et icône. La banque de 250 QCM reste hors du précache et entre en cache à l'usage, ce qui garde l'app-shell léger. Les navigations sont servies en network-first avec repli sur `offline.html`, les autres ressources en cache-first, les anciens caches sont purgés à l'activation et les requêtes non sûres ou hors origine sont ignorées.
+`sw.js` versionne son cache en `cahiers-shell-vN` et précache l'app-shell sous 150 Ko : accueil, feuille de style, thème, noyau, index de recherche, lecteur, page de repli, manifeste et icône. `assets/pwa-register.js` annonce la perte et le retour du réseau dans un bandeau `role="status"` en `aria-live="polite"`, masqué à l'impression. La banque de 250 QCM reste hors du précache et entre en cache à l'usage, ce qui garde l'app-shell léger. Les navigations sont servies en network-first avec repli sur `offline.html`, les autres ressources en cache-first, les anciens caches sont purgés à l'activation et les requêtes non sûres ou hors origine sont ignorées.
 
 `manifest.webmanifest` et `assets/icon.svg` permettent l'installation sur écran d'accueil en affichage autonome. `assets/pwa-register.js` enregistre le service worker après le chargement de la page, sans bloquer le rendu.
 

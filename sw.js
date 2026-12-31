@@ -11,6 +11,7 @@ const PRECACHE_ASSETS = [
   "assets/styles.css",
   "assets/site-core.js",
   "assets/home-v3.js",
+  "assets/search-index.js",
   "assets/theme.js",
   "assets/pwa-register.js",
   "assets/icon.svg"

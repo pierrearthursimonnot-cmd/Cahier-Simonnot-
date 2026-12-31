@@ -35,7 +35,6 @@ window.addEventListener("DOMContentLoaded", () => {
   const escapeHtml = core.escapeHtml;
   let progress = core.emptyProgress();
   let readerState = null;
-  let searchResults = [];
   let toastTimer = null;
 
   function showToast(message) {
@@ -129,32 +128,33 @@ window.addEventListener("DOMContentLoaded", () => {
     }).join("");
   }
 
-  function renderSearch() {
-    const query = elements.searchInput.value;
-    if (core.normalize(query).length < 2) {
-      searchResults = [];
-      elements.searchStatus.textContent = "Saisissez au moins deux caractères pour lancer la recherche.";
-      elements.searchResults.innerHTML = "";
-      return;
-    }
-    searchResults = core.filterQuestions(bank, query, 12);
-    if (!searchResults.length) {
-      elements.searchStatus.textContent = "Aucun résultat pour cette recherche.";
-      elements.searchResults.innerHTML = "<p class=\"empty-state\">Essayez un autre mot-clé ou une notion plus générale.</p>";
-      return;
-    }
-    elements.searchStatus.textContent = searchResults.length === 12
-      ? "12 premiers résultats affichés. Affinez la recherche pour réduire la liste."
-      : `${searchResults.length} résultat${searchResults.length > 1 ? "s" : ""} trouvé${searchResults.length > 1 ? "s" : ""}.`;
-    elements.searchResults.innerHTML = searchResults.map((result, index) => `<button class="search-result" type="button" data-result-index="${index}">
-      <span><span class="result-meta">${escapeHtml(result.courseName)}, chapitre ${chapterNumber(result.chapterId)}, question ${result.questionIndex + 1}</span><span class="result-question">${escapeHtml(result.question.q)}</span></span>
-      <span class="result-arrow" aria-hidden="true">→</span>
-    </button>`).join("");
-  }
+  const search = window.CahiersSearch
+    ? window.CahiersSearch.mount({
+        core,
+        bank,
+        elements: {
+          input: elements.searchInput,
+          status: elements.searchStatus,
+          results: elements.searchResults
+        },
+        open: (result) => openReader(
+          result.courseId,
+          result.chapterId,
+          result.kind === "chapter" ? 0 : result.questionIndex
+        )
+      })
+    : null;
 
-  function focusSearch() {
-    elements.searchInput.scrollIntoView({ behavior: "smooth", block: "center" });
-    elements.searchInput.focus({ preventScroll: true });
+  function renderSearch() {
+    if (search) {
+      search.render(elements.searchInput.value);
+      return;
+    }
+    const results = core.filterQuestions(bank, elements.searchInput.value, 12);
+    elements.searchStatus.textContent = results.length
+      ? `${results.length} résultat${results.length > 1 ? "s" : ""} trouvé${results.length > 1 ? "s" : ""}.`
+      : "Aucun résultat pour cette recherche.";
+    elements.searchResults.innerHTML = "";
   }
 
   function openReader(courseId, chapterId, questionIndex = 0) {
@@ -371,14 +371,6 @@ window.addEventListener("DOMContentLoaded", () => {
     const button = event.target.closest("button[data-course][data-chapter]");
     if (!button) return;
     openReader(button.dataset.course, button.dataset.chapter, 0);
-  });
-
-  elements.searchResults.addEventListener("click", (event) => {
-    if (!(event.target instanceof Element)) return;
-    const button = event.target.closest("button[data-result-index]");
-    if (!button) return;
-    const result = searchResults[Number(button.dataset.resultIndex)];
-    if (result) openReader(result.courseId, result.chapterId, result.questionIndex);
   });
 
   elements.searchInput.addEventListener("input", renderSearch);

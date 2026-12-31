@@ -612,6 +612,20 @@ h3 {
   font-size: 1.25rem;
 }
 
+.pwa-banner {
+  position: fixed;
+  inset: auto 16px 16px;
+  z-index: 60;
+  margin: 0;
+  padding: 14px 18px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: var(--shadow);
+  font-weight: 650;
+}
+
 .empty-state {
   margin: 0;
   padding: 18px;
@@ -1250,6 +1264,7 @@ dialog::backdrop {
   .site-footer,
   .reader-actions,
   .progress-actions,
+  .pwa-banner,
   .toast {
     display: none !important;
   }

@@ -193,3 +193,49 @@ test("Le rechargement hors ligne et l’enregistrement du service worker sont c�
   assert.ok(index.includes('src="assets/pwa-register.js"'));
   assert.ok(index.includes("connect-src 'none'"));
 });
+
+test("Le bandeau hors ligne annonce l’état du réseau en aria-live", () => {
+  const handlers = {};
+  const created = [];
+  const document = {
+    readyState: "complete",
+    body: { appendChild: (element) => created.push(element) },
+    documentElement: { setAttribute() {} },
+    addEventListener() {},
+    getElementById: (id) => (id === "pwa-status" && created.length ? created[0] : null),
+    createElement: () => ({
+      id: "",
+      className: "",
+      textContent: "",
+      hidden: true,
+      attributes: {},
+      setAttribute(name, value) {
+        this.attributes[name] = String(value);
+      }
+    })
+  };
+  const window = {
+    addEventListener: (type, handler) => {
+      handlers[type] = handler;
+    },
+    setTimeout: () => 1,
+    clearTimeout() {}
+  };
+  const sandbox = { window, document, navigator: { onLine: false } };
+  vm.createContext(sandbox);
+  vm.runInContext(read("assets/pwa-register.js"), sandbox, { filename: "pwa-register.js" });
+  assert.equal(created.length, 1, "Un seul bandeau doit être créé");
+  const banner = created[0];
+  assert.equal(banner.className, "pwa-banner");
+  assert.equal(banner.attributes.role, "status");
+  assert.equal(banner.attributes["aria-live"], "polite");
+  assert.equal(banner.hidden, false);
+  assert.match(banner.textContent, /hors ligne/);
+  handlers.online();
+  assert.match(banner.textContent, /Connexion rétablie/);
+  handlers.offline();
+  assert.match(banner.textContent, /hors ligne/);
+  assert.ok(read("assets/styles.css").includes(".pwa-banner {"));
+  const print = read("assets/styles.css").slice(read("assets/styles.css").indexOf("@media print"));
+  assert.ok(print.includes(".pwa-banner"), "Le bandeau ne doit pas s’imprimer");
+});

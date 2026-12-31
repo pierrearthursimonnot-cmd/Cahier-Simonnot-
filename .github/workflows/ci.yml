@@ -53,9 +53,16 @@ jobs:
           [ -f scripts/build-sitemap.mjs ] || exit 0
           node scripts/build-sitemap.mjs --base-url https://exemple.invalid > /dev/null
 
+      - name: Vérifier la publication avec adresse de base
+        run: |
+          [ -f scripts/build-seo.mjs ] || exit 0
+          node scripts/build-seo.mjs --base-url https://exemple.invalid --output build
+          grep -q 'rel="canonical"' build/index.html
+          grep -q '<loc>https://exemple.invalid/</loc>' build/sitemap.xml
+
       - name: Auditer accessibilité, sécurité et données structurées
         run: |
-          for script in scripts/audit-contrast.mjs scripts/audit-aria.mjs scripts/audit-csp.mjs scripts/audit-jsonld.mjs scripts/audit-qcm-balance.mjs; do
+          for script in scripts/audit-contrast.mjs scripts/audit-aria.mjs scripts/audit-csp.mjs scripts/audit-jsonld.mjs scripts/audit-qcm-balance.mjs scripts/audit-external-links.mjs; do
             [ -f "$script" ] || continue
             node "$script" > /dev/null
           done

@@ -1,0 +1,19 @@
+{
+  "ressources": [
+    {
+      "hote": "www.youtube-nocookie.com",
+      "motif": "Lecteur vidéo monté uniquement après un clic, sans cookie publicitaire."
+    }
+  ],
+  "liens": [
+    {
+      "hote": "docs.google.com",
+      "motif": "Liens de consultation des documents pédagogiques publiés par l'éditeur."
+    }
+  ],
+  "espacesDeNoms": [
+    { "hote": "schema.org", "motif": "Contexte des données structurées JSON-LD, jamais requêté." },
+    { "hote": "www.w3.org", "motif": "Espaces de noms SVG et XHTML des documents." },
+    { "hote": "www.sitemaps.org", "motif": "Espace de noms du plan de site généré." }
+  ]
+}

@@ -7,3 +7,4 @@ reports/*.csv
 reports/*.json
 assets/*.bak
 *.log
+/build/

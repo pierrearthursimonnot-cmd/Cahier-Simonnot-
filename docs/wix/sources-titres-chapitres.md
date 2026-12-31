@@ -104,6 +104,48 @@ Tableau soumis à l'arbitrage du pilote. Colonne « énoncés » : extraits verb
 
 Constat général qui découle du tableau : même arbitré, le jeu d'intitulés observé ne couvre pas tous les thèmes de la banque (économie numérique, droit du travail, communication professionnelle pour CEJM et SAM). L'option « aligner la banque sur une série » laisserait des chapitres sans intitulé ; il faudrait soit compléter les sources, soit garder « Chapitre NN » pour ces chapitres.
 
+## Le référentiel éditorial de la banque — 25 intitulés explicites (nouvelle source observée)
+
+Document Drive « Banque Quiz Lot 3 — Pôle BTS (25 Chapitres • 250 QCM) — Validation » (dossier Archives du projet Portail Site Web). Son en-tête se présente comme le « Référentiel éditorial V2 anonymisé pour encodage assets/quiz-bts.js » et porte la mention « Brouillon V1.0 complet — En attente de validation avant encodage JS » : document exclu du ramassage de contenu par la règle des « Fichiers exclus » de `VALIDATION.md`, mais c'est la source documentée de la banque et il porte les intitulés les plus proches d'elle, chacun étiqueté explicitement :
+
+| Parcours | Intitulés du référentiel (verbatim) |
+| --- | --- |
+| cejm ch01 | Thème 1 : L'intégration de l'entreprise dans son environnement économique et contractuel |
+| cejm ch02 | Thème 1 : Finalités de l'entreprise, parties prenantes et logiques entrepreneuriale / managériale |
+| cejm ch03 | Thème 2 : La régulation de l'activité économique par l'État et les AAI |
+| cejm ch04 | Thème 2 : L'environnement international, européen et les politiques d'ouverture |
+| cejm ch05 | Thème 3 : Le choix de la structure juridique et la gouvernance de l'entreprise |
+| cejm ch06 | Thème 3 : L'organisation des ressources, les configurations structurelles et la maîtrise des risques |
+| cejm ch07 | Thème 4 : L'impact du numérique sur la création de valeur, les marchés et le management |
+| cejm ch08 | Thème 4 : La protection des actifs immatériels et la conformité juridique du numérique |
+| cejm ch09 | Thème 5 : Les mutations du travail et le cadre juridique de la relation d'emploi |
+| cejm ch10 | Thème 5 : La GEPP (ex-GPEC), la motivation, la marque employeur et le dialogue social |
+| cejm ch11 | Thème 6 : Diagnostic stratégique 360°, choix stratégiques et financement du développement |
+| cejm ch12 | Thème 6 : Croissance durable, RSE, CSRD et méthodologie Jury de l'épreuve E3 |
+| ndrc ch01 | Architecture E-Commerce, CMS et parcours client omnicanal |
+| ndrc ch02 | Référencement naturel SEO, sémantique et données structurées JSON-LD |
+| ndrc ch03 | Référencement payant SEA, Display et Social Ads |
+| ndrc ch04 | Inbound Marketing, Content Marketing et Social Selling |
+| ndrc ch05 | CRM, Marketing Automation, segmentation RFM et Emailing |
+| ndrc ch06 | Web Analytics, KPIs e-commerce, CAC et LTV |
+| ndrc ch07 | Cadre juridique du digital, RGPD/CNIL et vente à distance |
+| ndrc ch08 | Méthodologie et attendus Jury de l'épreuve E5 (E5A écrit & E5B pratique CMS) |
+| sam ch01 | Cadrage du projet, triangle QCD et cahier des charges fonctionnel |
+| sam ch02 | Gouvernance de projet, MOA / MOE et matrice RACI |
+| sam ch03 | Planification opérationnelle : WBS, Gantt, PERT et chemin critique |
+| sam ch04 | Budgétisation, cartographie des risques et pilotage |
+| sam ch05 | Conduite du changement, clôture REX et soutenance Jury E5 SAM |
+
+### Preuves de divergence entre la banque et ce référentiel
+
+L'appariement mécanique des deux jeux (4-grammes normalisés des questions de la banque recherchés dans le texte de chaque chapitre du référentiel) n'est pas concluant, et trois constats l'établissent :
+
+1. **Permutation observée** : ch01 de la banque porte sur Drucker, Freeman et Chandler (finalités, parties prenantes — l'intitulé ch02 du référentiel), quand ch01 du référentiel porte sur les négociations et contrats précontractuels (articles 1112-1, 1128, clauses — le thème de ch02 de la banque). L'ordre des deux premiers chapitres est inversé entre les deux sources.
+2. **Contenus absents du référentiel** : les jetons les plus distinctifs de la banque — « Metcalfe » (cejm ch06), « ATAWADAC » (ndrc ch01), « AMDEC » (sam ch03) — n'apparaissent, dans tout le Drive, que dans les copies de `quiz-bts.js` et jamais dans le référentiel (recherche plein texte du 31 décembre 2026). Une partie de la banque a donc été écrite au-delà du référentiel (corrections des lots 2 à 15).
+3. **Ressemblances localisées** : quelques chapitres s'apparient nettement (cejm ch10 vers l'intitulé « financement du développement », ndrc ch03 vers « Référencement naturel SEO »), les autres ne se recouvrent pas de façon tranchée.
+
+Conséquence : appliquer les intitulés du référentiel à la banque telle quelle produirait des libellés partiellement faux (ch01 et ch02 au minimum). C'est un arbitrage pédagogique : reprendre les intitulés du référentiel en corrigeant la correspondance, ou maintenir « Chapitre NN ». Rien n'est appliqué.
+
 ## Rappel de périmètre
 
 - Aucune écriture pédagogique dans le dépôt : pas de `chapter-titles.js`, pas de fiche régénérée, aucun intitulé importé dans la banque ou `VALIDATION.md`.

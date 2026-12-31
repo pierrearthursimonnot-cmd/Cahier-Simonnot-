@@ -1291,4 +1291,70 @@ dialog::backdrop {
 
 .static-pages a:hover {
   text-decoration: underline;
+
+.dashboard-section {
+  margin-block: clamp(1.5rem, 4vw, 2.5rem);
+}
+
+.dashboard-courses {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+}
+
+.dashboard-course {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.25rem;
+}
+
+.dashboard-course-header {
+  align-items: center;
+  display: flex;
+  gap: 0.75rem;
+  justify-content: space-between;
+}
+
+.dashboard-course h3 {
+  font-size: 1.1rem;
+  margin: 0;
+}
+
+.dashboard-course h4 {
+  color: var(--muted);
+  font-size: 0.9rem;
+  letter-spacing: 0.04em;
+  margin-block: 1.1rem 0.4rem;
+  text-transform: uppercase;
+}
+
+.dashboard-course progress {
+  accent-color: var(--blue);
+  inline-size: 100%;
+  margin-block: 0.6rem;
+}
+
+.dashboard-code {
+  background: var(--surface-soft);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.95rem;
+  overflow-wrap: anywhere;
+  padding: 0.9rem 1rem;
+}
+
+.dashboard-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-block: 1rem;
+}
+
+@media (max-width: 520px) {
+  .dashboard-actions .button {
+    inline-size: 100%;
+    justify-content: center;
+  }
 }

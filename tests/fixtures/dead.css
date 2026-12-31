@@ -1,0 +1,23 @@
+.course-card {
+  color: #14213d;
+}
+
+.ghost-class {
+  color: red;
+}
+
+.phantom-widget:hover {
+  color: blue;
+}
+
+@media (max-width: 520px) {
+  .course-card {
+    color: #000000;
+  }
+}
+
+@media (max-width: 520px) {
+  .ghost-class {
+    color: green;
+  }
+}

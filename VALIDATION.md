@@ -4,7 +4,7 @@ Date du contrôle : 31 décembre 2026.
 
 ## Contrôles réussis
 
-- Syntaxe JavaScript validée avec `node --check` pour les quatre fichiers.
+- Syntaxe JavaScript validée avec `node --check` pour les cinq fichiers de production et le lanceur de tests.
 - Banque BTS : 3 cours, 25 chapitres et 250 QCM.
 - Répartition : 120 QCM CEJM, 80 QCM NDRC et 50 QCM SAM.
 - Dix questions par chapitre.
@@ -25,14 +25,25 @@ La répartition des bonnes réponses dans `assets/quiz-bts.js` n’est pas équi
 | C, index 2 | 63 |
 | D, index 3 | 18 |
 
-Le contenu n’a pas été modifié pendant le contrôle. Une permutation des options avec mise à jour des index `answer` est recommandée avant usage avec les élèves si l’équilibrage A/B/C/D est requis.
+Le contenu initial n’a pas été modifié pendant le contrôle. Une permutation des options avec mise à jour des index `answer` reste recommandée avant usage avec les élèves si l’équilibrage A/B/C/D est requis. La répartition des index n’a pas été modifiée lors des lots correctifs du 31 décembre.
+
+## Audit anti-IA intégré localement
+
+- Scanner `scripts/audit-anti-ia.mjs` et lanceur `tests/run-tests.mjs` intégrés au paquet local le 31 décembre 2026.
+- Huit tests automatisés réussis, incluant la non-exécution du code inspecté, les détections, le mode non strict, la sortie JSON et les erreurs.
+- Lecture structurelle confirmée sur 250 QCM.
+- Premier rapport sur les fichiers de production : 113 alertes, dont 112 biais de longueur potentiels et 1 tiret cadratin. Ces alertes demandent une revue humaine et ne déclenchent aucune correction automatique.
+- Le tiret cadratin de l’en-tête de `assets/quiz-bts.js` a été remplacé par deux-points. Après nouvelle validation de la syntaxe et des 8 tests, le rapport compte 112 alertes, toutes de type `qcm-length-bias`, et 0 erreur de lecture.
+- Six QCM prioritaires ont été retravaillés : RFM, objection client, triangle d’or, RACI A, RACI I et modèle de Lewin. Leurs questions, index `answer` et règles pédagogiques sont inchangés. Après validation de la syntaxe et des 8 tests, le rapport compte 106 alertes `qcm-length-bias` et 0 erreur de lecture.
+- Six autres QCM ont été retravaillés : CRM analytique, CAP, ROAS et ROI, MOE, accompagnement des utilisateurs et communication non verbale. Les questions, index `answer` et règles sont de nouveau conservés. Après validation de la syntaxe et des 8 tests, le rapport compte 100 alertes `qcm-length-bias` et 0 erreur de lecture.
+- Statut du paquet : instantané technique publié sur GitHub, sans validation pédagogique des corrections ni publication Wix.
 
 ## Limites
 
 - Aucun test d’import réel dans Wix n’a été effectué.
 - Aucun test navigateur, iPhone, iPad ou TBI n’a été effectué.
 - Les scripts médias n’ont pas été exécutés avec un véritable `assets/media-bank.js`, car ce fichier validé n’est pas disponible.
-- L’exactitude pédagogique des 250 questions n’a pas été revérifiée.
+- L’exactitude pédagogique des 250 questions n’a pas été intégralement revérifiée. Les douze questions des deux lots correctifs restent à valider par l’enseignant avant utilisation avec les élèves ou publication Wix.
 
 ## Fichiers exclus
 

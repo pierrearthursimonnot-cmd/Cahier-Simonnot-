@@ -8,6 +8,8 @@ Dépôt public contenant les fichiers du portail pédagogique qui ont passé les
 - `scripts/audit-media-bank.mjs` : audit du registre `assets/media-bank.js`.
 - `scripts/export-media-bank-csv.mjs` : export du registre vers un CSV de suivi des médias Wix.
 - `scripts/import-media-bank-csv.mjs` : réinjection des URLs Wix validées dans le registre média.
+- `scripts/audit-anti-ia.mjs` : analyse statique des tics, typographie, commentaires et biais possibles des QCM.
+- `tests/run-tests.mjs` : 8 tests automatisés du scanner, avec fixtures propres et déclencheurs.
 
 ## Périmètre important
 
@@ -31,6 +33,17 @@ node scripts/import-media-bank-csv.mjs
 ```
 
 Le script d’import crée une sauvegarde `assets/media-bank.js.bak` avant toute modification.
+
+## Audit anti-IA
+
+Le scanner analyse les fichiers sans les exécuter et ne corrige rien automatiquement. Les alertes de longueur des QCM sont des signaux de revue humaine, pas une preuve de génération automatisée.
+
+```bash
+node tests/run-tests.mjs
+node scripts/audit-anti-ia.mjs --no-fail --output reports/anti-ia.json assets scripts
+```
+
+Le mode strict retourne le code 1 lorsqu’une alerte est présente. L’option `--no-fail` permet de produire le rapport sans bloquer la chaîne de traitement. Le scanner s’exclut lui-même et les fixtures de test ne sont pas incluses dans cette commande.
 
 ## Licence
 

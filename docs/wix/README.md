@@ -32,6 +32,7 @@ Conséquence : les 138 tâches du lot X02 ne sont pas exécutables par ce chemin
 | `runbook-mcp.md` | Séquence d'appels MCP à exécuter dans une session outillée | Outils publiés par le connecteur |
 | `recette.md` | Checklist d'acceptation, critère par critère | Fonctions du socle |
 | `brief-lecture-seule.md` | Brief à coller dans une session outillée, sans aucune écriture | Outils publiés par le connecteur |
+| `paquet-collage-manuel.md` | Textes des 7 pages prêts à coller dans l'éditeur Wix, page par page | Textes verbatim des pages du dépôt |
 
 ## Ce qui manque, et qui n'est pas inventable
 

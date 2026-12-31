@@ -229,8 +229,17 @@ test("Le brief de lecture seule interdit toute écriture", () => {
   assert.ok(!brief.includes("hasMutations: true"), "Le brief de lecture seule ne doit porter aucune mutation");
 });
 
+test("Le paquet de collage reprend les textes des pages du dépôt", () => {
+  const paquet = read("docs/wix/paquet-collage-manuel.md");
+  for (const extrait of ["Réviser avec des repères clairs.", "La progression reste sur votre appareil", "Trouver une notion", "Choisir un chapitre", "Vous êtes hors ligne", "[À compléter : nom de l'éditeur]", "Mon tableau de bord", "Chapitre NN"]) {
+    assert.ok(paquet.includes(extrait), `Texte absent du paquet : ${extrait}`);
+  }
+  assert.ok(paquet.includes("Aucune phrase n'est inventée"));
+  assert.ok(paquet.includes("chapitres.csv") && paquet.includes("questions.csv"));
+});
+
 test("Le kit ne contient aucun secret", () => {
-  const files = ["README.md", "plan-de-pages.md", "runbook-mcp.md", "recette.md", "brief-lecture-seule.md", "seo.csv", "volumes.csv", "collections.csv", "chapitres.csv", "questions.csv", "medias.csv", "etat-des-lieux.md", "preparation-ecriture-cms.md", "sources-titres-chapitres.md"];
+  const files = ["README.md", "plan-de-pages.md", "runbook-mcp.md", "recette.md", "brief-lecture-seule.md", "seo.csv", "volumes.csv", "collections.csv", "chapitres.csv", "questions.csv", "medias.csv", "etat-des-lieux.md", "preparation-ecriture-cms.md", "sources-titres-chapitres.md", "paquet-collage-manuel.md"];
   for (const file of files) {
     const source = read(`docs/wix/${file}`);
     assert.ok(!/Bearer\s+[A-Za-z0-9._-]{20,}/.test(source), `Jeton apparent dans ${file}`);

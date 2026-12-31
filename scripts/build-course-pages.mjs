@@ -73,6 +73,10 @@ ${questions}
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="${escape(description)}">
   <meta name="color-scheme" content="light dark">
+  <meta property="og:title" content="${escape(title)}">
+  <meta property="og:description" content="${escape(description)}">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="fr_FR">
   <title>${escape(title)}</title>
   <link rel="stylesheet" href="assets/styles.css">
   <script type="application/ld+json">${structuredData}</script>

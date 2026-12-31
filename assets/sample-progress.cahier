@@ -1,0 +1,16 @@
+{
+  "format": "cahier-passport",
+  "version": 1,
+  "exportedAt": "2026-12-31T00:00:00.000Z",
+  "code": "AQIIYnRzLWNlam0DGSZYB2J0cy1zYW0BF9yt",
+  "scores": {
+    "bts-cejm": {
+      "ch01": 9,
+      "ch02": 6,
+      "ch05": 8
+    },
+    "bts-sam": {
+      "ch01": 7
+    }
+  }
+}

@@ -56,6 +56,11 @@ async function networkFirst(request) {
   }
 }
 
+self.addEventListener("message", (event) => {
+  const data = event && event.data ? event.data : {};
+  if (data.type === "SKIP_WAITING") self.skipWaiting();
+});
+
 self.addEventListener("fetch", (event) => {
   const request = event.request;
   if (request.method !== "GET") return;

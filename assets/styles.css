@@ -1234,6 +1234,47 @@ dialog::backdrop {
   .course-grid {
     grid-template-columns: 1fr;
   }
+
+  :root {
+    --bg-canvas: #ffffff;
+    --surface: #ffffff;
+    --ink: #000000;
+    --muted: #333333;
+    --border: #999999;
+  }
+
+  .site-header,
+  .site-footer,
+  .main-nav,
+  .static-pages,
+  .hero-actions,
+  .dashboard-actions,
+  .prototype-note,
+  .skip-link,
+  .toast {
+    display: none !important;
+  }
+
+  .course-page,
+  .legal-page {
+    max-width: none;
+    padding-block: 0;
+  }
+
+  .course-chapter {
+    border-block-start: 0;
+    break-before: page;
+    margin-block: 1.5rem;
+  }
+
+  .course-chapter:first-of-type {
+    break-before: auto;
+  }
+
+  .chapter-questions > li,
+  .chapter-options > li {
+    break-inside: avoid;
+  }
 }
 
 .course-page {
@@ -1360,7 +1401,6 @@ dialog::backdrop {
   margin-block: 1rem;
 }
 
-
 .youtube-lite-play {
   align-items: center;
   aspect-ratio: 16 / 9;
@@ -1416,4 +1456,10 @@ dialog::backdrop {
 
 .legal-section li {
   margin-block: 0.4rem;
+}
+
+input,
+select,
+textarea {
+  font-size: max(16px, 1rem);
 }

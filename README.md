@@ -21,7 +21,7 @@ Dépôt public contenant les fichiers du portail pédagogique validés technique
 - `scripts/build-course-pages.mjs` : génération des fiches statiques, avec mode `--check` de contrôle de dérive.
 - `assets/theme.js` : choix du thème `automatique`, `clair` ou `sombre`, conservé dans le stockage local et appliqué avant le premier rendu.
 - `scripts/build-sitemap.mjs` : construction du plan de site à partir d'une URL de base absolue.
-- `scripts/build-wix-kit.mjs` et `docs/wix/` : kit d'import Wix généré depuis les pages et la banque (SEO, volumes, modèle CMS, médias), avec plan de pages, runbook MCP et recette.
+- `scripts/build-wix-kit.mjs` et `docs/wix/` : kit d'import Wix généré depuis les pages et la banque (SEO, volumes, modèle CMS, médias), avec plan de pages, runbook MCP, brief de lecture seule et recette.
 - `scripts/build-seo.mjs` : publication complète dans un dossier de sortie, avec `canonical`, `og:url`, plan de site et `robots.txt` pointant vers le sitemap.
 - `scripts/audit-external-links.mjs` et `scripts/external-links-allow.json` : recensement des ressources et liens externes, avec liste d'exceptions motivées.
 - `scripts/bump-cache.mjs` : incrémentation contrôlée de `CACHE_VERSION`, qui refuse une version inférieure ou égale et accepte `--dry-run`.
@@ -43,7 +43,7 @@ Dépôt public contenant les fichiers du portail pédagogique validés technique
 - `tests/production-tests.mjs` : 8 tests de l'impression, des métadonnées OpenGraph, de l'activation du service worker, du versionnement du cache, de la migration, du fichier d'exemple et d'un fuzz du codec.
 - `tests/theme-tests.mjs` : 12 tests du sélecteur de thème, de la cohérence des jetons sombres et du pilotage clavier du lecteur.
 - `tests/publication-tests.mjs` : 10 tests de la publication, de l'idempotence des sorties et de l'audit des adresses externes.
-- `tests/wix-kit-tests.mjs` : 10 tests du kit Wix, de la cohérence SEO et des volumes, du modèle CMS et de l'absence de secret.
+- `tests/wix-kit-tests.mjs` : 11 tests du kit Wix, de la cohérence SEO et des volumes, du modèle CMS et de l'absence de secret.
 - `robots.txt` : règles de crawling, ouvertes aux moteurs légitimes.
 - `.github/workflows/ci.yml` : un workflow unique, syntaxe, suites, audits et scan de production à chaque poussée.
 

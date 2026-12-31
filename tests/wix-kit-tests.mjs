@@ -167,8 +167,21 @@ test("La recette couvre les fonctions du socle", () => {
   }
 });
 
+test("Le brief de lecture seule interdit toute écriture", () => {
+  const brief = read("docs/wix/brief-lecture-seule.md");
+  for (const outil of ["ExecuteWixAPI", "CallWixSiteAPI", "GenerateVisitorToken"]) {
+    assert.ok(brief.includes(outil), `Outil à proscrire non nommé : ${outil}`);
+  }
+  assert.match(brief, /Outils interdits/);
+  assert.match(brief, /Aucun contenu inventé/);
+  assert.match(brief, /VALIDATION\.md/);
+  assert.ok(brief.includes("GetBusinessDetails"));
+  assert.ok(brief.includes("SearchInSite"));
+  assert.ok(!brief.includes("hasMutations: true"), "Le brief de lecture seule ne doit porter aucune mutation");
+});
+
 test("Le kit ne contient aucun secret", () => {
-  const files = ["README.md", "plan-de-pages.md", "runbook-mcp.md", "recette.md", "seo.csv", "volumes.csv", "collections.csv", "medias.csv"];
+  const files = ["README.md", "plan-de-pages.md", "runbook-mcp.md", "recette.md", "brief-lecture-seule.md", "seo.csv", "volumes.csv", "collections.csv", "medias.csv"];
   for (const file of files) {
     const source = read(`docs/wix/${file}`);
     assert.ok(!/Bearer\s+[A-Za-z0-9._-]{20,}/.test(source), `Jeton apparent dans ${file}`);

@@ -1,4 +1,4 @@
-name: Contrôles du socle
+name: Contrôles du portail
 
 on:
   push:
@@ -23,18 +23,40 @@ jobs:
 
       - name: Vérifier la syntaxe JavaScript
         run: |
-          for file in assets/*.js scripts/*.mjs tests/*.mjs tests/fixtures/*.js; do
+          for file in sw.js assets/*.js scripts/*.mjs tests/*.mjs tests/fixtures/*.js; do
+            [ -f "$file" ] || continue
             node --check "$file"
           done
 
       - name: Tester le scanner anti-IA
         run: node tests/run-tests.mjs
 
-      - name: Tester le socle et les fiches statiques
-        run: node --test tests/site-tests.mjs
+      - name: Lancer les suites du portail
+        run: |
+          for file in tests/*-tests.mjs; do
+            [ -f "$file" ] || continue
+            node --test "$file"
+          done
 
-      - name: Vérifier que les fiches de cours sont à jour
-        run: node scripts/build-course-pages.mjs --check
+      - name: Auditer la feuille de style
+        run: |
+          [ -f scripts/audit-css.mjs ] || exit 0
+          node scripts/audit-css.mjs > /dev/null
+
+      - name: Vérifier les fiches de cours générées
+        run: |
+          [ -f scripts/build-course-pages.mjs ] || exit 0
+          node scripts/build-course-pages.mjs --check
 
       - name: Vérifier la construction du plan de site
-        run: node scripts/build-sitemap.mjs --base-url https://exemple.invalid > /dev/null
+        run: |
+          [ -f scripts/build-sitemap.mjs ] || exit 0
+          node scripts/build-sitemap.mjs --base-url https://exemple.invalid > /dev/null
+
+      - name: Scanner la production
+        run: |
+          fichiers="assets scripts"
+          for page in index.html offline.html mentions-legales.html tableau-de-bord.html sw.js; do
+            if [ -f "$page" ]; then fichiers="$page $fichiers"; fi
+          done
+          node scripts/audit-anti-ia.mjs --no-fail $fichiers

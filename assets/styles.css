@@ -22,7 +22,7 @@
 }
 
 @media (prefers-color-scheme: dark) {
-  :root {
+  :root:not([data-theme]) {
     --bg-canvas: #0d1424;
     --surface: #151f33;
     --surface-soft: #1c2941;
@@ -40,6 +40,30 @@
     --danger-soft: #3b1f24;
     --shadow: 0 18px 45px rgba(0, 0, 0, 0.28);
   }
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg-canvas: #0d1424;
+  --surface: #151f33;
+  --surface-soft: #1c2941;
+  --ink: #edf3ff;
+  --muted: #b7c3d4;
+  --blue: #8faeff;
+  --blue-dark: #c4d3ff;
+  --blue-deep: #102d73;
+  --gold: #f2c14e;
+  --gold-dark: #f2c14e;
+  --border: #34445f;
+  --success: #7ee2c3;
+  --success-soft: #12362f;
+  --danger: #ffaaa4;
+  --danger-soft: #3b1f24;
+  --shadow: 0 18px 45px rgba(0, 0, 0, 0.28);
 }
 
 *,
@@ -277,6 +301,23 @@ h3 {
 .button-secondary:hover {
   border-color: var(--blue);
   background: var(--surface-soft);
+}
+
+.theme-toggle {
+  border-color: var(--border);
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 0.9rem;
+}
+
+.theme-toggle:hover {
+  border-color: var(--blue);
+  background: var(--surface-soft);
+}
+
+.theme-toggle svg {
+  width: 20px;
+  height: 20px;
 }
 
 .button-primary {
@@ -1235,7 +1276,9 @@ dialog::backdrop {
     grid-template-columns: 1fr;
   }
 
-  :root {
+  :root,
+  :root[data-theme="light"],
+  :root[data-theme="dark"] {
     --bg-canvas: #ffffff;
     --surface: #ffffff;
     --ink: #000000;

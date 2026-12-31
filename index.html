@@ -13,6 +13,7 @@
   <meta property="og:locale" content="fr_FR">
   <title>Cahiers Simonnot, prototype du portail BTS</title>
   <link rel="stylesheet" href="assets/styles.css">
+  <script src="assets/theme.js"></script>
   <link rel="manifest" href="manifest.webmanifest">
   <script src="assets/quiz-bts.js" defer></script>
   <script src="assets/site-core.js" defer></script>
@@ -37,6 +38,10 @@
         <a href="#confidentialite">Confidentialité</a>
         <a href="tableau-de-bord.html">Tableau de bord</a>
       </nav>
+      <button class="button theme-toggle" type="button" data-theme-toggle data-theme-mode="auto" title="Thème automatique">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"></circle><path d="M12 3a9 9 0 0 0 0 18Z" fill="currentColor"></path></svg>
+        <span data-theme-label>Thème automatique</span>
+      </button>
       <button class="button button-quiet" id="progress-open" type="button">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V9m6 10V5m6 14v-7m4 7H2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path></svg>
         Ma progression

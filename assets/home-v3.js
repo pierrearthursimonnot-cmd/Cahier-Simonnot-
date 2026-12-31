@@ -205,7 +205,7 @@ window.addEventListener("DOMContentLoaded", () => {
          <div class="rule-box"><strong>Règle pédagogique</strong><p>${escapeHtml(question.rule)}</p></div>`
       : "";
     elements.readerContent.innerHTML = `<div class="reader-progress"><span class="question-count">Question ${state.index + 1} / ${state.questions.length}</span><progress max="${state.questions.length}" value="${state.index + 1}" aria-label="Progression dans le chapitre"></progress></div>
-      <h3 class="reader-question">${escapeHtml(question.q)}</h3>
+      <h3 class="reader-question" tabindex="-1">${escapeHtml(question.q)}</h3>
       <form id="answer-form">
         <fieldset class="options-list"${answered ? " disabled" : ""}><legend class="sr-only">Choisissez une réponse</legend>${options}</fieldset>
         ${answered ? "" : "<button class=\"button button-primary\" type=\"submit\">Valider ma réponse</button>"}
@@ -228,21 +228,27 @@ window.addEventListener("DOMContentLoaded", () => {
       state.answers[state.index] = Number(value);
       renderQuestion();
     });
-    document.getElementById("reader-previous").addEventListener("click", () => {
-      if (state.index === 0) return;
-      state.index -= 1;
-      renderQuestion();
-      elements.readerDialog.scrollTop = 0;
-    });
+    document.getElementById("reader-previous").addEventListener("click", () => readerMove(-1));
     document.getElementById("reader-next").addEventListener("click", () => {
-      if (state.index < state.questions.length - 1) {
-        state.index += 1;
-        renderQuestion();
-        elements.readerDialog.scrollTop = 0;
-      } else {
-        finishReader();
-      }
+      if (state.index >= state.questions.length - 1) finishReader();
+      else readerMove(1);
     });
+  }
+
+  function readerMove(delta, focusHeading = false) {
+    if (!readerState || readerState.finished) return;
+    const next = readerState.index + delta;
+    if (next < 0 || next > readerState.questions.length - 1) return;
+    readerState.index = next;
+    renderQuestion();
+    elements.readerDialog.scrollTop = 0;
+    if (!focusHeading) return;
+    const heading = elements.readerContent.querySelector(".reader-question");
+    if (heading && typeof heading.focus === "function") heading.focus({ preventScroll: true });
+  }
+
+  function dialogOpen(dialog) {
+    return Boolean(dialog && (dialog.open || dialog.hasAttribute("open")));
   }
 
   function finishReader() {
@@ -389,6 +395,24 @@ window.addEventListener("DOMContentLoaded", () => {
     if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === "k") {
       event.preventDefault();
       focusSearch();
+      return;
+    }
+    if (event.key === "Escape") {
+      if (dialogOpen(elements.readerDialog)) closeDialog(elements.readerDialog);
+      else if (dialogOpen(elements.progressDialog)) closeDialog(elements.progressDialog);
+      return;
+    }
+    if (!readerState || !dialogOpen(elements.readerDialog)) return;
+    const tag = event.target && event.target.tagName ? event.target.tagName : "";
+    if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
+    if (event.key === "ArrowRight") {
+      event.preventDefault();
+      readerMove(1, true);
+      return;
+    }
+    if (event.key === "ArrowLeft") {
+      event.preventDefault();
+      readerMove(-1, true);
     }
   });
 

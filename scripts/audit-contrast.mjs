@@ -35,7 +35,9 @@ function palettes(css) {
   const marker = css.indexOf("@media (prefers-color-scheme: dark)");
   if (marker === -1) return { light: variables(css), dark: {} };
   const light = variables(css.slice(0, marker));
-  const dark = { ...light, ...variables(css.slice(marker)) };
+  const after = css.slice(marker + 1);
+  const nextMedia = after.indexOf("\n@media");
+  const dark = { ...light, ...variables(nextMedia === -1 ? after : after.slice(0, nextMedia)) };
   return { light, dark };
 }
 

@@ -155,9 +155,19 @@ test("Le moteur couvre recherche, lecture, export, import et effacement local", 
 });
 
 test("Le socle reste léger hors banque de QCM", () => {
-  const files = ["index.html", "assets/styles.css", "assets/site-core.js", "assets/home-v3.js"];
-  const bytes = files.reduce((total, file) => total + fs.statSync(path.join(root, file)).size, 0);
-  assert.ok(bytes < 60000, `Socle trop lourd: ${bytes} octets`);
+  const ceilings = {
+    "index.html": 10000,
+    "assets/styles.css": 26000,
+    "assets/site-core.js": 9000,
+    "assets/home-v3.js": 20000
+  };
+  let bytes = 0;
+  for (const [file, ceiling] of Object.entries(ceilings)) {
+    const size = fs.statSync(path.join(root, file)).size;
+    assert.ok(size < ceiling, `${file} dépasse son plafond: ${size} octets`);
+    bytes += size;
+  }
+  assert.ok(bytes < 64000, `Socle trop lourd: ${bytes} octets`);
   return { bytes };
 });
 

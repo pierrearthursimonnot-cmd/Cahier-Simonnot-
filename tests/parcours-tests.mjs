@@ -82,17 +82,20 @@ test("Les titres de chapitres viennent du référentiel ou du repli Chapitre NN"
   assert.equal(ParcoursApp.chapterNumber("ch07"), 7);
 });
 
-test("Le registre média vide masque vidéo et audio sans URL fictive", () => {
+test("Le registre média porte 97 vidéos valides et masque l'audio tant qu'il est vide", () => {
   const { ParcoursApp, MEDIA_BANK, CahiersCore, QUIZ_BANK } = load();
+  let videos = 0;
   for (const course of CahiersCore.courses) {
     for (const chapterId of Object.keys(QUIZ_BANK[course.id])) {
       const media = ParcoursApp.mediaFor(MEDIA_BANK, course.id, chapterId);
-      assert.equal(media.hasVideo, false, `Vidéo fictive pour ${course.id}/${chapterId}`);
+      assert.equal(media.hasVideo, true, `Vidéo manquante pour ${course.id}/${chapterId}`);
+      assert.ok(/^[A-Za-z0-9_-]{11}$/.test(media.videoId), `ID invalide pour ${course.id}/${chapterId}`);
       assert.equal(media.hasAudio, false, `Audio fictif pour ${course.id}/${chapterId}`);
-      assert.equal(media.videoId, "");
       assert.equal(media.audioUrl, "");
+      videos += 1;
     }
   }
+  assert.equal(videos, 97);
   const withVideo = ParcoursApp.mediaFor({ "bts-sam": { ch01: { youtubeId: "AbCdEf12345", videoUrl: "https://www.youtube-nocookie.com/embed/AbCdEf12345" } } }, "bts-sam", "ch01");
   assert.equal(withVideo.hasVideo, true);
   assert.equal(withVideo.videoId, "AbCdEf12345");

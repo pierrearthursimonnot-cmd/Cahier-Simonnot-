@@ -16,7 +16,15 @@ Date du contrôle : 31 décembre 2026 (dernier ajout : 1er janvier 2027).
 - Lecture dynamique : bouton « Mode classe » (TBI) masquant l'en-tête, le pied de page et la navigation, colonne centrée à 960 px, typographie agrandie, sortie par Échap ; la façade vidéo réserve son cadre 16/9 (`aspect-ratio`) pour un CLS nul au chargement de l'iframe.
 - `tests/home-v4-tests.mjs` : 7 tests (câblage de l'accueil et plafonds, cycles, cible de reprise, jauge de maîtrise, mode classe, anti-CLS).
 - Contrôles exécutés : syntaxe `node --check`, toutes les suites de tests vertes, audits CSS, contraste, ARIA, CSP, JSON-LD, équilibre QCM, liens externes et registre média, dérive des fiches, kit Wix `--check`, plan de site et publication avec adresse de base.
-- Limites inchangées : pas de test navigateur réel, médias toujours en attente d'identifiants validés par le pilote.
+- Limites inchangées : pas de test navigateur réel.
+
+## Registre multimédia renseigné le 1er janvier 2027 (97 vidéos YouTube)
+
+- Source : onglet « Matrice 97 Médias » du Tableau de Bord Roadmap Site Web (copie de travail 31/12/2026), 97/97 vidéos renseignées par le pilote. Extraction des identifiants 11 caractères depuis les URL `watch?v=`, stockage au contrat `window.MEDIA_BANK` avec `videoUrl` en `https://www.youtube-nocookie.com/embed/<id>` (hôte déjà autorisé dans `scripts/external-links-allow.json`).
+- Alignement chapitre par chapitre dans l'ordre de chaque parcours (les compteurs par parcours correspondent exactement aux 97 chapitres des banques) ; titres du registre maintenus aux seuls intitulés sourcés (`chapter-titles.js`), conformément au test de non-invention.
+- `assets/parcours-app.js` monte désormais la façade vidéo sans cookie (clic) dans l'onglet « 1. Essentiel & Médias » de `cours.html` ; les champs audio restent vides (lecteurs audio masqués, règle de résilience inchangée).
+- Contrôles exécutés : `node --check`, toutes les suites de tests vertes (contrat média mis à jour : 97 `youtubeId` valides + `videoUrl` nocookie, 0 placeholder, 0 doublon), audit des liens externes OK, audit du registre média 97/97.
+- Limite : pour les parcours BTS, les intitulés de la matrice diffèrent des intitulés sourcés de `chapter-titles.js` (ancienne génération de titres) ; l'alignement retenu est positionnel par parcours et doit être confirmé par le pilote lors de la prochaine validation pédagogique.
 
 ## Parcours manquants livrés le 1er janvier 2027
 

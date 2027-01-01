@@ -77,6 +77,40 @@ test("Les quatre chapitres sans titre fidèle restent sans titre", () => {
   }
 });
 
+test("Le référentiel source versionné couvre les 25 intitulés et porte les segments appliqués", () => {
+  const text = fs.readFileSync(path.join(root, "docs/wix/referentiel-editorial-source.md"), "utf8");
+  const sections = {};
+  let current = null;
+  for (const line of text.split("\n")) {
+    const header = line.match(/^## (CEJM|NDRC|SAM)$/);
+    if (header) { current = { CEJM: "cejm", NDRC: "ndrc", SAM: "sam" }[header[1]]; sections[current] = []; continue; }
+    const entry = line.match(/^- (?:Chapitre|Module) \d+ \((ch\d\d)\) — (.+)$/);
+    if (entry) sections[current].push({ chapterId: entry[1], intitule: entry[2] });
+  }
+  assert.deepEqual(
+    Object.fromEntries(Object.entries(sections).map(([key, list]) => [key, list.length])),
+    { cejm: 12, ndrc: 8, sam: 5 }
+  );
+  const { titles } = load();
+  for (const [courseId, chapters] of Object.entries(titles)) {
+    const section = sections[courseId.replace(/^bts-/, "")];
+    assert.ok(section, `Section absente du référentiel versionné : ${courseId}`);
+    for (const [chapterId, title] of Object.entries(chapters)) {
+      const row = traceabilityRows().find((item) => item.chapter === `${courseId} ${chapterId}`);
+      const cited = row && row.decision === "Titre appliqué" ? row.referentiel : null;
+      assert.ok(cited, `Ligne de traçabilité appliquée attendue : ${courseId}.${chapterId}`);
+      assert.ok(
+        section.some((entry) => entry.intitule.toLowerCase() === cited.toLowerCase()),
+        `Intitulé cité absent du référentiel versionné : ${courseId}.${chapterId}`
+      );
+      assert.ok(
+        cited.toLowerCase().includes(title.toLowerCase()),
+        `Titre absent de l'intitulé source versionné : ${courseId}.${chapterId}`
+      );
+    }
+  }
+});
+
 test("Les fiches générées portent les intitulés sourcés", () => {
   const { core, titles } = load();
   for (const course of core.courses) {

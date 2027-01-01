@@ -57,7 +57,7 @@ Pages générées depuis la banque : ne jamais les ressaisir à la main. Deux vo
 Structure de chaque fiche (source `scripts/build-course-pages.mjs`) :
 - Surtitre : `Fiche de révision` — `h1` unique : le nom du parcours (`BTS CEJM`, `BTS NDRC`, `BTS SAM`).
 - Introduction : « N chapitres et M questions à choix multiple. Les corrections et les règles pédagogiques restent dans le QCM interactif, pour permettre de s'entraîner sans voir la réponse. » (N et M réels du parcours : 12/120, 8/80, 5/50.)
-- Une section par chapitre : `h2` `Chapitre NN` (libellé du modèle — les titres de chapitres attendent l'arbitrage X07), méta « 10 questions, correction disponible dans le QCM interactif. », puis la liste ordonnée des énoncés et de leurs quatre options.
+- Une section par chapitre : `h2` `Chapitre NN — Intitulé sourcé` (X07 : 21 intitulés appliqués sur 25, segments verbatim du référentiel ; les 4 chapitres sans intitulé fidèle restent `Chapitre NN`), méta « 10 questions, correction disponible dans le QCM interactif. », puis la liste ordonnée des énoncés et de leurs quatre options.
 - **Contrainte** : jamais la règle pédagogique, jamais l'index de la bonne réponse sur ces pages (`index_correct` et `regle` restent dans la collection `questions`, non exposés au visiteur).
 - Pied de fiche : `Cahiers Simonnot, fiche de révision statique du parcours <nom>.` · `Aucun script, aucune requête tierce, progression conservée sur l'appareil.`
 
@@ -69,9 +69,9 @@ Structure de chaque fiche (source `scripts/build-course-pages.mjs`) :
 
 ## 4. Mentions légales — `mentions-legales.html`
 
-Encart d'état, à conserver tant que les crochets ne sont pas complétés : `Document à compléter avant publication. Les champs entre crochets doivent être renseignés avec l'identité réelle de l'éditeur et de l'hébergeur. Aucune donnée d'identité n'a été inventée dans ce fichier.`
+Encart d'état, à conserver tant que les crochets ne sont pas complétés : `Document à compléter avant publication. L'éditeur et l'hébergeur sont renseignés (X05) ; les champs entre crochets restants (adresse électronique de contact, immatriculation le cas échéant, contact de l'hébergeur) attendent les informations du pilote. Aucune donnée d'identité n'a été inventée dans ce fichier.`
 
-1. **Éditeur du site** : Nom ou dénomination : `Pierre-Arthur SIMONNOT` · Qualité : `Particulier (personne physique)` · Adresse de contact : `pierre.arthur.simonnot@gmail.com` · Numéro d'immatriculation, s'il s'applique : `[À compléter ou indiquer « sans objet »]` · Responsable de la publication : `Pierre-Arthur SIMONNOT`.
+1. **Éditeur du site** : Nom ou dénomination : `Pierre-Arthur SIMONNOT` · Qualité : `Particulier (personne physique)` · Adresse de contact : `pierre.arthur.simonnot@gmail.com` · Numéro d'immatriculation, s'il s'applique : `Sans objet (éditeur personne physique, choix du pilote)` · Responsable de la publication : `Pierre-Arthur SIMONNOT`.
 2. **Hébergement** : Hébergeur : `Wix Online Platform Limited` · Adresse : `1 Grant's Row, Dublin 2, D02 XH96, Irlande` · Téléphone ou contact : `[À compléter : contact de l'hébergeur]`.
 3. **Objet du site** : `Le site publie des parcours de révision, des questions à choix multiple corrigées et des supports pédagogiques destinés aux élèves et aux étudiants des filières concernées. L'espace apprenant est strictement anonyme : aucun nom d'enseignant, d'élève ou d'établissement n'y figure.`
 4. **Données personnelles** : `Aucun compte utilisateur n'est créé, aucune base nominative distante n'est alimentée et aucun traceur publicitaire n'est déposé.` puis la liste à puces : scores et progression en stockage local sans transmission à aucun serveur ; transfert inter-appareils uniquement par action volontaire (export local, code de progression ou lien de synchronisation) ; effacement disponible à tout moment depuis le tableau de bord et l'accueil ; polices et ressources servies localement sans appel à un service tiers.
@@ -88,4 +88,4 @@ Encart d'état, à conserver tant que les crochets ne sont pas complétés : `Do
 
 - **Fonctions interactives** : recherche locale, lecteur de QCM avec correction et règle, progression, thème clair/sombre, hors ligne — exigent du code Velo ou une architecture Headless (`docs/wix/plan-de-pages.md`, principe de portage 3).
 - **Publication** : interdite sans l'accord explicite du pilote et la recette datée (`docs/wix/recette.md`, section Avant publication).
-- **Identités** : les crochets de la page légale et le domaine définitif restent des décisions X05.
+- **Identités** : l'éditeur et l'hébergeur sont renseignés (X05) ; restent les champs entre crochets (immatriculation indiquée « sans objet », contact de l'hébergeur) — voir la page.

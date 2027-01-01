@@ -257,3 +257,20 @@ test("La documentation du dépôt mentionne le kit Wix", () => {
   assert.ok(readme.includes("docs/wix/"), "Le README doit pointer vers le kit Wix");
   assert.ok(readme.includes("build-wix-kit.mjs"));
 });
+
+test("Le guide de collage CMS suit les données versionnées", () => {
+  const guide = read("docs/wix/collage-cms.md");
+  const collections = table("collections.csv");
+  for (const collection of new Set(collections.map((row) => row.collection))) {
+    assert.ok(guide.includes(`| \`${collection}\` |`), `Collection absente du guide : ${collection}`);
+  }
+  for (const [attendu, mention] of [[3, "parcours` = 3"], [25, "chapitres` = 25"], [250, "questions` = 250"]]) {
+    assert.ok(guide.includes(mention), `Comptage absent du guide : ${mention}`);
+  }
+  for (const sansTitre of ["cejm ch05", "cejm ch11", "ndrc ch07", "sam ch04"]) {
+    assert.ok(guide.includes(sansTitre), `Chapitre sans intitulé non listé : ${sansTitre}`);
+  }
+  assert.ok(guide.includes("Lecture : admin seulement"), "La collection questions doit rester en lecture admin");
+  assert.ok(guide.includes("aucune collection de progression"), "L'interdit progression doit figurer dans le guide");
+  assert.ok(guide.includes("recette.md"), "La publication reste encadrée par la recette");
+});

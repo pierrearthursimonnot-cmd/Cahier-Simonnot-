@@ -107,7 +107,8 @@ test("Les mentions légales restent un modèle sans identité inventée", () => 
   assert.ok(html.includes("connect-src 'none'"));
   assert.ok(!/https?:\/\//i.test(html), "Aucune URL externe dans le document");
   assert.ok(!html.includes("\u2014"));
-  assert.ok((html.match(/\[À compléter/g) || []).length >= 2, "Champs à compléter manquants");
+  assert.ok((html.match(/\[À compléter/g) || []).length >= 1, "Champ contact hébergeur manquant");
+  assert.ok(html.includes("sans objet"), "Immatriculation non renseignée");
   assert.ok(html.includes("Pierre-Arthur SIMONNOT"), "Éditeur non renseigné");
   assert.ok(html.includes("Wix Online Platform Limited"), "Hébergeur non renseigné");
   assert.ok(!/\b\d{9}\b/.test(html), "Numéro d’immatriculation inventé");

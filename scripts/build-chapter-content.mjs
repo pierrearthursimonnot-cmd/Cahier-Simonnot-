@@ -72,7 +72,9 @@ function matricePour(courseId) {
 function loadBank() {
   const sandbox = { window: {} };
   vm.createContext(sandbox);
-  for (const file of [...BANK_FILES, "assets/site-core.js", "assets/chapter-titles.js", "assets/media-bank.js"]) {
+  const sourceFiles = [...BANK_FILES, "assets/site-core.js", "assets/chapter-titles.js", "assets/media-bank.js"];
+  if (fs.existsSync(path.join(root, "assets/course-sources.js"))) sourceFiles.push("assets/course-sources.js");
+  for (const file of sourceFiles) {
     vm.runInContext(fs.readFileSync(path.join(root, file), "utf8"), sandbox, { filename: file });
   }
   return sandbox.window;
@@ -157,6 +159,7 @@ function main() {
   const core = win.CahiersCore;
   const titles = win.CahiersChapterTitles || {};
   const mediaBank = win.MEDIA_BANK || {};
+  const courseSources = win.COURSE_SOURCES || {};
 
   const data = {};
   for (const course of core.courses) {
@@ -165,9 +168,11 @@ function main() {
     data[course.id] = {};
     for (const chapterId of Object.keys(chapters).sort()) {
       const media = (mediaBank[course.id] && mediaBank[course.id][chapterId]) || {};
+      const source = courseSources[course.id] && courseSources[course.id][chapterId];
       data[course.id][chapterId] = {
         ...buildChapterContent(course.id, course.name, chapterId, chapters[chapterId], titles[course.id] && titles[course.id][chapterId]),
-        media: { youtubeId: media.youtubeId || "" }
+        media: { youtubeId: media.youtubeId || "" },
+        ...(source ? { coursComplet: { titre: source.titre, theme: source.theme, blocs: source.blocs } } : {})
       };
     }
   }

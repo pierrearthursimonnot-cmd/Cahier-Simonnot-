@@ -266,6 +266,21 @@ window.addEventListener("DOMContentLoaded", () => {
       <div class="flashcard-list">${flashcards}</div>`;
   }
 
+  function renderCoursBloc(bloc) {
+    switch (bloc.type) {
+      case "h3": return `<h3>${escapeHtml(bloc.text)}</h3>`;
+      case "h4": return `<h4>${escapeHtml(bloc.text)}</h4>`;
+      case "p": return `<p>${escapeHtml(bloc.text)}</p>`;
+      case "ul": return `<ul>${bloc.items.map((item) => `<li>${escapeHtml(item)}</li>`).join("")}</ul>`;
+      case "ol": return `<ol>${bloc.items.map((item) => `<li>${escapeHtml(item)}</li>`).join("")}</ol>`;
+      case "vigilance": return `<div class="encadre encadre--vigilance"><p class="encadre-type">Point de vigilance</p><p class="encadre-texte">${escapeHtml(bloc.text)}</p></div>`;
+      case "application": return `<div class="cours-application"><p class="encadre-type">${escapeHtml(bloc.titre)}</p><ol>${bloc.items.map((item) => `<li>${escapeHtml(item)}</li>`).join("")}</ol></div>`;
+      case "table": return `<div class="cours-table-wrap"><p class="encadre-type">${escapeHtml(bloc.titre)}</p><table class="cours-table"><thead><tr>${bloc.header.map((h) => `<th>${escapeHtml(h)}</th>`).join("")}</tr></thead><tbody>${bloc.rows.map((row) => `<tr>${row.map((cell) => `<td>${escapeHtml(cell)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
+      case "details": return `<details class="cours-corrige"><summary>${escapeHtml(bloc.titre)}</summary><div class="cours-corrige-body">${bloc.blocs.map(renderCoursBloc).join("")}</div></details>`;
+      default: return "";
+    }
+  }
+
   function renderCours(content) {
     if (!content) return "<p>Contenus du chapitre indisponibles.</p>";
     const encadreClass = { definition: "encadre", reference: "encadre encadre--reference", illustration: "encadre encadre--illustration", vigilance: "encadre encadre--vigilance" };
@@ -276,7 +291,11 @@ window.addEventListener("DOMContentLoaded", () => {
         ${enc.detail ? `<p class="encadre-detail">${escapeHtml(enc.detail)}</p>` : ""}
       </div>`).join("");
     const synthese = content.synthese.map((point) => `<li>${escapeHtml(point)}</li>`).join("");
+    const coursComplet = content.coursComplet
+      ? `<section class="cours-complet"><p class="dialog-kicker">${escapeHtml(content.coursComplet.theme || "")}</p><h3>${escapeHtml(content.coursComplet.titre)}</h3>${content.coursComplet.blocs.map(renderCoursBloc).join("")}</section>`
+      : "";
     return `
+      ${coursComplet}
       <h3>Les 4 encadrés sémantiques</h3>
       ${encadres}
       <h3>L'essentiel pour l'épreuve : 5 points clés</h3>

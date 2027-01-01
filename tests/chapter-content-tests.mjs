@@ -124,3 +124,30 @@ test("Aucun résidu audio dans le socle (styles, lecteur, contenu généré)", (
   assert.ok(!/audio/i.test(read("assets/home-v3.js")), "Aucun code audio dans l'accueil");
   assert.ok(!/audioUrl|audioDuration/.test(read("assets/chapter-content.js")), "Aucun champ audio dans le contenu généré");
 });
+
+test("Le cours complet fourni par le pilote est embarqué et rendu dans l'onglet Cours", () => {
+  const sandbox = { window: {} };
+  vm.createContext(sandbox);
+  for (const file of ["assets/quiz-tstmg.js", "assets/chapter-content.js"]) {
+    vm.runInContext(read(file), sandbox, { filename: file });
+  }
+  const chapitre = sandbox.window.CHAPTER_CONTENT["tstmg-droit"].ch01;
+  assert.ok(chapitre.coursComplet, "champ coursComplet présent pour tstmg-droit.ch01");
+  assert.match(chapitre.coursComplet.titre, /formation du contrat/i);
+  assert.ok(chapitre.coursComplet.blocs.length >= 20, "cours magistral complet embarqué");
+  const types = new Set(chapitre.coursComplet.blocs.map((b) => b.type));
+  for (const t of ["h3", "p", "ul", "vigilance", "application", "table", "details"]) {
+    assert.ok(types.has(t), `type de bloc manquant : ${t}`);
+  }
+  const home = read("assets/home-v3.js");
+  assert.ok(home.includes("renderCoursBloc"), "rendu des blocs du cours complet câblé");
+  assert.ok(home.includes("cours-complet"), "section cours complet rendue dans l'onglet Cours");
+  assert.ok(read("assets/styles.css").includes(".cours-table"), "styles du cours complet présents");
+});
+
+test("Les sources de cours du pilote restent hors des pages et du précache", () => {
+  assert.ok(!read("index.html").includes("course-sources"), "course-sources.js non chargé par les pages");
+  assert.ok(!read("sw.js").includes("course-sources"), "course-sources.js hors précache");
+  const source = read("assets/course-sources.js");
+  assert.ok(!/https?:\/\//i.test(source), "aucune URL externe dans les sources de cours");
+});

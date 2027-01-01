@@ -190,7 +190,9 @@ test("Les fiches de révision statiques reflètent la banque de QCM", () => {
     assert.ok(html.includes(`${questionCount} questions`), `Nombre de questions absent dans ${file}`);
     for (const chapterId of chapterIds) {
       assert.ok(html.includes(`id="${chapterId}"`), `Section absente dans ${file}: ${chapterId}`);
-      assert.ok(html.includes(`>Chapitre ${chapterId.replace(/\D/g, "")}<`), `Titre de chapitre absent dans ${file}: ${chapterId}`);
+      const heading = html.match(new RegExp(`id="${chapterId}-title">([^<]+)</h2>`));
+      assert.ok(heading, `Titre de chapitre absent dans ${file}: ${chapterId}`);
+      assert.ok(heading[1].startsWith(`Chapitre ${chapterId.replace(/\D/g, "")}`), `Titre de chapitre altéré dans ${file}: ${chapterId}`);
       for (const question of chapters[chapterId]) {
         assert.ok(html.includes(escape(question.q)), `Question absente dans ${file}`);
         assert.ok(!html.includes(escape(question.rule)), `Règle pédagogique publiée dans ${file}`);

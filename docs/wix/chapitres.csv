@@ -1,26 +1,26 @@
 id_chapitre,parcours,numero,libelle,nb_questions
-ch01,bts-cejm,1,Chapitre 01,10
-ch02,bts-cejm,2,Chapitre 02,10
-ch03,bts-cejm,3,Chapitre 03,10
-ch04,bts-cejm,4,Chapitre 04,10
+ch01,bts-cejm,1,"Chapitre 01 — Finalités de l'entreprise, parties prenantes et logiques entrepreneuriale / managériale",10
+ch02,bts-cejm,2,Chapitre 02 — L'intégration de l'entreprise dans son environnement économique et contractuel,10
+ch03,bts-cejm,3,Chapitre 03 — La régulation de l'activité économique par l'État et les AAI,10
+ch04,bts-cejm,4,Chapitre 04 — Le choix de la structure juridique et la gouvernance de l'entreprise,10
 ch05,bts-cejm,5,Chapitre 05,10
-ch06,bts-cejm,6,Chapitre 06,10
-ch07,bts-cejm,7,Chapitre 07,10
-ch08,bts-cejm,8,Chapitre 08,10
-ch09,bts-cejm,9,Chapitre 09,10
-ch10,bts-cejm,10,Chapitre 10,10
+ch06,bts-cejm,6,"Chapitre 06 — L'impact du numérique sur la création de valeur, les marchés et le management",10
+ch07,bts-cejm,7,Chapitre 07 — Les mutations du travail,10
+ch08,bts-cejm,8,"Chapitre 08 — La GEPP (ex-GPEC), la motivation, la marque employeur et le dialogue social",10
+ch09,bts-cejm,9,Chapitre 09 — Le cadre juridique de la relation d'emploi,10
+ch10,bts-cejm,10,Chapitre 10 — Financement du développement,10
 ch11,bts-cejm,11,Chapitre 11,10
-ch12,bts-cejm,12,Chapitre 12,10
-ch01,bts-ndrc,1,Chapitre 01,10
-ch02,bts-ndrc,2,Chapitre 02,10
-ch03,bts-ndrc,3,Chapitre 03,10
-ch04,bts-ndrc,4,Chapitre 04,10
-ch05,bts-ndrc,5,Chapitre 05,10
-ch06,bts-ndrc,6,Chapitre 06,10
+ch12,bts-cejm,12,"Chapitre 12 — Diagnostic stratégique 360°, choix stratégiques",10
+ch01,bts-ndrc,1,Chapitre 01 — Parcours client omnicanal,10
+ch02,bts-ndrc,2,"Chapitre 02 — Architecture E-Commerce, CMS",10
+ch03,bts-ndrc,3,"Chapitre 03 — Référencement naturel SEO, sémantique et données structurées JSON-LD",10
+ch04,bts-ndrc,4,"Chapitre 04 — Inbound Marketing, Content Marketing et Social Selling",10
+ch05,bts-ndrc,5,"Chapitre 05 — Cadre juridique du digital, RGPD/CNIL et vente à distance",10
+ch06,bts-ndrc,6,"Chapitre 06 — CRM, Marketing Automation, segmentation RFM et Emailing",10
 ch07,bts-ndrc,7,Chapitre 07,10
-ch08,bts-ndrc,8,Chapitre 08,10
-ch01,bts-sam,1,Chapitre 01,10
-ch02,bts-sam,2,Chapitre 02,10
-ch03,bts-sam,3,Chapitre 03,10
+ch08,bts-ndrc,8,"Chapitre 08 — Web Analytics, KPIs e-commerce, CAC et LTV",10
+ch01,bts-sam,1,"Chapitre 01 — Gouvernance de projet, MOA / MOE et matrice RACI",10
+ch02,bts-sam,2,"Chapitre 02 — Planification opérationnelle : WBS, Gantt, PERT et chemin critique",10
+ch03,bts-sam,3,"Chapitre 03 — Budgétisation, cartographie des risques et pilotage",10
 ch04,bts-sam,4,Chapitre 04,10
-ch05,bts-sam,5,Chapitre 05,10
+ch05,bts-sam,5,"Chapitre 05 — Conduite du changement, clôture REX et soutenance Jury E5 SAM",10

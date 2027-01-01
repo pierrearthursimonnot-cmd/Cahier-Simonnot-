@@ -59,10 +59,10 @@ function table(file) {
 function modules() {
   const sandbox = { window: {} };
   vm.createContext(sandbox);
-  for (const file of ["assets/quiz-bts.js", "assets/site-core.js"]) {
+  for (const file of ["assets/quiz-bts.js", "assets/site-core.js", "assets/chapter-titles.js"]) {
     vm.runInContext(read(file), sandbox, { filename: path.basename(file) });
   }
-  return { core: sandbox.window.CahiersCore, bank: sandbox.window.QUIZ_BANK };
+  return { core: sandbox.window.CahiersCore, bank: sandbox.window.QUIZ_BANK, titles: sandbox.window.CahiersChapterTitles };
 }
 
 test("Le kit Wix est à jour avec ses sources", () => {
@@ -137,9 +137,9 @@ test("Les médias déclarés existent avec leur taille réelle", () => {
   }
 });
 
-test("chapitres.csv dérive de la banque sans titre inventé", () => {
+test("chapitres.csv dérive de la banque et des intitulés sourcés", () => {
   const chapitres = table("chapitres.csv");
-  const { core, bank } = modules();
+  const { core, bank, titles } = modules();
   assert.equal(chapitres.length, 25);
   const parCourse = {};
   for (const row of chapitres) {
@@ -147,7 +147,11 @@ test("chapitres.csv dérive de la banque sans titre inventé", () => {
     assert.ok(Array.isArray(questions), `Chapitre absent de la banque : ${row.id_chapitre}`);
     assert.equal(Number(row.nb_questions), questions.length, `Questions de ${row.id_chapitre}`);
     assert.equal(row.id_chapitre, `ch${String(row.numero).padStart(2, "0")}`);
-    assert.equal(row.libelle, `Chapitre ${String(row.numero).padStart(2, "0")}`);
+    const source = titles[row.parcours] && titles[row.parcours][row.id_chapitre];
+    const libelleAttendu = source
+      ? `Chapitre ${String(row.numero).padStart(2, "0")} — ${source}`
+      : `Chapitre ${String(row.numero).padStart(2, "0")}`;
+    assert.equal(row.libelle, libelleAttendu);
     parCourse[row.parcours] = (parCourse[row.parcours] || 0) + 1;
   }
   assert.deepEqual(parCourse, { "bts-cejm": 12, "bts-ndrc": 8, "bts-sam": 5 });

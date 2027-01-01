@@ -50,10 +50,20 @@ function readPage(file) {
 function loadBank() {
   const sandbox = { window: {} };
   vm.createContext(sandbox);
-  for (const file of ["assets/quiz-bts.js", "assets/site-core.js"]) {
+  for (const file of ["assets/quiz-bts.js", "assets/site-core.js", "assets/chapter-titles.js"]) {
     vm.runInContext(fs.readFileSync(path.join(root, file), "utf8"), sandbox, { filename: file });
   }
-  return { bank: sandbox.window.QUIZ_BANK, core: sandbox.window.CahiersCore };
+  return {
+    bank: sandbox.window.QUIZ_BANK,
+    core: sandbox.window.CahiersCore,
+    titles: sandbox.window.CahiersChapterTitles || {}
+  };
+}
+
+function chapterLibelle(titles, courseId, chapterId) {
+  const label = `Chapitre ${String(Number(chapterId.replace(/\D/g, ""))).padStart(2, "0")}`;
+  const title = titles[courseId] && titles[courseId][chapterId];
+  return typeof title === "string" && title.length > 0 ? `${label} — ${title}` : label;
 }
 
 function csv(rows) {
@@ -115,7 +125,7 @@ function collectionRows() {
     ["id_chapitre", "Texte", "oui", "ch01 à chNN, clé du contrat de progression"],
     ["parcours", "Référence parcours", "oui", "Parcours parent"],
     ["numero", "Nombre", "oui", "Extrait de id_chapitre"],
-    ["libelle", "Texte", "oui", "Chapitre NN, dérivé de l'identifiant, aucun titre inventé"],
+    ["libelle", "Texte", "oui", "Chapitre NN, dérivé de l'identifiant, complété de l'intitulé sourcé de docs/wix/titres-chapitres.md quand il existe, aucun titre inventé"],
     ["nb_questions", "Nombre", "oui", "Dérivé de la banque"]
   ]);
 
@@ -135,14 +145,14 @@ function collectionRows() {
   return rows;
 }
 
-function chapterRows(core, bank) {
+function chapterRows(core, bank, titles) {
   const rows = [["id_chapitre", "parcours", "numero", "libelle", "nb_questions"]];
   for (const course of core.courses) {
     const chapters = bank[course.id] || {};
     const ids = Object.keys(chapters).filter((id) => Array.isArray(chapters[id])).sort();
     for (const id of ids) {
       const numero = Number(id.replace(/\D/g, ""));
-      rows.push([id, course.id, numero, `Chapitre ${String(numero).padStart(2, "0")}`, chapters[id].length]);
+      rows.push([id, course.id, numero, chapterLibelle(titles, course.id, id), chapters[id].length]);
     }
   }
   return rows;
@@ -184,12 +194,12 @@ function mediaRows() {
 }
 
 function outputs() {
-  const { bank, core } = loadBank();
+  const { bank, core, titles } = loadBank();
   return new Map([
     ["seo.csv", csv(seoRows())],
     ["volumes.csv", csv(volumeRows(core, bank))],
     ["collections.csv", csv(collectionRows())],
-    ["chapitres.csv", csv(chapterRows(core, bank))],
+    ["chapitres.csv", csv(chapterRows(core, bank, titles))],
     ["questions.csv", csv(questionRows(core, bank))],
     ["medias.csv", csv(mediaRows())]
   ]);

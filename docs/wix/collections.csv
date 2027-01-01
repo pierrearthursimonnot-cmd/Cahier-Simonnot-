@@ -8,7 +8,7 @@ parcours,nb_questions,Nombre,oui,"Dérivé de la banque, jamais saisi à la main
 chapitres,id_chapitre,Texte,oui,"ch01 à chNN, clé du contrat de progression"
 chapitres,parcours,Référence parcours,oui,Parcours parent
 chapitres,numero,Nombre,oui,Extrait de id_chapitre
-chapitres,libelle,Texte,oui,"Chapitre NN, dérivé de l'identifiant, aucun titre inventé"
+chapitres,libelle,Texte,oui,"Chapitre NN, dérivé de l'identifiant, complété de l'intitulé sourcé de docs/wix/titres-chapitres.md quand il existe, aucun titre inventé"
 chapitres,nb_questions,Nombre,oui,Dérivé de la banque
 questions,id_question,Texte,oui,"parcours-chapitre-index, par exemple bts-cejm-ch01-01"
 questions,parcours,Référence parcours,oui,Parcours parent

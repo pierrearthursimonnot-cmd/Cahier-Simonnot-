@@ -15,14 +15,19 @@ function loadSources() {
   vm.runInContext(fs.readFileSync(path.join(root, "assets/site-core.js"), "utf8"), sandbox, {
     filename: "site-core.js"
   });
-  return { bank: sandbox.window.QUIZ_BANK, core: sandbox.window.CahiersCore };
+  vm.runInContext(fs.readFileSync(path.join(root, "assets/chapter-titles.js"), "utf8"), sandbox, {
+    filename: "chapter-titles.js"
+  });
+  return { bank: sandbox.window.QUIZ_BANK, core: sandbox.window.CahiersCore, titles: sandbox.window.CahiersChapterTitles || {} };
 }
 
-function chapterLabel(chapterId) {
-  return `Chapitre ${chapterId.replace(/\D/g, "")}`;
+function chapterHeading(courseId, chapterId, titles) {
+  const label = `Chapitre ${chapterId.replace(/\D/g, "")}`;
+  const title = titles[courseId] && titles[courseId][chapterId];
+  return typeof title === "string" && title.length > 0 ? `${label} — ${title}` : label;
 }
 
-function buildPage(core, course, chapters) {
+function buildPage(core, course, chapters, titles) {
   const escape = core.escapeHtml;
   const chapterIds = Object.keys(chapters).sort();
   const questionCount = chapterIds.reduce((total, chapterId) => total + chapters[chapterId].length, 0);
@@ -44,7 +49,7 @@ function buildPage(core, course, chapters) {
       return `          <li>${escape(question.q)}\n            <ol class="chapter-options">${options}</ol>\n          </li>`;
     }).join("\n");
     return `      <section class="course-chapter" id="${chapterId}" aria-labelledby="${chapterId}-title">
-        <h2 id="${chapterId}-title">${chapterLabel(chapterId)}</h2>
+        <h2 id="${chapterId}-title">${chapterHeading(course.id, chapterId, titles)}</h2>
         <p class="chapter-meta">${chapters[chapterId].length} questions, correction disponible dans le QCM interactif.</p>
         <ol class="chapter-questions">
 ${questions}
@@ -117,15 +122,33 @@ ${sections}
 `;
 }
 
+function validateTitles(bank, core, titles) {
+  const courseIds = new Set(core.courses.map((course) => course.id));
+  for (const [courseId, chapters] of Object.entries(titles)) {
+    if (!courseIds.has(courseId)) {
+      throw new Error(`Titres déclarés pour un parcours inconnu : ${courseId}`);
+    }
+    for (const [chapterId, title] of Object.entries(chapters)) {
+      if (!Array.isArray(bank[courseId][chapterId])) {
+        throw new Error(`Titre déclaré pour un chapitre absent de la banque : ${courseId}.${chapterId}`);
+      }
+      if (typeof title !== "string" || title.trim().length === 0) {
+        throw new Error(`Titre vide pour ${courseId}.${chapterId}`);
+      }
+    }
+  }
+}
+
 function main() {
   const check = process.argv.includes("--check");
-  const { bank, core } = loadSources();
+  const { bank, core, titles } = loadSources();
+  validateTitles(bank, core, titles);
   const outputs = core.courses.map((course) => {
     const chapters = bank[course.id];
     if (!chapters || typeof chapters !== "object") {
       throw new Error(`Banque absente pour ${course.id}`);
     }
-    return { file: `${course.id}.html`, content: buildPage(core, course, chapters) };
+    return { file: `${course.id}.html`, content: buildPage(core, course, chapters, titles) };
   });
 
   const drifted = [];

@@ -115,7 +115,7 @@ test("Le CSV des cibles médias couvre exactement les 130 chapitres du registre"
   const { MEDIA_BANK } = load([...BANK_FILES, "assets/media-bank.js"]);
   const rows = parseCsv(read("docs/wix/cibles-medias.csv"));
   const header = rows[0];
-  assert.deepEqual(header, ["lot", "parcours", "chapitre", "chapitre_libelle", "video_cible", "video_requete", "podcast_cible", "podcast_requete"]);
+  assert.deepEqual(header, ["lot", "parcours", "chapitre", "chapitre_libelle", "video_cible", "video_lien", "video_id", "podcast_cible", "podcast_lien", "podcast_id"]);
   const data = rows.slice(1);
   assert.equal(data.length, 130);
   const targets = new Set(data.map((r) => `${r[1]}::${r[2]}`));
@@ -127,16 +127,34 @@ test("Le CSV des cibles médias couvre exactement les 130 chapitres du registre"
   }
 });
 
-test("Le CSV des cibles ne contient que des requêtes de recherche, aucun ID inventé", () => {
+test("Le CSV des cibles contient des liens directs cohérents, aucun ID inventé", () => {
   const rows = parseCsv(read("docs/wix/cibles-medias.csv"));
   const youtubeId = /^[A-Za-z0-9_-]{11}$/;
   for (const r of rows.slice(1)) {
-    const [, , , , , videoRequete, , podcastRequete] = r;
-    for (const url of [videoRequete, podcastRequete]) {
-      assert.ok(/^https:\/\//.test(url), `URL non https : ${url}`);
-      assert.ok(!/watch\?v=/.test(url) && !/youtu\.be/.test(url), `URL directe youtube présente : ${url}`);
-      assert.ok(!youtubeId.test(url), `ID youtube inventé : ${url}`);
-      assert.ok(/[?&](search_query|q|term)=/.test(url), `requête de recherche attendue : ${url}`);
+    const [, , , , , videoLien, videoId, , podcastLien, podcastId] = r;
+    assert.ok(youtubeId.test(videoId), `video_id invalide : ${videoId}`);
+    assert.ok(videoLien === `https://www.youtube.com/watch?v=${videoId}`, `lien vidéo incohérent avec l'ID : ${videoLien}`);
+    assert.ok(youtubeId.test(podcastId), `podcast_id invalide : ${podcastId}`);
+    assert.ok(podcastLien.includes(`watch?v=${podcastId}`), `lien podcast incohérent avec l'ID : ${podcastLien}`);
+  }
+});
+
+test("Le registre média reflète les cibles validées : youtubeId et videoUrl remplis", () => {
+  const { MEDIA_BANK } = load([...BANK_FILES, "assets/media-bank.js"]);
+  const rows = parseCsv(read("docs/wix/cibles-medias.csv"));
+  const youtubeId = /^[A-Za-z0-9_-]{11}$/;
+  const cibles = new Map(rows.slice(1).map((r) => [`${r[1]}::${r[2]}`, r]));
+  let filled = 0;
+  for (const [courseId, chapters] of Object.entries(MEDIA_BANK)) {
+    for (const [chapterId, media] of Object.entries(chapters)) {
+      const cible = cibles.get(`${courseId}::${chapterId}`);
+      assert.ok(cible, `pas de cible pour ${courseId}.${chapterId}`);
+      assert.equal(media.youtubeId, cible[6], `youtubeId divergent ${courseId}.${chapterId}`);
+      assert.equal(media.videoUrl, cible[5], `videoUrl divergente ${courseId}.${chapterId}`);
+      assert.ok(youtubeId.test(media.youtubeId), `youtubeId invalide ${courseId}.${chapterId}`);
+      assert.ok(!media.audioUrl, `audioUrl doit rester vide tant que les podcasts ne sont pas en MP3 ${courseId}.${chapterId}`);
+      filled++;
     }
   }
+  assert.equal(filled, 130);
 });

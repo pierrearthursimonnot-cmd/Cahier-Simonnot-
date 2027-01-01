@@ -5,4 +5,4 @@ Allow: /
 # accessibilité) sont ouvertes à l'indexation via sitemap.xml.
 # Les pages non indexées portent une directive noindex dans leur balise meta :
 # mentions-legales.html, confidentialite.html, tableau-de-bord.html, offline.html.
-Sitemap: https://pierrearthursimonnot-cmd.github.io/Cahier-Simonnot-/sitemap.xml
+Sitemap: https://www.cahiers-simonnot.fr/sitemap.xml

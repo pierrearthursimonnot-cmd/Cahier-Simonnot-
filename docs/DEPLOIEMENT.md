@@ -5,24 +5,34 @@ sécurité obligatoires et procédure de publication. Référence : note de cadr
 (sections 5.1 à 5.6 et checklist gatekeeper en 12 points, exécutée par
 `scripts/gatekeeper.mjs`).
 
-## 1. Domaine neutre (gatekeeper 01)
+## 1. Domaine retenu : www.cahiers-simonnot.fr (Wix) — écart documenté au gatekeeper 01
 
-- Choisir un nom de domaine **sans aucun patronyme, pseudonyme privé ni marque
-  personnelle** (ex. domaine-academique.fr). Aucun sous-domaine nominatif.
-- Forcer HTTPS : HSTS (`Strict-Transport-Security: max-age=31536000;
-  includeSubDomains; preload`) — voir `_headers` à la racine du dépôt, à activer
-  chez l'hébergeur (Cloudflare Pages, Netlify) ou en configuration serveur (nginx/Apache).
-- Le nom du portail (« Cahiers Simonnot ») reste la marque éditoriale du site ;
-  l'anonymat légal porte sur l'éditeur (personne physique) et le domaine, pas sur
-  la marque.
+- **Décision actée** : le portail est déployé sur Wix au domaine
+  `https://www.cahiers-simonnot.fr/` (voir `sitemap.xml`, `robots.txt` et les
+  canonical du kit Wix `docs/wix/seo.csv`).
+- **Écart au référentiel** : la note de cadrage (gatekeeper 01) préconise un
+  domaine sans patronyme. Le nom de domaine retenu comporte le nom de famille.
+  **Atténuations en place** : aucune adresse nominative publiée (contact
+  fonctionnel neutre `contact@cahiers-simonnot.fr`), éditeur personne physique
+  en statut non professionnel LCEN art. 6-III-2 avec identité communiquée
+  uniquement à l'hébergeur, audit d'anonymat bloquant sur toutes les sources
+  (185 fichiers, 0 fuite). Si un domaine neutre est acquis plus tard, la
+  migration se fait par `build-seo.mjs --base-url` + régénération du sitemap.
+- HTTPS/HSTS : assurés par Wix sur le domaine (certificat TLS automatique).
+  Le fichier `_headers` reste utile pour un futur hébergement statique
+  (Cloudflare Pages/Netlify) ; sur Wix, la CSP reste servie en meta HTML sur
+  chaque page.
 
 ## 2. Hébergeur et identité confidentielle (gatekeeper 07)
 
 - L'éditeur communique ses nom, prénom et coordonnées **uniquement à l'hébergeur**
   (secret professionnel de l'hébergeur, art. 6-III-2 LCEN), jamais sur le site.
-- À la souscription, renseigner les champs entre crochets de
-  `mentions-legales.html` : raison sociale, adresse du siège, contact officiel de
-  l'hébergeur, et activer le courriel fonctionnel neutre `contact@<domaine>`.
+- Hébergeur retenu : **Wix Online Platform Limited**, 1 Grant's Row, Dublin 2,
+  D02 XH96, Irlande (déjà renseigné dans `mentions-legales.html` ; seul le canal
+  de contact officiel Wix reste entre crochets).
+- Activer le courriel fonctionnel neutre `contact@cahiers-simonnot.fr` (art. 6-I-5
+  LCEN) et y communiquer l'identité réelle de l'éditeur uniquement dans le cadre du
+  contrat d'hébergement Wix.
 - Le site reste 100 % gratuit : pas de publicité, pas de vente, pas de collecte de
   prospects (condition du statut non professionnel).
 
@@ -45,11 +55,13 @@ securityheaders.com après déploiement.
 
 1. `node scripts/gatekeeper.mjs` : 12/12 points PASS (bloquant).
 2. `node tests/run-tests.mjs` + `node --test tests/*-tests.mjs` : 0 échec.
-3. Publication du dossier racine (hébergement statique) ou
-   `node scripts/build-seo.mjs --base-url https://<domaine> --output build/` pour
-   réécrire canonical, og:url, sitemap.xml et robots.txt sur le domaine retenu.
-4. Re-générer `sitemap.xml` avec la bonne base :
-   `node scripts/build-sitemap.mjs --base-url https://<domaine> --output sitemap.xml`.
+3. Publication sur Wix : importer le kit CMS `docs/wix/` (collections, volumes,
+   chapitres, questions, médias) selon `docs/wix/runbook-mcp.md`, `collage-cms.md`
+   et `recette.md` ; les pages statiques du dépôt servent de fiches imprimables et
+   de secours. Pour un hébergement statique alternatif :
+   `node scripts/build-seo.mjs --base-url https://www.cahiers-simonnot.fr --output build/`.
+4. `sitemap.xml` et `robots.txt` sont déjà générés sur la base
+   `https://www.cahiers-simonnot.fr` (21 URL éditoriales).
 5. Vérifier `robots.txt` (directive `Sitemap:`), la page `/mentions-legales`,
    `/confidentialite`, `/accessibilite`, le mode hors-ligne (service worker) et le
    Mode Classe/TBI sur vidéoprojecteur.

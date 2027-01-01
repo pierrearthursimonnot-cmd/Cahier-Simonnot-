@@ -61,9 +61,10 @@ function check(num, title, ok, detail = "") {
 
 // 01 — Domaine neutre actif en HTTPS (le domaine de production reste à choisir, sans patronyme).
 {
-  const deploiement = exists("docs/DEPLOIEMENT.md") && read("docs/DEPLOIEMENT.md").includes("domaine neutre");
+  const deploiement = exists("docs/DEPLOIEMENT.md") && read("docs/DEPLOIEMENT.md").includes("cahiers-simonnot.fr") && read("docs/DEPLOIEMENT.md").includes("Écart au référentiel");
   const robots = read("robots.txt");
-  check(1, "Domaine neutre HTTPS (production à choisir sans patronyme, HTTPS forcé)", deploiement && robots.includes("Sitemap: https://"), "docs/DEPLOIEMENT.md + robots.txt");
+  const sitemap = read("sitemap.xml");
+  check(1, "Domaine retenu documenté (cahiers-simonnot.fr, écart gatekeeper 01 acté), HTTPS forcé", deploiement && robots.includes("Sitemap: https://www.cahiers-simonnot.fr/") && sitemap.includes("https://www.cahiers-simonnot.fr/"), "docs/DEPLOIEMENT.md + robots.txt + sitemap.xml");
 }
 
 // 02 — Audit d'anonymat (0 occurrence).

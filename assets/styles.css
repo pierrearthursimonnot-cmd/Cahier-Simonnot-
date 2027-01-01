@@ -736,6 +736,14 @@ h3 {
   font-size: 0.9rem;
 }
 
+.course-open {
+  display: inline-block;
+  margin-top: 12px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--blue);
+}
+
 .chapter-grid {
   display: grid;
   margin-top: auto;

@@ -21,6 +21,16 @@ Trois natures de contenu, à traiter différemment dans Wix :
 | `confidentialite` | `#confidentialite` | Encadré « la progression reste sur votre appareil », boutons progression | Zone de texte et boutons, contenu repris mot pour mot |
 | Pied de page | `.site-footer` | Navigation secondaire, mentions | Pied de page Wix |
 
+## `cours.html` — lecture dynamique d'un parcours
+
+Page applicative `cours.html?parcours=<slug>#chNN` : en-tête de parcours avec jauge de progression, navigation par chapitre, sélecteur des 4 temps (1. Essentiel & Médias, 2. Cours, 3. Méthode & Cas, 4. Quiz 10), façade vidéo `youtube-nocookie.com` et capsule audio du registre `assets/media-bank.js` (97 vidéos validées), quiz de 10 QCM au mélange déterministe, mode classe TBI, meilleur score local à 8/10. Toute la logique est dans `assets/parcours-app.js` + `assets/parcours.css` + `assets/home-v4.js` + `assets/home-v4.css`.
+
+| Bloc | Source | Contenu | Cible Wix |
+| --- | --- | --- | --- |
+| Application de lecture | `#course-app` | Rendu par `parcours-app.js` depuis les collections `parcours` / `chapitres` / `questions` et le registre médias | À réimplémenter : Velo ou Headless, aucune page dynamique de collection ne porte ces fonctions |
+| Vidéos | `window.MEDIA_BANK` | 97 identifiants YouTube validés, servis en `youtube-nocookie.com/embed/<id>` | Colonne média de la collection `chapitres` |
+| Accueil Bento | `home-v4.js` | Bannière « Reprendre ma session », filtres par cycle, tuiles avec jauge | Répéteur + code Velo ou Headless |
+
 ## `bts-cejm.html`, `bts-ndrc.html`, `bts-sam.html` — fiches indexables
 
 Une page par parcours, générée depuis la banque.

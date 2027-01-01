@@ -5,6 +5,8 @@ Dépôt public contenant les fichiers du portail pédagogique validés technique
 ## Contenu
 
 - `index.html` : accueil responsive du prototype, recherche, gestion de la progression et liens vers les fiches de révision.
+- `cours.html` : page de lecture dynamique d'un parcours (`?parcours=<slug>#chNN`), moteur dans `assets/parcours-app.js`, styles dans `assets/parcours.css`. Les 4 temps du chapitre (Essentiel & Médias, Cours, Méthode & Cas, Quiz 10) y sont rendus depuis les banques locales : façade vidéo sans cookie du registre `assets/media-bank.js` (97 vidéos validées, chargées au clic) et capsule audio (lecteur masqué tant que le champ audio est vide), fiche imprimable liée, matrice méthodologique et quiz de 10 QCM au mélange déterministe avec meilleur score enregistré localement. Un bouton « Mode classe » projette le chapitre en plein écran (Échap pour quitter).
+- `assets/home-v4.js` et `assets/home-v4.css` : mise en page Bento de l'accueil, bannière « Reprendre ma session » (88 px réservés, anti-CLS), filtres par cycle (Lycée, BTS, Supérieur) et jauge de progression sur chaque tuile, sans réécrire les cartes rendues par `home-v3.js`.
 - `bts-cejm.html`, `bts-ndrc.html`, `bts-sam.html`, `1stmg-droit.html`, `1stmg-eco.html`, `1stmg-mgmt.html`, `sup-strategie.html`, `sup-luxe.html`, `ses-seconde.html`, `tstmg-droit.html` et `tstmg-eco.html` : les onze fiches de révision statiques générées depuis les banques de QCM, sans script et sans publication des règles pédagogiques.
 - `assets/styles.css` : thème Bleu et Or avec une couleur d'accent par cours (or, bleu, marine), polices système, thème clair, sombre et automatique, mise en page mobile, styles des fiches et feuille d'impression A4.
 - `assets/site-core.js` : noyau pur du portail, contrat de progression version 2, validation des scores, recherche et comptage.
@@ -27,7 +29,7 @@ Dépôt public contenant les fichiers du portail pédagogique validés technique
 - `scripts/bump-cache.mjs` : incrémentation contrôlée de `CACHE_VERSION`, qui refuse une version inférieure ou égale et accepte `--dry-run`.
 - `scripts/migrate-progress.mjs` : conversion d'un export version 1 ou d'un code de progression vers le contrat version 2.
 - `assets/sample-progress.cahier` : exemple de fichier `.cahier` importable, sans données d'élève.
-- `assets/media-bank.js` : registre multimédia au contrat normatif (fenêtre MEDIA_BANK) couvrant les 97 chapitres, champs vidéo et audio vides tant que le pilote n'a pas validé d'identifiants, lecteurs masqués sans rupture tant qu'ils sont vides.
+- `assets/media-bank.js` : registre multimédia au contrat normatif (fenêtre MEDIA_BANK) couvrant les 97 chapitres, avec les 97 identifiants YouTube validés par le pilote (onglet « Matrice 97 Médias » du Tableau de Bord Roadmap) et les `videoUrl` servies en `youtube-nocookie.com` ; les champs audio restent vides tant que les MP3 Wix ne sont pas validés, lecteurs masqués sans rupture tant qu'ils sont vides.
 - `scripts/audit-media-bank.mjs` : audit du registre `assets/media-bank.js`.
 - `scripts/export-media-bank-csv.mjs` : export du registre vers un CSV de suivi des médias Wix.
 - `scripts/import-media-bank-csv.mjs` : réinjection des URLs Wix validées dans le registre média.

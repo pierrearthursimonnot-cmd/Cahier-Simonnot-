@@ -2,6 +2,30 @@
 
 Date du contrôle : 31 décembre 2026 (dernier ajout : 1er janvier 2027).
 
+## Base du site dynamique livrée le 1er janvier 2027
+
+- `cours.html?parcours=<slug>#chNN` : page de lecture dynamique couvrant les 11 parcours, construite depuis `window.QUIZ_BANK`, `assets/chapter-titles.js` et `window.MEDIA_BANK`. Aucun contenu inventé : les libellés de chapitres non sourcés restent « Chapitre NN ».
+- `assets/parcours-app.js` : moteur des 4 temps (1. Essentiel & Médias, 2. Cours, 3. Méthode & Cas, 4. Quiz 10) conforme à la charte qualité de la note de cadrage. Vidéo montée au clic via la façade `youtube-lite-rgpd.js` sur `www.youtube-nocookie.com` (CSP `frame-src` limité à cet hôte) ; lecteur vidéo et audio masqués sans rupture tant que le registre média est vide, conformément à la règle de résilience. Quiz de 10 QCM au mélange déterministe (graine `parcours/chapitre`), réponse remappée, règle affichée après validation, meilleur score enregistré via `CahiersCore.recordScore` sous `portail_acad_progress_v2` avec événement `portail:progress-updated` ; seuil de maîtrise 8/10.
+- `assets/parcours.css` : composants du lecteur, jetons Bleu & Or existants, cibles tactiles de 44 à 48 px, `prefers-reduced-motion` respecté. `assets/home-v3.js` relie chaque carte de parcours à `cours.html?parcours=<slug>`.
+- Contrôles exécutés : syntaxe `node --check`, suite complète des tests (dont `tests/parcours-tests.mjs` : 10 tests), audits CSS, contraste, ARIA, CSP, JSON-LD, équilibre QCM, liens externes et registre média, contrôle de dérive des fiches, kit Wix `--check`, plan de site et publication avec adresse de base.
+- Limites : aucun test dans un navigateur réel ni sur iPhone, iPad ou TBI ; les champs vidéo et audio du registre restent vides tant que le pilote n'a pas validé d'identifiants ; la page n'est pas ajoutée au précache du service worker.
+
+## Mise en page moderne et performante livrée le 1er janvier 2027
+
+- Accueil repensé en grille Bento (`assets/home-v4.js` + `assets/home-v4.css`, chargés par `index.html` en complément de `home-v3.js`, inchangé) : bannière « Reprendre ma session » à hauteur réservée de 88 px (anti-CLS), filtres instantanés par cycle (Lycée, BTS, Supérieur), tuiles de parcours avec compteur « X/N acquis » et jauge dorée de 4 px alimentée par `portail_acad_progress_v2`, repositionnées par un `MutationObserver` après chaque re-rendu des cartes. `content-visibility: auto` avec `contain-intrinsic-size` sur les tuiles, transitions coupées si `prefers-reduced-motion`.
+- Lecture dynamique : bouton « Mode classe » (TBI) masquant l'en-tête, le pied de page et la navigation, colonne centrée à 960 px, typographie agrandie, sortie par Échap ; la façade vidéo réserve son cadre 16/9 (`aspect-ratio`) pour un CLS nul au chargement de l'iframe.
+- `tests/home-v4-tests.mjs` : 7 tests (câblage de l'accueil et plafonds, cycles, cible de reprise, jauge de maîtrise, mode classe, anti-CLS).
+- Contrôles exécutés : syntaxe `node --check`, toutes les suites de tests vertes, audits CSS, contraste, ARIA, CSP, JSON-LD, équilibre QCM, liens externes et registre média, dérive des fiches, kit Wix `--check`, plan de site et publication avec adresse de base.
+- Limites inchangées : pas de test navigateur réel.
+
+## Registre multimédia renseigné le 1er janvier 2027 (97 vidéos YouTube)
+
+- Source : onglet « Matrice 97 Médias » du Tableau de Bord Roadmap Site Web (copie de travail 31/12/2026), 97/97 vidéos renseignées par le pilote. Extraction des identifiants 11 caractères depuis les URL `watch?v=`, stockage au contrat `window.MEDIA_BANK` avec `videoUrl` en `https://www.youtube-nocookie.com/embed/<id>` (hôte déjà autorisé dans `scripts/external-links-allow.json`).
+- Alignement chapitre par chapitre dans l'ordre de chaque parcours (les compteurs par parcours correspondent exactement aux 97 chapitres des banques) ; titres du registre maintenus aux seuls intitulés sourcés (`chapter-titles.js`), conformément au test de non-invention.
+- `assets/parcours-app.js` monte désormais la façade vidéo sans cookie (clic) dans l'onglet « 1. Essentiel & Médias » de `cours.html` ; les champs audio restent vides (lecteurs audio masqués, règle de résilience inchangée).
+- Contrôles exécutés : `node --check`, toutes les suites de tests vertes (contrat média mis à jour : 97 `youtubeId` valides + `videoUrl` nocookie, 0 placeholder, 0 doublon), audit des liens externes OK, audit du registre média 97/97.
+- Limite : pour les parcours BTS, les intitulés de la matrice diffèrent des intitulés sourcés de `chapter-titles.js` (ancienne génération de titres) ; l'alignement retenu est positionnel par parcours et doit être confirmé par le pilote lors de la prochaine validation pédagogique.
+
 ## Parcours manquants livrés le 1er janvier 2027
 
 Le périmètre cible du Document Maître (11 parcours, 97 chapitres, 970 QCM) est atteint dans le dépôt.

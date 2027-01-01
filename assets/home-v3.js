@@ -119,7 +119,7 @@ window.addEventListener("DOMContentLoaded", () => {
         const scoreLabel = score === null ? "" : `<span class="chapter-score" aria-label="Meilleur score ${score} sur 10">${score}/10</span>`;
         return `<button class="chapter-button" type="button" data-course="${escapeHtml(course.id)}" data-chapter="${escapeHtml(chapterId)}" aria-label="Ouvrir ${escapeHtml(course.name)}, chapitre ${chapterNumber(chapterId)}"><span>Chapitre ${chapterNumber(chapterId)}</span>${scoreLabel}</button>`;
       }).join("");
-      return `<article class="course-card">
+      return `<article class="course-card" data-course="${escapeHtml(course.id)}">
         <div class="course-card-header"><span class="course-badge">${escapeHtml(course.short)}</span><span class="course-count">${questionCount} QCM</span></div>
         <h3>${escapeHtml(course.name)}</h3>
         <p class="course-description">${chapterIds.length} chapitres avec correction et règle pédagogique.</p>
@@ -165,6 +165,7 @@ window.addEventListener("DOMContentLoaded", () => {
       return;
     }
     const safeIndex = Math.max(0, Math.min(Number(questionIndex) || 0, questions.length - 1));
+    elements.readerDialog.dataset.course = courseId;
     readerState = {
       courseId,
       chapterId,

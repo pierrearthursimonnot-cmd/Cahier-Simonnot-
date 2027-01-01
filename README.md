@@ -6,7 +6,7 @@ Dépôt public contenant les fichiers du portail pédagogique validés technique
 
 - `index.html` : accueil responsive du prototype, recherche, gestion de la progression et liens vers les fiches de révision.
 - `bts-cejm.html`, `bts-ndrc.html`, `bts-sam.html` : fiches de révision statiques générées depuis la banque de QCM, sans script et sans publication des règles pédagogiques.
-- `assets/styles.css` : thème Bleu et Or, polices système, thème clair, sombre et automatique, mise en page mobile, styles des fiches et feuille d'impression A4.
+- `assets/styles.css` : thème Bleu et Or avec une couleur d'accent par cours (or, bleu, marine), polices système, thème clair, sombre et automatique, mise en page mobile, styles des fiches et feuille d'impression A4.
 - `assets/site-core.js` : noyau pur du portail, contrat de progression version 2, validation des scores, recherche et comptage.
 - `assets/home-v3.js` : navigation, lecteur de QCM, export et import local, diffusion de `portail:progress-updated`.
 - `assets/search-index.js` : index des 25 chapitres et des 250 questions, classement documenté, regroupement par parcours et navigation clavier dans les résultats.

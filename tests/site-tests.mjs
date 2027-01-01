@@ -166,7 +166,7 @@ test("Le moteur couvre recherche, lecture, export, import et effacement local", 
 test("Le socle reste léger hors banque de QCM", () => {
   const ceilings = {
     "index.html": 12000, // plafond relev avec le catalogue (16 parcours, liens statiques sans JS)
-    "assets/styles.css": 27500,
+    "assets/styles.css": 30000, // plafond relev avec les styles du mode TBI
     "assets/site-core.js": 12000, // plafond relev avec le catalogue (16 parcours)
     "assets/home-v3.js": 20000
   };

@@ -31,6 +31,9 @@ jobs:
       - name: Audit d’anonymat des sources (gatekeeper 02)
         run: node scripts/audit-anonymity.mjs
 
+      - name: Gatekeeper 12 points avant mise en ligne
+        run: node scripts/gatekeeper.mjs
+
       - name: Vérifier les schémas de synthèse des chapitres
         run: |
           [ -f scripts/build-chapter-schemas.mjs ] || exit 0

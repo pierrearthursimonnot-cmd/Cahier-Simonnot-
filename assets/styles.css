@@ -1606,3 +1606,30 @@ select,
 textarea {
   font-size: max(16px, 1rem);
 }
+
+/* Mode Classe / TBI (projection 16:9 à 6 m) : contraste maximal, barres masquées, colonne élargie */
+.course-reader--projection .site-header,
+.course-reader--projection .site-footer,
+.course-reader--projection .schema-block summary {
+  font-size: 1.25rem;
+}
+
+.course-reader--projection {
+  max-width: 960px;
+  margin-inline: auto;
+  background: #ffffff;
+  color: #000000;
+}
+
+.course-reader--projection .reader-question,
+.course-reader--projection .option-text,
+.course-reader--projection .button {
+  font-size: 1.5rem;
+  line-height: 1.4;
+}
+
+.course-reader--projection .option-label {
+  min-height: 64px;
+  border-width: 2px;
+}
+

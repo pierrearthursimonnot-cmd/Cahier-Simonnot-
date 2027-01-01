@@ -19,7 +19,7 @@ Dépôt public contenant les fichiers du portail pédagogique validés technique
 - `sitemap.xml` : plan de site racine (accueil, 16 parcours, pages éditoriales transversales), référencé par `robots.txt` via la directive `Sitemap:`.
 - `scripts/audit-anonymity.mjs` : gatekeeper n°02 du référentiel, bloque la publication en cas de fuite d'identité (courriel personnel, téléphone FR, SIREN/SIRET, plus la liste d'exclusion locale non versionnée `scripts/anonymity-denylist.local.json`).
 - `assets/schemas/<parcours>/<chapitre>.svg` : les 97 schémas vectoriels de synthèse du Lot 1, générés par `scripts/build-chapter-schemas.mjs` (mode `--check` en CI). Chaque schéma est une création originale déterministe, accessible (`<title>`/`<desc>`), conforme à la charte (filets 1,5 px, Bleu Nuit / Gris Acier / Laiton Brossé), embarquée dans les fiches statiques et repliable dans le lecteur interactif. Hors précache : mis en cache à l'usage.
-- `tests/schemas-tests.mjs` : 6 tests de couverture (97/97), d'accessibilité, de conformité charte, de non-précache et d'embarquement dans les fiches et le lecteur.
+- `tests/schemas-tests.mjs` : 6 tests de couverture (130/130), d'accessibilité, de conformité charte, de non-précache et d'embarquement dans les fiches et le lecteur.
 - `scripts/audit-css.mjs` : détection et purge des règles CSS mortes, avec constat sur la feuille courante.
 - `tableau-de-bord.html` : suivi de progression local, en `noindex`, avec panier de rattrapage et code de progression.
 - `assets/student-passport.js` : code de progression base64url signé par CRC16, fusion des scores, export et import `.cahier`.
@@ -251,3 +251,7 @@ Aucune licence open source n'a été ajoutée à ce stade. Ce README ne donne pa
 
 - `assets/quiz-lot2-*.js` : banques du Lot 2 (extension V1.5/V2 de la note de cadrage) : 5 parcours, 33 chapitres, 330 QCM originaux, réponses rééquilibrées par `scripts/equilibre-qcm.mjs` (A/B/C/D à 25 %).
 - `tests/imported-banks-tests.mjs` couvre désormais les dix banques de QCM.
+
+- `scripts/gatekeeper.mjs` : checklist « gatekeeper » en 12 points de la note de cadrage (section 7), exécutée en CI et bloquante avant toute mise en ligne : domaine neutre HTTPS, audit d'anonymat, zéro lien Drive publié, complétude éditoriale (16/130/1 300), intégrité docimologique, CPI, LCEN 6-III-2, RGPD/mineurs, accessibilité, mode TBI, hors-ligne, propreté SEO.
+- `docs/DEPLOIEMENT.md` + `_headers` : runbook de mise en ligne (domaine neutre, identité confiée à l'hébergeur, en-têtes CSP/HSTS/nosniff/Referrer-Policy/Permissions-Policy/X-Frame-Options, procédure de publication).
+- `tests/gatekeeper-tests.mjs` : 5 tests du gatekeeper, de `_headers`, du runbook et des styles TBI.

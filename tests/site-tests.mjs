@@ -11,13 +11,15 @@ const read = (relativePath) => fs.readFileSync(path.join(root, relativePath), "u
 const sandbox = { window: {} };
 vm.createContext(sandbox);
 vm.runInContext(read("assets/quiz-bts.js"), sandbox, { filename: "quiz-bts.js" });
+vm.runInContext(read("assets/quiz-1stmg.js"), sandbox, { filename: "quiz-1stmg.js" });
+vm.runInContext(read("assets/quiz-sup.js"), sandbox, { filename: "quiz-sup.js" });
 vm.runInContext(read("assets/site-core.js"), sandbox, { filename: "site-core.js" });
 const bank = sandbox.window.QUIZ_BANK;
 const core = sandbox.window.CahiersCore;
 const plain = (value) => JSON.parse(JSON.stringify(value));
 
-test("La banque contient 3 parcours, 25 chapitres et 250 QCM valides", () => {
-  assert.deepEqual(plain(core.countBank(bank)), { courses: 3, chapters: 25, questions: 250 });
+test("La banque contient 8 parcours, 69 chapitres et 690 QCM valides", () => {
+  assert.deepEqual(plain(core.countBank(bank)), { courses: 8, chapters: 69, questions: 690 });
   for (const course of core.courses) {
     const chapters = bank[course.id];
     for (const [chapterId, questions] of Object.entries(chapters)) {
@@ -156,9 +158,9 @@ test("Le moteur couvre recherche, lecture, export, import et effacement local", 
 
 test("Le socle reste léger hors banque de QCM", () => {
   const ceilings = {
-    "index.html": 10000,
-    "assets/styles.css": 26000,
-    "assets/site-core.js": 9000,
+    "index.html": 11000,
+    "assets/styles.css": 27500,
+    "assets/site-core.js": 10500,
     "assets/home-v3.js": 20000
   };
   let bytes = 0;
@@ -167,7 +169,7 @@ test("Le socle reste léger hors banque de QCM", () => {
     assert.ok(size < ceiling, `${file} dépasse son plafond: ${size} octets`);
     bytes += size;
   }
-  assert.ok(bytes < 64000, `Socle trop lourd: ${bytes} octets`);
+  assert.ok(bytes < 68000, `Socle trop lourd: ${bytes} octets`);
   return { bytes };
 });
 

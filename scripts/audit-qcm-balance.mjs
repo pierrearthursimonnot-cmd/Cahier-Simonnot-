@@ -11,7 +11,9 @@ const BIAS_DELTA = 30;
 function bank() {
   const sandbox = { window: {} };
   vm.createContext(sandbox);
-  vm.runInContext(fs.readFileSync(path.join(root, "assets/quiz-bts.js"), "utf8"), sandbox, { filename: "quiz-bts.js" });
+  for (const file of ["quiz-bts.js", "quiz-1stmg.js", "quiz-sup.js"]) {
+    vm.runInContext(fs.readFileSync(path.join(root, "assets", file), "utf8"), sandbox, { filename: file });
+  }
   return sandbox.window.QUIZ_BANK;
 }
 

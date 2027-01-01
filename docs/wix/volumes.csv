@@ -2,3 +2,8 @@ parcours,nom,code_court,ordre,chapitres,questions,libelle_min,libelle_max
 bts-cejm,BTS CEJM,CEJM,1,12,120,Chapitre 01,Chapitre 12
 bts-ndrc,BTS NDRC,NDRC,2,8,80,Chapitre 01,Chapitre 08
 bts-sam,BTS SAM,SAM,3,5,50,Chapitre 01,Chapitre 05
+1stmg-droit,1re STMG Droit,Droit,4,9,90,Chapitre 01,Chapitre 09
+1stmg-eco,1re STMG Éco,Éco,5,9,90,Chapitre 01,Chapitre 09
+1stmg-mgmt,1re STMG Management,Management,6,8,80,Chapitre 01,Chapitre 08
+sup-strategie,Stratégie-Sourcing,Stratégie,7,8,80,Chapitre 01,Chapitre 08
+sup-luxe,Univers du Luxe,Luxe,8,10,100,Chapitre 01,Chapitre 10

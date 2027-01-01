@@ -59,7 +59,7 @@ function table(file) {
 function modules() {
   const sandbox = { window: {} };
   vm.createContext(sandbox);
-  for (const file of ["assets/quiz-bts.js", "assets/site-core.js", "assets/chapter-titles.js"]) {
+  for (const file of ["assets/quiz-bts.js", "assets/quiz-1stmg.js", "assets/quiz-sup.js", "assets/site-core.js", "assets/chapter-titles.js"]) {
     vm.runInContext(read(file), sandbox, { filename: path.basename(file) });
   }
   return { core: sandbox.window.CahiersCore, bank: sandbox.window.QUIZ_BANK, titles: sandbox.window.CahiersChapterTitles };
@@ -70,12 +70,12 @@ test("Le kit Wix est à jour avec ses sources", () => {
   assert.equal(result.status, 0, result.stderr);
 });
 
-test("Le plan SEO couvre les sept pages et respecte les longueurs", () => {
+test("Le plan SEO couvre les douze pages et respecte les longueurs", () => {
   const seo = table("seo.csv");
-  assert.equal(seo.length, 7);
+  assert.equal(seo.length, 12);
   assert.deepEqual(
     seo.map((row) => row.fichier).sort(),
-    ["bts-cejm.html", "bts-ndrc.html", "bts-sam.html", "index.html", "mentions-legales.html", "offline.html", "tableau-de-bord.html"]
+    ["1stmg-droit.html", "1stmg-eco.html", "1stmg-mgmt.html", "bts-cejm.html", "bts-ndrc.html", "bts-sam.html", "index.html", "mentions-legales.html", "offline.html", "sup-luxe.html", "sup-strategie.html", "tableau-de-bord.html"]
   );
   for (const row of seo) {
     assert.equal(Number(row.longueur_titre), row.titre.length, `Longueur de titre incohérente : ${row.fichier}`);
@@ -85,7 +85,7 @@ test("Le plan SEO couvre les sept pages et respecte les longueurs", () => {
     assert.ok(row.canonical.startsWith("https://www.cahiers-simonnot.fr/"), `Canonical hors domaine retenu : ${row.fichier}`);
     assert.ok(!row.canonical.includes("og:url"));
   }
-  for (const fiche of seo.filter((row) => row.fichier.startsWith("bts-"))) {
+  for (const fiche of seo.filter((row) => ["bts-cejm", "bts-ndrc", "bts-sam", "1stmg-droit", "1stmg-eco", "1stmg-mgmt", "sup-strategie", "sup-luxe"].includes(row.fichier.replace(".html", "")))) {
     assert.ok(fiche.titre.length >= 50, `Titre trop court : ${fiche.fichier}`);
     assert.ok(fiche.description.length >= 150, `Description trop courte : ${fiche.fichier}`);
   }
@@ -110,8 +110,8 @@ test("Les volumes du kit correspondent à la banque de QCM", () => {
     chapitres += Number(row.chapitres);
     questions += Number(row.questions);
   }
-  assert.equal(chapitres, 25);
-  assert.equal(questions, 250);
+  assert.equal(chapitres, 69);
+  assert.equal(questions, 690);
 });
 
 test("Le modèle CMS ne contient aucune donnée d'élève", () => {
@@ -140,7 +140,7 @@ test("Les médias déclarés existent avec leur taille réelle", () => {
 test("chapitres.csv dérive de la banque et des intitulés sourcés", () => {
   const chapitres = table("chapitres.csv");
   const { core, bank, titles } = modules();
-  assert.equal(chapitres.length, 25);
+  assert.equal(chapitres.length, 69);
   const parCourse = {};
   for (const row of chapitres) {
     const questions = bank[row.parcours] && bank[row.parcours][row.id_chapitre];
@@ -154,16 +154,20 @@ test("chapitres.csv dérive de la banque et des intitulés sourcés", () => {
     assert.equal(row.libelle, libelleAttendu);
     parCourse[row.parcours] = (parCourse[row.parcours] || 0) + 1;
   }
-  assert.deepEqual(parCourse, { "bts-cejm": 12, "bts-ndrc": 8, "bts-sam": 5 });
+  assert.deepEqual(parCourse, {
+    "bts-cejm": 12, "bts-ndrc": 8, "bts-sam": 5,
+    "1stmg-droit": 9, "1stmg-eco": 9, "1stmg-mgmt": 8,
+    "sup-strategie": 8, "sup-luxe": 10
+  });
   assert.equal(JSON.stringify(chapitres.map((row) => row.parcours).filter((value, index, all) => all.indexOf(value) === index)), JSON.stringify(core.courses.map((course) => course.id)));
 });
 
 test("questions.csv reprend la banque mot pour mot", () => {
   const questions = table("questions.csv");
   const { core, bank } = modules();
-  assert.equal(questions.length, 250);
+  assert.equal(questions.length, 690);
   const byId = new Map(questions.map((row) => [row.id_question, row]));
-  assert.equal(byId.size, 250, "Identifiants de question uniques attendus");
+  assert.equal(byId.size, 690, "Identifiants de question uniques attendus");
   const counts = {};
   for (const course of core.courses) {
     const chapters = Object.entries(bank[course.id]).sort(([a], [b]) => a.localeCompare(b));
@@ -183,7 +187,11 @@ test("questions.csv reprend la banque mot pour mot", () => {
       });
     }
   }
-  assert.deepEqual(counts, { "bts-cejm": 120, "bts-ndrc": 80, "bts-sam": 50 });
+  assert.deepEqual(counts, {
+      "bts-cejm": 120, "bts-ndrc": 80, "bts-sam": 50,
+      "1stmg-droit": 90, "1stmg-eco": 90, "1stmg-mgmt": 80,
+      "sup-strategie": 80, "sup-luxe": 100
+    });
   const header = read("docs/wix/questions.csv").split("\n")[0].toLowerCase();
   for (const interdit of ["eleve", "élève", "progression", "score", "classe", "email", "adresse"]) {
     assert.ok(!header.includes(interdit), `Champ interdit dans questions.csv : ${interdit}`);
@@ -209,7 +217,7 @@ test("Le runbook interdit de deviner un endpoint et impose la sécurité", () =>
   assert.ok(!/wixapis\.com\/[a-z0-9-]+\/v\d/.test(runbook), "Aucun endpoint REST ne doit être figé dans le runbook");
   assert.match(runbook, /401/);
   assert.match(runbook, /accord explicite/);
-  assert.match(runbook, /3 \/ 25 \/ 250/);
+  assert.match(runbook, /8 \/ 69 \/ 690/);
   assert.match(runbook, /hasMutations: true/);
 });
 
@@ -264,7 +272,7 @@ test("Le guide de collage CMS suit les données versionnées", () => {
   for (const collection of new Set(collections.map((row) => row.collection))) {
     assert.ok(guide.includes(`| \`${collection}\` |`), `Collection absente du guide : ${collection}`);
   }
-  for (const [attendu, mention] of [[3, "parcours` = 3"], [25, "chapitres` = 25"], [250, "questions` = 250"]]) {
+  for (const [attendu, mention] of [[8, "parcours` = 8"], [69, "chapitres` = 69"], [690, "questions` = 690"]]) {
     assert.ok(guide.includes(mention), `Comptage absent du guide : ${mention}`);
   }
   for (const sansTitre of ["cejm ch05", "cejm ch11", "ndrc ch07", "sam ch04"]) {

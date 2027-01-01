@@ -11,10 +11,12 @@
   --gold: #f2c14e;
   --gold-dark: #8a5a00;
   --course-gold: #8a5a00;
-  --course-gold-soft: #f9f0d8;
-  --course-royal-soft: #e7edfd;
-  --course-navy: #123c6d;
-  --course-navy-soft: #e3eaf5;
+  --course-bronze: #a15c00;
+  --course-marine: #123c6d;
+  --course-night: #0b1f4b;
+  --course-azure: #0369a1;
+  --course-steel: #3d5c8c;
+  --course-petrol: #155e75;
   --border: #d6deeb;
   --success: #146c55;
   --success-soft: #e7f6f0;
@@ -39,10 +41,12 @@
     --gold: #f2c14e;
     --gold-dark: #f2c14e;
     --course-gold: #f2c14e;
-    --course-gold-soft: #33290f;
-    --course-royal-soft: #1e2c55;
-    --course-navy: #a9c4f2;
-    --course-navy-soft: #1b2a45;
+    --course-bronze: #e8a44e;
+    --course-marine: #a9c4f2;
+    --course-night: #b6c8f2;
+    --course-azure: #7cc7ef;
+    --course-steel: #a7bede;
+    --course-petrol: #7ccfdd;
     --border: #34445f;
     --success: #7ee2c3;
     --success-soft: #12362f;
@@ -69,10 +73,12 @@
   --gold: #f2c14e;
   --gold-dark: #f2c14e;
   --course-gold: #f2c14e;
-  --course-gold-soft: #33290f;
-  --course-royal-soft: #1e2c55;
-  --course-navy: #a9c4f2;
-  --course-navy-soft: #1b2a45;
+  --course-bronze: #e8a44e;
+  --course-marine: #a9c4f2;
+  --course-night: #b6c8f2;
+  --course-azure: #7cc7ef;
+  --course-steel: #a7bede;
+  --course-petrol: #7ccfdd;
   --border: #34445f;
   --success: #7ee2c3;
   --success-soft: #12362f;
@@ -659,27 +665,26 @@ h3 {
   gap: 20px;
 }
 
+/* Accents par cours, tous dans la charte bleu et or. */
 .course-card,
 .dashboard-course,
 .reader-dialog {
   --course-accent: var(--blue);
-  --course-soft: var(--surface-soft);
 }
 
-[data-course="bts-cejm"] {
-  --course-accent: var(--course-gold);
-  --course-soft: var(--course-gold-soft);
-}
+[data-course="bts-cejm"] { --course-accent: var(--course-gold); }
 
-[data-course="bts-ndrc"] {
-  --course-accent: var(--blue);
-  --course-soft: var(--course-royal-soft);
-}
+[data-course="bts-sam"] { --course-accent: var(--course-marine); }
 
-[data-course="bts-sam"] {
-  --course-accent: var(--course-navy);
-  --course-soft: var(--course-navy-soft);
-}
+[data-course="1stmg-droit"] { --course-accent: var(--course-night); }
+
+[data-course="1stmg-eco"] { --course-accent: var(--course-azure); }
+
+[data-course="1stmg-mgmt"] { --course-accent: var(--course-steel); }
+
+[data-course="sup-strategie"] { --course-accent: var(--course-petrol); }
+
+[data-course="sup-luxe"] { --course-accent: var(--course-bronze); }
 
 .course-card {
   display: flex;
@@ -705,7 +710,7 @@ h3 {
   display: inline-flex;
   padding: 6px 10px;
   border-radius: 999px;
-  background: var(--course-soft);
+  background: color-mix(in srgb, var(--course-accent) 14%, var(--surface));
   color: var(--course-accent);
   font-size: 0.72rem;
   font-weight: 800;

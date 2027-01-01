@@ -14,10 +14,9 @@ try {
   const mod = await import(`file://${FILE_PATH}?t=${Date.now()}`);
   bank = mod.default ?? mod.MEDIA_BANK ?? mod.mediaBank;
 } catch {
-  const sandboxed = raw
-    .replace(/^\s*(?:const|let|var)\s+\w+\s*=\s*/, "return ")
-    .replace(/window\.\w+\s*=\s*/, "return ");
-  bank = new Function(sandboxed)();
+  const sandbox = { window: {} };
+  new Function("window", raw)(sandbox.window);
+  bank = sandbox.window.MEDIA_BANK ?? sandbox.window.mediaBank ?? sandbox.window.default;
 }
 
 if (!bank || typeof bank !== "object") {
@@ -26,9 +25,15 @@ if (!bank || typeof bank !== "object") {
 }
 
 // 2. Normalisation des entrées + détection doublons
+const flatten = (obj) =>
+  Object.entries(obj).flatMap(([course, chapters]) =>
+    Array.isArray(chapters) || typeof chapters !== "object" || chapters === null
+      ? [[course, chapters]]
+      : Object.entries(chapters).map(([chapter, media]) => [`${course}.${chapter}`, media])
+  );
 const rawEntries = Array.isArray(bank)
   ? bank.map((item, i) => [item?.id ?? item?.slug ?? item?.chapterId ?? `idx_${i}`, item])
-  : Object.entries(bank);
+  : flatten(bank);
 
 const keyCounts = new Map();
 for (const [key] of rawEntries) {

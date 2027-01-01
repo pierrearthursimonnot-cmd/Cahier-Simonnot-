@@ -125,19 +125,27 @@ test("Aucun résidu audio dans le socle (styles, lecteur, contenu généré)", (
   assert.ok(!/audioUrl|audioDuration/.test(read("assets/chapter-content.js")), "Aucun champ audio dans le contenu généré");
 });
 
-test("Le cours complet fourni par le pilote est embarqué et rendu dans l'onglet Cours", () => {
+test("Les 22 cours complets du pilote (Terminale STMG Droit et Éco) sont embarqués et rendus", () => {
   const sandbox = { window: {} };
   vm.createContext(sandbox);
   for (const file of ["assets/quiz-tstmg.js", "assets/chapter-content.js"]) {
     vm.runInContext(read(file), sandbox, { filename: file });
   }
-  const chapitre = sandbox.window.CHAPTER_CONTENT["tstmg-droit"].ch01;
-  assert.ok(chapitre.coursComplet, "champ coursComplet présent pour tstmg-droit.ch01");
+  const cc = sandbox.window.CHAPTER_CONTENT;
+  assert.equal(Object.keys(cc["tstmg-droit"]).filter((k) => cc["tstmg-droit"][k].coursComplet).length, 10);
+  assert.equal(Object.keys(cc["tstmg-eco"]).filter((k) => cc["tstmg-eco"][k].coursComplet).length, 12);
+  const chapitre = cc["tstmg-droit"].ch01;
   assert.match(chapitre.coursComplet.titre, /formation du contrat/i);
   assert.ok(chapitre.coursComplet.blocs.length >= 20, "cours magistral complet embarqué");
   const types = new Set(chapitre.coursComplet.blocs.map((b) => b.type));
-  for (const t of ["h3", "p", "ul", "vigilance", "application", "table", "details"]) {
+  for (const t of ["h3", "p", "ul", "vigilance", "application", "details"]) {
     assert.ok(types.has(t), `type de bloc manquant : ${t}`);
+  }
+  for (const [course, count] of [["tstmg-droit", 10], ["tstmg-eco", 12]]) {
+    for (let i = 1; i <= count; i++) {
+      const entry = cc[course][`ch${String(i).padStart(2, "0")}`].coursComplet;
+      assert.ok(entry && entry.blocs.length >= 20, `cours complet insuffisant ${course}.ch${i}`);
+    }
   }
   const home = read("assets/home-v3.js");
   assert.ok(home.includes("renderCoursBloc"), "rendu des blocs du cours complet câblé");

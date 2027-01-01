@@ -1786,7 +1786,7 @@ textarea {
 .vrai-faux-item .vf-correction { margin-block-start: 8px; color: var(--muted); border-inline-start: 3px solid var(--gold); padding-inline-start: 12px; }
 .vrai-faux-item[data-repondu="true"] .vf-correction { display: block; }
 
-/* --- §8.5 : façade vidéo RGPD, barre audio, micro-interactions §8.6 --- */
+/* --- §8.5 : façade vidéo RGPD, micro-interactions §8.6 --- */
 
 .youtube-lite {
   margin-block: 16px;
@@ -1826,27 +1826,6 @@ textarea {
   margin-block-start: 8px;
 }
 
-.audio-bar {
-  display: flex;
-  align-items: center;
-  gap: 16px;
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  background: var(--surface);
-  padding: 10px 16px;
-  margin-block: 16px;
-}
-
-.audio-bar-label {
-  font-weight: 600;
-  font-variant-numeric: tabular-nums;
-}
-
-.audio-bar audio {
-  flex: 1;
-  min-width: 200px;
-}
-
 /* Micro-interactions sobres (120-220 ms), coupées si réduction d'animations */
 .course-card,
 .temps-tabs button,
@@ -1869,7 +1848,7 @@ textarea {
 }
 
 
-/* --- §8.5 : modale QR de séance + mini-pilule audio --- */
+/* --- §8.5 : modale QR de séance --- */
 
 .qr-body {
   text-align: center;
@@ -1896,20 +1875,3 @@ textarea {
   word-break: break-all;
 }
 
-.audio-bar--mini {
-  position: fixed;
-  inset-inline-end: 16px;
-  inset-block-end: 76px;
-  z-index: 40;
-  max-width: 320px;
-  box-shadow: var(--shadow, 0 8px 24px rgba(0, 0, 0, 0.18));
-}
-
-.audio-bar--mini .audio-bar-label,
-.audio-bar--mini audio {
-  display: none;
-}
-
-.audio-bar--mini .audio-bar-toggle {
-  min-height: 44px;
-}

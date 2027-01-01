@@ -50,14 +50,13 @@ test("Chaque entrée respecte le contrat des médias, vide ou valide", () => {
   const window = load([...BANK_FILES, "assets/media-bank.js"]);
   const youtubeId = /^[A-Za-z0-9_-]{11}$/;
   const httpsUrl = /^https:\/\/[^\s"]+$/;
-  const duration = /^\d{1,2}:[0-5]\d$/;
   for (const chapters of Object.values(window.MEDIA_BANK)) {
     for (const [chapterId, media] of Object.entries(chapters)) {
       assert.ok(media && typeof media === "object" && !Array.isArray(media), `${chapterId} doit être un objet`);
       assert.ok(media.youtubeId === "" || youtubeId.test(media.youtubeId), `youtubeId invalide ${chapterId}`);
       assert.ok(!media.videoUrl || httpsUrl.test(media.videoUrl), `videoUrl invalide ${chapterId}`);
-      assert.ok(!media.audioUrl || httpsUrl.test(media.audioUrl), `audioUrl invalide ${chapterId}`);
-      assert.ok(!media.audioDuration || duration.test(media.audioDuration), `audioDuration invalide ${chapterId}`);
+      assert.equal(media.audioUrl, undefined, `champ audio retiré du contrat ${chapterId}`);
+      assert.equal(media.audioDuration, undefined, `champ audio retiré du contrat ${chapterId}`);
       if (media.title !== undefined) {
         assert.equal(typeof media.title, "string");
         assert.ok(media.title.trim().length > 0, `titre vide ${chapterId}`);
@@ -152,7 +151,6 @@ test("Le registre média reflète les cibles validées : youtubeId et videoUrl r
       assert.equal(media.youtubeId, cible[6], `youtubeId divergent ${courseId}.${chapterId}`);
       assert.equal(media.videoUrl, cible[5], `videoUrl divergente ${courseId}.${chapterId}`);
       assert.ok(youtubeId.test(media.youtubeId), `youtubeId invalide ${courseId}.${chapterId}`);
-      assert.ok(!media.audioUrl, `audioUrl doit rester vide tant que les podcasts ne sont pas en MP3 ${courseId}.${chapterId}`);
       filled++;
     }
   }

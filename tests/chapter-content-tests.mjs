@@ -77,13 +77,13 @@ test("La charte §8.2 est appliquée (jetons jour/nuit de la note)", () => {
   }
 });
 
-test("Le câblage média est prêt (façade nocookie + barre audio) dans l'onglet Essentiel", () => {
+test("Le câblage média est prêt (façade nocookie vidéo seule) dans l'onglet Essentiel", () => {
   const home = read("assets/home-v3.js");
   assert.ok(home.includes("mountMedia"), "mountMedia présent");
   assert.ok(home.includes("content.media"), "Médias lus depuis le contenu généré (registre hors page)");
   assert.ok(home.includes("YoutubeLite.mount"), "Façade vidéo RGPD montée au clic");
   assert.ok(read("assets/youtube-lite-rgpd.js").includes("youtube-nocookie.com"), "Domaine sans cookie");
-  assert.ok(read("assets/styles.css").includes(".audio-bar"), "Barre audio stylée");
+  assert.ok(!home.includes("audio"), "Aucun lecteur audio dans le lecteur");
   const index = read("index.html");
   assert.ok(index.includes("assets/youtube-lite-rgpd.js"), "Façade vidéo chargée par l'accueil");
   assert.ok(!index.includes("media-bank.js"), "Le registre média reste hors des pages (donnée embarquée dans chapter-content.js)");
@@ -119,8 +119,8 @@ test("L'encodeur QR local produit une matrice valide et refuse les textes trop l
   assert.throws(() => Q.encode("x".repeat(200)), /trop long/);
 });
 
-test("La mini-pilule audio est repliable", () => {
-  const home = read("assets/home-v3.js");
-  assert.ok(home.includes("audio-bar--mini"), "Bascule mini-pilule présente");
-  assert.ok(read("assets/styles.css").includes(".audio-bar--mini"), "Styles mini-pilule présents");
+test("Aucun résidu audio dans le socle (styles, lecteur, contenu généré)", () => {
+  assert.ok(!/audio/i.test(read("assets/styles.css")), "Aucun style audio");
+  assert.ok(!/audio/i.test(read("assets/home-v3.js")), "Aucun code audio dans l'accueil");
+  assert.ok(!/audioUrl|audioDuration/.test(read("assets/chapter-content.js")), "Aucun champ audio dans le contenu généré");
 });

@@ -1,7 +1,6 @@
 // scripts/import-cibles-medias-csv.mjs
 // Remplit assets/media-bank.js (youtubeId + videoUrl) depuis docs/wix/cibles-medias.csv,
-// la liste des cibles médias validées par le pilote. Les podcasts référencés étant des
-// vidéos YouTube, le champ audioUrl (MP3 Wix) reste vide en attendant les URL wixstatic.
+// la liste des cibles vidéo validées par le pilote. Le site ne embarque plus de lecteur audio.
 import fs from "node:fs";
 import path from "node:path";
 import vm from "node:vm";
@@ -101,8 +100,7 @@ const headerComment = `/*
  * assets/media-bank.js : registre multimédia par chapitre, au contrat normatif du
  * Document Maître (window.MEDIA_BANK). Titres sourcés identiques à chapter-titles.js.
  * youtubeId et videoUrl remplis depuis docs/wix/cibles-medias.csv (cibles validées par
- * le pilote) via scripts/import-cibles-medias-csv.mjs ; audioUrl reste vide tant que les
- * podcasts ne sont pas hébergés en MP3 Wix (scripts/import-media-bank-csv.mjs).
+ * le pilote) via scripts/import-cibles-medias-csv.mjs.
  */
 
 window.MEDIA_BANK = window.MEDIA_BANK || {};
@@ -114,9 +112,7 @@ const body = Object.entries(bank).map(([courseId, chapters]) => {
   const lines = Object.entries(chapters).map(([chapterId, media]) => {
     const fields = [
       `youtubeId: ${JSON.stringify(media.youtubeId || "")}`,
-      `videoUrl: ${JSON.stringify(media.videoUrl || "")}`,
-      `audioUrl: ${JSON.stringify(media.audioUrl || "")}`,
-      `audioDuration: ${JSON.stringify(media.audioDuration || "")}`
+      `videoUrl: ${JSON.stringify(media.videoUrl || "")}`
     ];
     if (media.title !== undefined) fields.push(`title: ${JSON.stringify(media.title)}`);
     return `    ${chapterId}: { ${fields.join(", ")} }`;
@@ -125,4 +121,4 @@ const body = Object.entries(bank).map(([courseId, chapters]) => {
 }).join(",\n");
 
 fs.writeFileSync(MEDIA_BANK_PATH, `${headerComment}{\n${body}\n}\n`);
-console.log(`Cibles appliquées : ${filled}/${EXPECTED_COUNT} chapitres (youtubeId + videoUrl renseignés, audioUrl laissé vide aux MP3 Wix).`);
+console.log(`Cibles appliquées : ${filled}/${EXPECTED_COUNT} chapitres (youtubeId + videoUrl renseignés).`);

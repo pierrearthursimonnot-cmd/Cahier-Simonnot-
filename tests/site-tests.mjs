@@ -166,7 +166,7 @@ test("Le moteur couvre recherche, lecture, export, import et effacement local", 
 test("Le socle reste léger hors banque de QCM", () => {
   const ceilings = {
     "index.html": 13500, // plafond relev avec le catalogue (16 parcours) et la modale QR de séance
-    "assets/styles.css": 36000, // plafond relev avec les styles TBI, 4 temps, QR et audio
+    "assets/styles.css": 36000, // plafond relev avec les styles TBI, 4 temps et QR
     "assets/site-core.js": 12000, // plafond relev avec le catalogue (16 parcours)
     "assets/home-v3.js": 30000 // plafond relev avec le lecteur 4 temps et le QR de séance
   };

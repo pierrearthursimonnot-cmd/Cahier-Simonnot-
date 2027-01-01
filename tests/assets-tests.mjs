@@ -47,7 +47,7 @@ test("Le sprite d’icônes reste vectoriel, léger et local", () => {
   const ids = [...sprite.matchAll(/<symbol id="([^"]+)"/g)].map((match) => match[1]);
   assert.ok(ids.length >= 10, `Icônes trop peu nombreuses: ${ids.length}`);
   assert.equal(new Set(ids).size, ids.length, "Identifiants dupliqués");
-  for (const required of ["ic-book", "ic-scale", "ic-chart", "ic-briefcase", "ic-document", "ic-play", "ic-audio"]) {
+  for (const required of ["ic-book", "ic-scale", "ic-chart", "ic-briefcase", "ic-document", "ic-play"]) {
     assert.ok(ids.includes(required), `Icône absente: ${required}`);
   }
   assert.equal((sprite.match(/viewBox="0 0 24 24"/g) || []).length, ids.length, "Chaque symbole doit avoir un viewBox");

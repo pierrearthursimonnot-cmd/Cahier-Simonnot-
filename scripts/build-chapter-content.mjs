@@ -167,7 +167,7 @@ function main() {
       const media = (mediaBank[course.id] && mediaBank[course.id][chapterId]) || {};
       data[course.id][chapterId] = {
         ...buildChapterContent(course.id, course.name, chapterId, chapters[chapterId], titles[course.id] && titles[course.id][chapterId]),
-        media: { youtubeId: media.youtubeId || "", audioUrl: media.audioUrl || "", audioDuration: media.audioDuration || "" }
+        media: { youtubeId: media.youtubeId || "" }
       };
     }
   }

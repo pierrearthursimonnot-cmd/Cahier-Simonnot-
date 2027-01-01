@@ -33,12 +33,10 @@ Dépôt public contenant les fichiers du portail pédagogique validés technique
 - `scripts/bump-cache.mjs` : incrémentation contrôlée de `CACHE_VERSION`, qui refuse une version inférieure ou égale et accepte `--dry-run`.
 - `scripts/migrate-progress.mjs` : conversion d'un export version 1 ou d'un code de progression vers le contrat version 2.
 - `assets/sample-progress.cahier` : exemple de fichier `.cahier` importable, sans données d'élève.
-- `assets/media-bank.js` : registre multimédia au contrat normatif (fenêtre MEDIA_BANK) couvrant les 130 chapitres, `youtubeId` et `videoUrl` remplis depuis les cibles validées, `audioUrl` laissé vide tant que les podcasts ne sont pas hébergés en MP3 Wix.
+- `assets/media-bank.js` : registre vidéo au contrat normatif (fenêtre MEDIA_BANK) couvrant les 130 chapitres, `youtubeId` et `videoUrl` remplis depuis les cibles validées par le pilote.
 - `docs/wix/cibles-medias.csv` : liste versionnée des 130 cibles médias validées par le pilote (16 parcours × chapitres) avec liens directs YouTube et identifiants ; les identifiants sont ceux des liens, aucun ID inventé.
 - `scripts/import-cibles-medias-csv.mjs` : remplissage du registre `assets/media-bank.js` depuis `docs/wix/cibles-medias.csv`.
 - `scripts/audit-media-bank.mjs` : audit du registre `assets/media-bank.js`.
-- `scripts/export-media-bank-csv.mjs` : export du registre vers un CSV de suivi des médias Wix.
-- `scripts/import-media-bank-csv.mjs` : réinjection des URLs Wix validées dans le registre média.
 - `scripts/audit-anti-ia.mjs` : analyse statique des tics, typographie, commentaires et biais possibles des QCM.
 - `tests/run-tests.mjs` : 8 tests automatisés du scanner, avec fixtures propres et déclencheurs.
 - `tests/site-tests.mjs` : 14 tests du socle, du contrat de progression, de la recherche, des scores, des fiches statiques et du plan de site.
@@ -225,15 +223,12 @@ node scripts/audit-external-links.mjs
 5. Recetter le rendu, la recherche, les QCM, le clavier, les imports et les exports dans Wix et sur les appareils cibles.
 6. Obtenir la validation pédagogique et une autorisation distincte avant toute publication Wix ou utilisation avec des élèves.
 
-Les scripts médias doivent être exécutés depuis la racine du projet. Ils attendent un fichier `assets/media-bank.js` validé, qui n'est pas inclus dans ce dépôt.
+Les scripts médias doivent être exécutés depuis la racine du projet.
 
 ```bash
 node scripts/audit-media-bank.mjs
-node scripts/export-media-bank-csv.mjs
-node scripts/import-media-bank-csv.mjs
+node scripts/import-cibles-medias-csv.mjs
 ```
-
-Le script d'import crée une sauvegarde `assets/media-bank.js.bak` avant toute modification.
 
 ## Audit anti-IA
 
@@ -261,7 +256,6 @@ Aucune licence open source n'a été ajoutée à ce stade. Ce README ne donne pa
 - Lecteur « 4 temps » (`assets/home-v3.js`) : onglets 1. Essentiel & Médias (schéma + flashcards), 2. Cours structuré (encadrés + synthèse), 3. Méthode & Cas (V/F + atelier pas-à-pas), 4. Quiz 10.
 - Charte §8.2 appliquée : jetons exacts de la note en clair (`#FAFBFD`, `#0F172A`, `#0B1E3F`, `#1D4ED8`, `#8A620A`, `#AE8112`) et sombre (`#0A101D`, `#121C2E`, `#E5C158`, `#D4AF37`), grille Bento des parcours.
 - `tests/chapter-content-tests.mjs` : 5 tests de la couche éditoriale et de la charte.
-- Câblage média §8.5 dans l'onglet « Essentiel » : façade YouTube `youtube-nocookie.com` montée au clic (avec mention d'information préalable RGPD) et barre audio du chapitre. Les médias transitent par `chapter-content.js` (bloc `media` embarqué depuis `assets/media-bank.js` à la génération), le registre reste hors des pages HTML ; dès que le pilote renseigne `youtubeId`/`audioUrl`, les lecteurs s'activent sans rupture.
+- Câblage média §8.5 dans l'onglet « Essentiel » : façade YouTube `youtube-nocookie.com` montée au clic (avec mention d'information préalable RGPD), sur les 130 chapitres dont le `youtubeId` est renseigné. Les médias transitent par `chapter-content.js` (bloc `media` embarqué depuis `assets/media-bank.js` à la génération), le registre reste hors des pages HTML. Aucun lecteur audio n'est embarqué.
 - Micro-interactions §8.6 : transitions 120-220 ms, anneau de focus `:focus-visible` double, respect natif de `prefers-reduced-motion`.
 - `assets/qr-local.js` : encodeur QR local zéro dépendance (mode octet, EC niveau M, versions 1-5, masque optimal), rendu SVG noir sur blanc. Modale « QR de séance » dans le lecteur : le code de synchronisation transite uniquement par le fragment `#sync=` (jamais dans les journaux serveur).
-- Mini-pilule audio repliable (`.audio-bar--mini`) pour garder le cours lisible sur mobile pendant la lecture.

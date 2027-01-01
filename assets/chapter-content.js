@@ -110,9 +110,7 @@ window.CHAPTER_CONTENT = {
     ]
    },
    "media": {
-    "youtubeId": "xNejuyEl-rE",
-    "audioUrl": "",
-    "audioDuration": ""
+    "youtubeId": "xNejuyEl-rE"
    }
   },
   "ch02": {
@@ -217,9 +215,7 @@ window.CHAPTER_CONTENT = {
     ]
    },
    "media": {
-    "youtubeId": "_EiSua1eS44",
-    "audioUrl": "",
-    "audioDuration": ""
+    "youtubeId": "_EiSua1eS44"
    }
   },
   "ch03": {
@@ -324,9 +320,7 @@ window.CHAPTER_CONTENT = {
     ]
    },
    "media": {
-    "youtubeId": "vXBPvqchasE",
-    "audioUrl": "",
-    "audioDuration": ""
+    "youtubeId": "vXBPvqchasE"
    }
   },
   "ch04": {
@@ -431,9 +425,7 @@ window.CHAPTER_CONTENT = {
     ]
    },
    "media": {
-    "youtubeId": "9PLqv3eqzRs",
-    "audioUrl": "",
-    "audioDuration": ""
+    "youtubeId": "9PLqv3eqzRs"
    }
   },
   "ch05": {
@@ -538,9 +530,7 @@ window.CHAPTER_CONTENT = {
     ]
    },
    "media": {
-    "youtubeId": "Zkn5atns0E8",
-    "audioUrl": "",
-    "audioDuration": ""
+    "youtubeId": "Zkn5atns0E8"
    }
   },
   "ch06": {
@@ -645,9 +635,7 @@ window.CHAPTER_CONTENT = {
     ]
    },
    "media": {
-    "youtubeId": "4tIH7buFUks",
-    "audioUrl": "",
-    "audioDuration": ""
+    "youtubeId": "4tIH7buFUks"
    }
   },
   "ch07": {
@@ -752,9 +740,7 @@ window.CHAPTER_CONTENT = {
     ]
    },
    "media": {
-    "youtubeId": "q7_afJRJkHc",
-    "audioUrl": "",
-    "audioDuration": ""
+    "youtubeId": "q7_afJRJkHc"
    }
   },
   "ch08": {
@@ -859,9 +845,7 @@ window.CHAPTER_CONTENT = {
     ]
    },
    "media": {
-    "youtubeId": "sO46w9h2PFg",
-    "audioUrl": "",
-    "audioDuration": ""
+    "youtubeId": "sO46w9h2PFg"
    }
   },
   "ch09": {
@@ -966,9 +950,7 @@ window.CHAPTER_CONTENT = {
     ]
    },
    "media": {
-    "youtubeId": "OeoYOHjnN-0",
-    "audioUrl": "",
-    "audioDuration": ""
+    "youtubeId": "OeoYOHjnN-0"
    }
   },
   "ch10": {
@@ -1073,9 +1055,7 @@ window.CHAPTER_CONTENT = {
     ]
    },
    "media": {
-    "youtubeId": "9ozkshD1Rmk",
-    "audioUrl": "",
-    "audioDuration": ""
+    "youtubeId": "9ozkshD1Rmk"
    }
   },
   "ch11": {
@@ -1180,9 +1160,7 @@ window.CHAPTER_CONTENT = {
     ]
    },
    "media": {
-    "youtubeId": "kmHfyybz99o",
-    "audioUrl": "",
-    "audioDuration": ""
+    "youtubeId": "kmHfyybz99o"
    }
   },
   "ch12": {
@@ -1287,9 +1265,7 @@ window.CHAPTER_CONTENT = {
     ]
    },
    "media": {
-    "youtubeId": "MKHlow1CQXU",
-    "audioUrl": "",
-    "audioDuration": ""
+    "youtubeId": "MKHlow1CQXU"
    }
   }
  },
@@ -1396,9 +1372,7 @@ window.CHAPTER_CONTENT = {
     ]
    },
    "media": {
-    "youtubeId": "pA-Li4CsRcs",
-    "audioUrl": "",
-    "audioDuration": ""
+    "youtubeId": "pA-Li4CsRcs"
    }
   },
   "ch02": {
@@ -1503,9 +1477,7 @@ window.CHAPTER_CONTENT = {
     ]
    },
    "media": {
-    "youtubeId": "RaNVX-cG_mE",
-    "audioUrl": "",
-    "audioDuration": ""
+    "youtubeId": "RaNVX-cG_mE"
    }
   },
   "ch03": {
@@ -1610,9 +1582,7 @@ window.CHAPTER_CONTENT = {
     ]
    },
    "media": {
-    "youtubeId": "s2-RuQt4ws8",
-    "audioUrl": "",
-    "audioDuration": ""
+    "youtubeId": "s2-RuQt4ws8"
    }
   },
   "ch04": {
@@ -1717,9 +1687,7 @@ window.CHAPTER_CONTENT = {
     ]
    },
    "media": {
-    "youtubeId": "mBdEwf7bwJ4",
-    "audioUrl": "",
-    "audioDuration": ""
+    "youtubeId": "mBdEwf7bwJ4"
    }
   },
   "ch05": {
@@ -1824,9 +1792,7 @@ window.CHAPTER_CONTENT = {
     ]
    },
    "media": {
-    "youtubeId": "50NYLqzTv-Q",
-    "audioUrl": "",
-    "audioDuration": ""
+    "youtubeId": "50NYLqzTv-Q"
    }
   },
   "ch06": {
@@ -1931,9 +1897,7 @@ window.CHAPTER_CONTENT = {
     ]
    },
    "media": {
-    "youtubeId": "hdXKDIlS_V0",
-    "audioUrl": "",
-    "audioDuration": ""
+    "youtubeId": "hdXKDIlS_V0"
    }
   },
   "ch07": {
@@ -2038,9 +2002,7 @@ window.CHAPTER_CONTENT = {
     ]
    },
    "media": {
-    "youtubeId": "0bFafGAjBPM",
-    "audioUrl": "",
-    "audioDuration": ""
+    "youtubeId": "0bFafGAjBPM"
    }
   },
   "ch08": {
@@ -2145,9 +2107,7 @@ window.CHAPTER_CONTENT = {
     ]
    },
    "media": {
-    "youtubeId": "cGewWgBIiM4",
-    "audioUrl": "",
-    "audioDuration": ""
+    "youtubeId": "cGewWgBIiM4"
    }
   }
  },
@@ -2254,9 +2214,7 @@ window.CHAPTER_CONTENT = {
     ]
    },
    "media": {
-    "youtubeId": "y6EqaGyrxYE",
-    "audioUrl": "",
-    "audioDuration": ""
+    "youtubeId": "y6EqaGyrxYE"
    }
   },
   "ch02": {
@@ -2361,9 +2319,7 @@ window.CHAPTER_CONTENT = {
     ]
    },
    "media": {
-    "youtubeId": "PckETQlHG8U",
-    "audioUrl": "",
-    "audioDuration": ""
+    "youtubeId": "PckETQlHG8U"
    }
   },
   "ch03": {
@@ -2468,9 +2424,7 @@ window.CHAPTER_CONTENT = {
     ]
    },
    "media": {
-    "youtubeId": "xAidvykSNXo",
-    "audioUrl": "",
-    "audioDuration": ""
+    "youtubeId": "xAidvykSNXo"
    }
   },
   "ch04": {
@@ -2575,9 +2529,7 @@ window.CHAPTER_CONTENT = {
     ]
    },
    "media": {
-    "youtubeId": "6vgPG7wRcFg",
-    "audioUrl": "",
-    "audioDuration": ""
+    "youtubeId": "6vgPG7wRcFg"
    }
   },
   "ch05": {
@@ -2682,9 +2634,7 @@ window.CHAPTER_CONTENT = {
     ]
    },
    "media": {
-    "youtubeId": "7V5ZY-CqaG4",
-    "audioUrl": "",
-    "audioDuration": ""
+    "youtubeId": "7V5ZY-CqaG4"
    }
   }
  },
@@ -2791,9 +2741,7 @@ window.CHAPTER_CONTENT = {
     ]
    },
    "media": {
-    "youtubeId": "SAvYHuK42eY",
-    "audioUrl": "",
-    "audioDuration": ""
+    "youtubeId": "SAvYHuK42eY"
    }
   },
   "ch02": {
@@ -2898,9 +2846,7 @@ window.CHAPTER_CONTENT = {
     ]
    },
    "media": {
-    "youtubeId": "6HmgA9C2fzQ",
-    "audioUrl": "",
-    "audioDuration": ""
+    "youtubeId": "6HmgA9C2fzQ"
    }
   },
   "ch03": {
@@ -3005,9 +2951,7 @@ window.CHAPTER_CONTENT = {
     ]
    },
    "media": {
-    "youtubeId": "lsB76EmPZT0",
-    "audioUrl": "",
-    "audioDuration": ""
+    "youtubeId": "lsB76EmPZT0"
    }
   },
   "ch04": {
@@ -3112,9 +3056,7 @@ window.CHAPTER_CONTENT = {
     ]
    },
    "media": {
-    "youtubeId": "3KWkYPPZiPM",
-    "audioUrl": "",
-    "audioDuration": ""
+    "youtubeId": "3KWkYPPZiPM"
    }
   },
   "ch05": {
@@ -3219,9 +3161,7 @@ window.CHAPTER_CONTENT = {
     ]
    },
    "media": {
-    "youtubeId": "jqEsqJ73Ef8",
-    "audioUrl": "",
-    "audioDuration": ""
+    "youtubeId": "jqEsqJ73Ef8"
    }
   },
   "ch06": {
@@ -3326,9 +3266,7 @@ window.CHAPTER_CONTENT = {
     ]
    },
    "media": {
-    "youtubeId": "BocEzFc7M-A",
-    "audioUrl": "",
-    "audioDuration": ""
+    "youtubeId": "BocEzFc7M-A"
    }
   },
   "ch07": {
@@ -3433,9 +3371,7 @@ window.CHAPTER_CONTENT = {
     ]
    },
    "media": {
-    "youtubeId": "z9j6TRymLPs",
-    "audioUrl": "",
-    "audioDuration": ""
+    "youtubeId": "z9j6TRymLPs"
    }
   },
   "ch08": {
@@ -3540,9 +3476,7 @@ window.CHAPTER_CONTENT = {
     ]
    },
    "media": {
-    "youtubeId": "iMD3pWAFXEY",
-    "audioUrl": "",
-    "audioDuration": ""
+    "youtubeId": "iMD3pWAFXEY"
    }
   },
   "ch09": {
@@ -3647,9 +3581,7 @@ window.CHAPTER_CONTENT = {
     ]
    },
    "media": {
-    "youtubeId": "yCQ1E3Da9s8",
-    "audioUrl": "",
-    "audioDuration": ""
+    "youtubeId": "yCQ1E3Da9s8"
    }
   }
  },
@@ -3756,9 +3688,7 @@ window.CHAPTER_CONTENT = {
     ]
    },
    "media": {
-    "youtubeId": "06DnEsZJt9M",
-    "audioUrl": "",
-    "audioDuration": ""
+    "youtubeId": "06DnEsZJt9M"
    }
   },
   "ch02": {
@@ -3863,9 +3793,7 @@ window.CHAPTER_CONTENT = {
     ]
    },
    "media": {
-    "youtubeId": "3ObKgGda95A",
-    "audioUrl": "",
-    "audioDuration": ""
+    "youtubeId": "3ObKgGda95A"
    }
   },
   "ch03": {
@@ -3970,9 +3898,7 @@ window.CHAPTER_CONTENT = {
     ]
    },
    "media": {
-    "youtubeId": "amekTmIw1WA",
-    "audioUrl": "",
-    "audioDuration": ""
+    "youtubeId": "amekTmIw1WA"
    }
   },
   "ch04": {
@@ -4077,9 +4003,7 @@ window.CHAPTER_CONTENT = {
     ]
    },
    "media": {
-    "youtubeId": "TBScAD_O5jk",
-    "audioUrl": "",
-    "audioDuration": ""
+    "youtubeId": "TBScAD_O5jk"
    }
   },
   "ch05": {
@@ -4184,9 +4108,7 @@ window.CHAPTER_CONTENT = {
     ]
    },
    "media": {
-    "youtubeId": "CZNHrHIjOjw",
-    "audioUrl": "",
-    "audioDuration": ""
+    "youtubeId": "CZNHrHIjOjw"
    }
   },
   "ch06": {
@@ -4291,9 +4213,7 @@ window.CHAPTER_CONTENT = {
     ]
    },
    "media": {
-    "youtubeId": "WYTy7Es_tuU",
-    "audioUrl": "",
-    "audioDuration": ""
+    "youtubeId": "WYTy7Es_tuU"
    }
   },
   "ch07": {
@@ -4398,9 +4318,7 @@ window.CHAPTER_CONTENT = {
     ]
    },
    "media": {
-    "youtubeId": "g8UVk7EvgqM",
-    "audioUrl": "",
-    "audioDuration": ""
+    "youtubeId": "g8UVk7EvgqM"
    }
   },
   "ch08": {
@@ -4505,9 +4423,7 @@ window.CHAPTER_CONTENT = {
     ]
    },
    "media": {
-    "youtubeId": "ZYkbXe_lmBo",
-    "audioUrl": "",
-    "audioDuration": ""
+    "youtubeId": "ZYkbXe_lmBo"
    }
   },
   "ch09": {
@@ -4612,9 +4528,7 @@ window.CHAPTER_CONTENT = {
     ]
    },
    "media": {
-    "youtubeId": "RUJg5cZ-Bl0",
-    "audioUrl": "",
-    "audioDuration": ""
+    "youtubeId": "RUJg5cZ-Bl0"
    }
   }
  },
@@ -4721,9 +4635,7 @@ window.CHAPTER_CONTENT = {
     ]
    },
    "media": {
-    "youtubeId": "bcNQmKv3Py0",
-    "audioUrl": "",
-    "audioDuration": ""
+    "youtubeId": "bcNQmKv3Py0"
    }
   },
   "ch02": {
@@ -4828,9 +4740,7 @@ window.CHAPTER_CONTENT = {
     ]
    },
    "media": {
-    "youtubeId": "C3EzLpuLvT8",
-    "audioUrl": "",
-    "audioDuration": ""
+    "youtubeId": "C3EzLpuLvT8"
    }
   },
   "ch03": {
@@ -4935,9 +4845,7 @@ window.CHAPTER_CONTENT = {
     ]
    },
    "media": {
-    "youtubeId": "4M1qtC8xuno",
-    "audioUrl": "",
-    "audioDuration": ""
+    "youtubeId": "4M1qtC8xuno"
    }
   },
   "ch04": {
@@ -5042,9 +4950,7 @@ window.CHAPTER_CONTENT = {
     ]
    },
    "media": {
-    "youtubeId": "d_jUldsWYGs",
-    "audioUrl": "",
-    "audioDuration": ""
+    "youtubeId": "d_jUldsWYGs"
    }
   },
   "ch05": {
@@ -5149,9 +5055,7 @@ window.CHAPTER_CONTENT = {
     ]
    },
    "media": {
-    "youtubeId": "etbk7aR8Jik",
-    "audioUrl": "",
-    "audioDuration": ""
+    "youtubeId": "etbk7aR8Jik"
    }
   },
   "ch06": {
@@ -5256,9 +5160,7 @@ window.CHAPTER_CONTENT = {
     ]
    },
    "media": {
-    "youtubeId": "08SZlfYsJiU",
-    "audioUrl": "",
-    "audioDuration": ""
+    "youtubeId": "08SZlfYsJiU"
    }
   },
   "ch07": {
@@ -5363,9 +5265,7 @@ window.CHAPTER_CONTENT = {
     ]
    },
    "media": {
-    "youtubeId": "yYQMl5AFBUg",
-    "audioUrl": "",
-    "audioDuration": ""
+    "youtubeId": "yYQMl5AFBUg"
    }
   },
   "ch08": {
@@ -5470,9 +5370,7 @@ window.CHAPTER_CONTENT = {
     ]
    },
    "media": {
-    "youtubeId": "MHjIMyWi8P0",
-    "audioUrl": "",
-    "audioDuration": ""
+    "youtubeId": "MHjIMyWi8P0"
    }
   }
  },
@@ -5579,9 +5477,7 @@ window.CHAPTER_CONTENT = {
     ]
    },
    "media": {
-    "youtubeId": "P4wvggjPOdo",
-    "audioUrl": "",
-    "audioDuration": ""
+    "youtubeId": "P4wvggjPOdo"
    }
   },
   "ch02": {
@@ -5686,9 +5582,7 @@ window.CHAPTER_CONTENT = {
     ]
    },
    "media": {
-    "youtubeId": "KsOKoFjnmGw",
-    "audioUrl": "",
-    "audioDuration": ""
+    "youtubeId": "KsOKoFjnmGw"
    }
   },
   "ch03": {
@@ -5793,9 +5687,7 @@ window.CHAPTER_CONTENT = {
     ]
    },
    "media": {
-    "youtubeId": "LFhv3ZZ6ryE",
-    "audioUrl": "",
-    "audioDuration": ""
+    "youtubeId": "LFhv3ZZ6ryE"
    }
   },
   "ch04": {
@@ -5900,9 +5792,7 @@ window.CHAPTER_CONTENT = {
     ]
    },
    "media": {
-    "youtubeId": "MOCaGBpHhT0",
-    "audioUrl": "",
-    "audioDuration": ""
+    "youtubeId": "MOCaGBpHhT0"
    }
   },
   "ch05": {
@@ -6007,9 +5897,7 @@ window.CHAPTER_CONTENT = {
     ]
    },
    "media": {
-    "youtubeId": "SkQ9OqYlddc",
-    "audioUrl": "",
-    "audioDuration": ""
+    "youtubeId": "SkQ9OqYlddc"
    }
   },
   "ch06": {
@@ -6114,9 +6002,7 @@ window.CHAPTER_CONTENT = {
     ]
    },
    "media": {
-    "youtubeId": "-vxmpi-B2XE",
-    "audioUrl": "",
-    "audioDuration": ""
+    "youtubeId": "-vxmpi-B2XE"
    }
   },
   "ch07": {
@@ -6221,9 +6107,7 @@ window.CHAPTER_CONTENT = {
     ]
    },
    "media": {
-    "youtubeId": "PdytunQSGDI",
-    "audioUrl": "",
-    "audioDuration": ""
+    "youtubeId": "PdytunQSGDI"
    }
   },
   "ch08": {
@@ -6328,9 +6212,7 @@ window.CHAPTER_CONTENT = {
     ]
    },
    "media": {
-    "youtubeId": "M2JgYxjX2P8",
-    "audioUrl": "",
-    "audioDuration": ""
+    "youtubeId": "M2JgYxjX2P8"
    }
   }
  },
@@ -6437,9 +6319,7 @@ window.CHAPTER_CONTENT = {
     ]
    },
    "media": {
-    "youtubeId": "efVv0YtI9Bg",
-    "audioUrl": "",
-    "audioDuration": ""
+    "youtubeId": "efVv0YtI9Bg"
    }
   },
   "ch02": {
@@ -6544,9 +6424,7 @@ window.CHAPTER_CONTENT = {
     ]
    },
    "media": {
-    "youtubeId": "b8hyl49qd3M",
-    "audioUrl": "",
-    "audioDuration": ""
+    "youtubeId": "b8hyl49qd3M"
    }
   },
   "ch03": {
@@ -6651,9 +6529,7 @@ window.CHAPTER_CONTENT = {
     ]
    },
    "media": {
-    "youtubeId": "tuSIlb79B_U",
-    "audioUrl": "",
-    "audioDuration": ""
+    "youtubeId": "tuSIlb79B_U"
    }
   },
   "ch04": {
@@ -6758,9 +6634,7 @@ window.CHAPTER_CONTENT = {
     ]
    },
    "media": {
-    "youtubeId": "Lv_YJoVOgAw",
-    "audioUrl": "",
-    "audioDuration": ""
+    "youtubeId": "Lv_YJoVOgAw"
    }
   },
   "ch05": {
@@ -6865,9 +6739,7 @@ window.CHAPTER_CONTENT = {
     ]
    },
    "media": {
-    "youtubeId": "LWXWPExzlCw",
-    "audioUrl": "",
-    "audioDuration": ""
+    "youtubeId": "LWXWPExzlCw"
    }
   },
   "ch06": {
@@ -6972,9 +6844,7 @@ window.CHAPTER_CONTENT = {
     ]
    },
    "media": {
-    "youtubeId": "sVFlJ4Jv1J4",
-    "audioUrl": "",
-    "audioDuration": ""
+    "youtubeId": "sVFlJ4Jv1J4"
    }
   },
   "ch07": {
@@ -7079,9 +6949,7 @@ window.CHAPTER_CONTENT = {
     ]
    },
    "media": {
-    "youtubeId": "y5ibdXSsFpw",
-    "audioUrl": "",
-    "audioDuration": ""
+    "youtubeId": "y5ibdXSsFpw"
    }
   },
   "ch08": {
@@ -7186,9 +7054,7 @@ window.CHAPTER_CONTENT = {
     ]
    },
    "media": {
-    "youtubeId": "c6D8JrAgiHo",
-    "audioUrl": "",
-    "audioDuration": ""
+    "youtubeId": "c6D8JrAgiHo"
    }
   },
   "ch09": {
@@ -7293,9 +7159,7 @@ window.CHAPTER_CONTENT = {
     ]
    },
    "media": {
-    "youtubeId": "RVmF00Wll1Y",
-    "audioUrl": "",
-    "audioDuration": ""
+    "youtubeId": "RVmF00Wll1Y"
    }
   },
   "ch10": {
@@ -7400,9 +7264,7 @@ window.CHAPTER_CONTENT = {
     ]
    },
    "media": {
-    "youtubeId": "LERsveC8K7o",
-    "audioUrl": "",
-    "audioDuration": ""
+    "youtubeId": "LERsveC8K7o"
    }
   }
  },
@@ -7509,9 +7371,7 @@ window.CHAPTER_CONTENT = {
     ]
    },
    "media": {
-    "youtubeId": "PXylqvAhvOw",
-    "audioUrl": "",
-    "audioDuration": ""
+    "youtubeId": "PXylqvAhvOw"
    }
   },
   "ch02": {
@@ -7616,9 +7476,7 @@ window.CHAPTER_CONTENT = {
     ]
    },
    "media": {
-    "youtubeId": "ROpFSrUMs-A",
-    "audioUrl": "",
-    "audioDuration": ""
+    "youtubeId": "ROpFSrUMs-A"
    }
   },
   "ch03": {
@@ -7723,9 +7581,7 @@ window.CHAPTER_CONTENT = {
     ]
    },
    "media": {
-    "youtubeId": "7Eya1vdFfNA",
-    "audioUrl": "",
-    "audioDuration": ""
+    "youtubeId": "7Eya1vdFfNA"
    }
   },
   "ch04": {
@@ -7830,9 +7686,7 @@ window.CHAPTER_CONTENT = {
     ]
    },
    "media": {
-    "youtubeId": "gmfEGI4ujGw",
-    "audioUrl": "",
-    "audioDuration": ""
+    "youtubeId": "gmfEGI4ujGw"
    }
   },
   "ch05": {
@@ -7937,9 +7791,7 @@ window.CHAPTER_CONTENT = {
     ]
    },
    "media": {
-    "youtubeId": "IVvrawY_0ck",
-    "audioUrl": "",
-    "audioDuration": ""
+    "youtubeId": "IVvrawY_0ck"
    }
   },
   "ch06": {
@@ -8044,9 +7896,7 @@ window.CHAPTER_CONTENT = {
     ]
    },
    "media": {
-    "youtubeId": "HWG9JGbtAK4",
-    "audioUrl": "",
-    "audioDuration": ""
+    "youtubeId": "HWG9JGbtAK4"
    }
   }
  },
@@ -8153,9 +8003,7 @@ window.CHAPTER_CONTENT = {
     ]
    },
    "media": {
-    "youtubeId": "E6qsb03NsVE",
-    "audioUrl": "",
-    "audioDuration": ""
+    "youtubeId": "E6qsb03NsVE"
    }
   },
   "ch02": {
@@ -8260,9 +8108,7 @@ window.CHAPTER_CONTENT = {
     ]
    },
    "media": {
-    "youtubeId": "D_dMXE-6zoo",
-    "audioUrl": "",
-    "audioDuration": ""
+    "youtubeId": "D_dMXE-6zoo"
    }
   },
   "ch03": {
@@ -8367,9 +8213,7 @@ window.CHAPTER_CONTENT = {
     ]
    },
    "media": {
-    "youtubeId": "JVdYv_MvBr4",
-    "audioUrl": "",
-    "audioDuration": ""
+    "youtubeId": "JVdYv_MvBr4"
    }
   },
   "ch04": {
@@ -8474,9 +8318,7 @@ window.CHAPTER_CONTENT = {
     ]
    },
    "media": {
-    "youtubeId": "B4QWpqrkKuk",
-    "audioUrl": "",
-    "audioDuration": ""
+    "youtubeId": "B4QWpqrkKuk"
    }
   },
   "ch05": {
@@ -8581,9 +8423,7 @@ window.CHAPTER_CONTENT = {
     ]
    },
    "media": {
-    "youtubeId": "IkO9QszP1XA",
-    "audioUrl": "",
-    "audioDuration": ""
+    "youtubeId": "IkO9QszP1XA"
    }
   },
   "ch06": {
@@ -8688,9 +8528,7 @@ window.CHAPTER_CONTENT = {
     ]
    },
    "media": {
-    "youtubeId": "3l7vaR3VIfg",
-    "audioUrl": "",
-    "audioDuration": ""
+    "youtubeId": "3l7vaR3VIfg"
    }
   },
   "ch07": {
@@ -8795,9 +8633,7 @@ window.CHAPTER_CONTENT = {
     ]
    },
    "media": {
-    "youtubeId": "MIj6srCR0Fw",
-    "audioUrl": "",
-    "audioDuration": ""
+    "youtubeId": "MIj6srCR0Fw"
    }
   },
   "ch08": {
@@ -8902,9 +8738,7 @@ window.CHAPTER_CONTENT = {
     ]
    },
    "media": {
-    "youtubeId": "SyOxWKvFW1w",
-    "audioUrl": "",
-    "audioDuration": ""
+    "youtubeId": "SyOxWKvFW1w"
    }
   },
   "ch09": {
@@ -9009,9 +8843,7 @@ window.CHAPTER_CONTENT = {
     ]
    },
    "media": {
-    "youtubeId": "H_h_NO6SoyY",
-    "audioUrl": "",
-    "audioDuration": ""
+    "youtubeId": "H_h_NO6SoyY"
    }
   },
   "ch10": {
@@ -9116,9 +8948,7 @@ window.CHAPTER_CONTENT = {
     ]
    },
    "media": {
-    "youtubeId": "V9I7HH33Ofs",
-    "audioUrl": "",
-    "audioDuration": ""
+    "youtubeId": "V9I7HH33Ofs"
    }
   }
  },
@@ -9225,9 +9055,7 @@ window.CHAPTER_CONTENT = {
     ]
    },
    "media": {
-    "youtubeId": "yUGR4S8RrnA",
-    "audioUrl": "",
-    "audioDuration": ""
+    "youtubeId": "yUGR4S8RrnA"
    }
   },
   "ch02": {
@@ -9332,9 +9160,7 @@ window.CHAPTER_CONTENT = {
     ]
    },
    "media": {
-    "youtubeId": "rgiUVuzGxe0",
-    "audioUrl": "",
-    "audioDuration": ""
+    "youtubeId": "rgiUVuzGxe0"
    }
   },
   "ch03": {
@@ -9439,9 +9265,7 @@ window.CHAPTER_CONTENT = {
     ]
    },
    "media": {
-    "youtubeId": "o2u7Xa57y8A",
-    "audioUrl": "",
-    "audioDuration": ""
+    "youtubeId": "o2u7Xa57y8A"
    }
   },
   "ch04": {
@@ -9546,9 +9370,7 @@ window.CHAPTER_CONTENT = {
     ]
    },
    "media": {
-    "youtubeId": "Z0IPxLcD_fA",
-    "audioUrl": "",
-    "audioDuration": ""
+    "youtubeId": "Z0IPxLcD_fA"
    }
   },
   "ch05": {
@@ -9653,9 +9475,7 @@ window.CHAPTER_CONTENT = {
     ]
    },
    "media": {
-    "youtubeId": "0AJLLsL2mZg",
-    "audioUrl": "",
-    "audioDuration": ""
+    "youtubeId": "0AJLLsL2mZg"
    }
   },
   "ch06": {
@@ -9760,9 +9580,7 @@ window.CHAPTER_CONTENT = {
     ]
    },
    "media": {
-    "youtubeId": "IgLbjvzzvWM",
-    "audioUrl": "",
-    "audioDuration": ""
+    "youtubeId": "IgLbjvzzvWM"
    }
   },
   "ch07": {
@@ -9867,9 +9685,7 @@ window.CHAPTER_CONTENT = {
     ]
    },
    "media": {
-    "youtubeId": "s3cM2Kx-jUY",
-    "audioUrl": "",
-    "audioDuration": ""
+    "youtubeId": "s3cM2Kx-jUY"
    }
   },
   "ch08": {
@@ -9974,9 +9790,7 @@ window.CHAPTER_CONTENT = {
     ]
    },
    "media": {
-    "youtubeId": "ip9d1UJ4RYg",
-    "audioUrl": "",
-    "audioDuration": ""
+    "youtubeId": "ip9d1UJ4RYg"
    }
   },
   "ch09": {
@@ -10081,9 +9895,7 @@ window.CHAPTER_CONTENT = {
     ]
    },
    "media": {
-    "youtubeId": "_zcKMvFZRBg",
-    "audioUrl": "",
-    "audioDuration": ""
+    "youtubeId": "_zcKMvFZRBg"
    }
   },
   "ch10": {
@@ -10188,9 +10000,7 @@ window.CHAPTER_CONTENT = {
     ]
    },
    "media": {
-    "youtubeId": "uHDpRAXiiq0",
-    "audioUrl": "",
-    "audioDuration": ""
+    "youtubeId": "uHDpRAXiiq0"
    }
   },
   "ch11": {
@@ -10295,9 +10105,7 @@ window.CHAPTER_CONTENT = {
     ]
    },
    "media": {
-    "youtubeId": "3T1nxpW-fDQ",
-    "audioUrl": "",
-    "audioDuration": ""
+    "youtubeId": "3T1nxpW-fDQ"
    }
   },
   "ch12": {
@@ -10402,9 +10210,7 @@ window.CHAPTER_CONTENT = {
     ]
    },
    "media": {
-    "youtubeId": "v4divdVIrYo",
-    "audioUrl": "",
-    "audioDuration": ""
+    "youtubeId": "v4divdVIrYo"
    }
   }
  },
@@ -10511,9 +10317,7 @@ window.CHAPTER_CONTENT = {
     ]
    },
    "media": {
-    "youtubeId": "JNpz47Ezr78",
-    "audioUrl": "",
-    "audioDuration": ""
+    "youtubeId": "JNpz47Ezr78"
    }
   },
   "ch02": {
@@ -10618,9 +10422,7 @@ window.CHAPTER_CONTENT = {
     ]
    },
    "media": {
-    "youtubeId": "_DOmPwOfFcc",
-    "audioUrl": "",
-    "audioDuration": ""
+    "youtubeId": "_DOmPwOfFcc"
    }
   },
   "ch03": {
@@ -10725,9 +10527,7 @@ window.CHAPTER_CONTENT = {
     ]
    },
    "media": {
-    "youtubeId": "tIhhLBzzd7I",
-    "audioUrl": "",
-    "audioDuration": ""
+    "youtubeId": "tIhhLBzzd7I"
    }
   },
   "ch04": {
@@ -10832,9 +10632,7 @@ window.CHAPTER_CONTENT = {
     ]
    },
    "media": {
-    "youtubeId": "JyvGb4vUEcs",
-    "audioUrl": "",
-    "audioDuration": ""
+    "youtubeId": "JyvGb4vUEcs"
    }
   },
   "ch05": {
@@ -10939,9 +10737,7 @@ window.CHAPTER_CONTENT = {
     ]
    },
    "media": {
-    "youtubeId": "acR8Rd7J_4k",
-    "audioUrl": "",
-    "audioDuration": ""
+    "youtubeId": "acR8Rd7J_4k"
    }
   },
   "ch06": {
@@ -11046,9 +10842,7 @@ window.CHAPTER_CONTENT = {
     ]
    },
    "media": {
-    "youtubeId": "jniLNzLwEqg",
-    "audioUrl": "",
-    "audioDuration": ""
+    "youtubeId": "jniLNzLwEqg"
    }
   },
   "ch07": {
@@ -11153,9 +10947,7 @@ window.CHAPTER_CONTENT = {
     ]
    },
    "media": {
-    "youtubeId": "b9oWhjE7Ubc",
-    "audioUrl": "",
-    "audioDuration": ""
+    "youtubeId": "b9oWhjE7Ubc"
    }
   },
   "ch08": {
@@ -11260,9 +11052,7 @@ window.CHAPTER_CONTENT = {
     ]
    },
    "media": {
-    "youtubeId": "9fyb_gPhDD0",
-    "audioUrl": "",
-    "audioDuration": ""
+    "youtubeId": "9fyb_gPhDD0"
    }
   },
   "ch09": {
@@ -11367,9 +11157,7 @@ window.CHAPTER_CONTENT = {
     ]
    },
    "media": {
-    "youtubeId": "Ujtg9rrEJ_I",
-    "audioUrl": "",
-    "audioDuration": ""
+    "youtubeId": "Ujtg9rrEJ_I"
    }
   },
   "ch10": {
@@ -11474,9 +11262,7 @@ window.CHAPTER_CONTENT = {
     ]
    },
    "media": {
-    "youtubeId": "cOYxMNE3ZbQ",
-    "audioUrl": "",
-    "audioDuration": ""
+    "youtubeId": "cOYxMNE3ZbQ"
    }
   }
  },
@@ -11583,9 +11369,7 @@ window.CHAPTER_CONTENT = {
     ]
    },
    "media": {
-    "youtubeId": "_iRgeZE4VTw",
-    "audioUrl": "",
-    "audioDuration": ""
+    "youtubeId": "_iRgeZE4VTw"
    }
   },
   "ch02": {
@@ -11690,9 +11474,7 @@ window.CHAPTER_CONTENT = {
     ]
    },
    "media": {
-    "youtubeId": "VxLvj_G72Ng",
-    "audioUrl": "",
-    "audioDuration": ""
+    "youtubeId": "VxLvj_G72Ng"
    }
   },
   "ch03": {
@@ -11797,9 +11579,7 @@ window.CHAPTER_CONTENT = {
     ]
    },
    "media": {
-    "youtubeId": "4G_SkzO5zPI",
-    "audioUrl": "",
-    "audioDuration": ""
+    "youtubeId": "4G_SkzO5zPI"
    }
   },
   "ch04": {
@@ -11904,9 +11684,7 @@ window.CHAPTER_CONTENT = {
     ]
    },
    "media": {
-    "youtubeId": "NLeYojG5U-I",
-    "audioUrl": "",
-    "audioDuration": ""
+    "youtubeId": "NLeYojG5U-I"
    }
   },
   "ch05": {
@@ -12011,9 +11789,7 @@ window.CHAPTER_CONTENT = {
     ]
    },
    "media": {
-    "youtubeId": "ry7Ty8zWEog",
-    "audioUrl": "",
-    "audioDuration": ""
+    "youtubeId": "ry7Ty8zWEog"
    }
   },
   "ch06": {
@@ -12118,9 +11894,7 @@ window.CHAPTER_CONTENT = {
     ]
    },
    "media": {
-    "youtubeId": "xAj7PjpsxUQ",
-    "audioUrl": "",
-    "audioDuration": ""
+    "youtubeId": "xAj7PjpsxUQ"
    }
   }
  },
@@ -12227,9 +12001,7 @@ window.CHAPTER_CONTENT = {
     ]
    },
    "media": {
-    "youtubeId": "joahP0RW_I8",
-    "audioUrl": "",
-    "audioDuration": ""
+    "youtubeId": "joahP0RW_I8"
    }
   },
   "ch02": {
@@ -12334,9 +12106,7 @@ window.CHAPTER_CONTENT = {
     ]
    },
    "media": {
-    "youtubeId": "RO-atJjQ7PY",
-    "audioUrl": "",
-    "audioDuration": ""
+    "youtubeId": "RO-atJjQ7PY"
    }
   },
   "ch03": {
@@ -12441,9 +12211,7 @@ window.CHAPTER_CONTENT = {
     ]
    },
    "media": {
-    "youtubeId": "WVwVS2LHJs0",
-    "audioUrl": "",
-    "audioDuration": ""
+    "youtubeId": "WVwVS2LHJs0"
    }
   },
   "ch04": {
@@ -12548,9 +12316,7 @@ window.CHAPTER_CONTENT = {
     ]
    },
    "media": {
-    "youtubeId": "RLqVHdTkMtg",
-    "audioUrl": "",
-    "audioDuration": ""
+    "youtubeId": "RLqVHdTkMtg"
    }
   }
  },
@@ -12657,9 +12423,7 @@ window.CHAPTER_CONTENT = {
     ]
    },
    "media": {
-    "youtubeId": "INJbP1prz0Q",
-    "audioUrl": "",
-    "audioDuration": ""
+    "youtubeId": "INJbP1prz0Q"
    }
   },
   "ch02": {
@@ -12764,9 +12528,7 @@ window.CHAPTER_CONTENT = {
     ]
    },
    "media": {
-    "youtubeId": "sEXg9m7Gexg",
-    "audioUrl": "",
-    "audioDuration": ""
+    "youtubeId": "sEXg9m7Gexg"
    }
   },
   "ch03": {
@@ -12871,9 +12633,7 @@ window.CHAPTER_CONTENT = {
     ]
    },
    "media": {
-    "youtubeId": "ys1PnP8fYak",
-    "audioUrl": "",
-    "audioDuration": ""
+    "youtubeId": "ys1PnP8fYak"
    }
   },
   "ch04": {
@@ -12978,9 +12738,7 @@ window.CHAPTER_CONTENT = {
     ]
    },
    "media": {
-    "youtubeId": "Z7-BeUaGnXQ",
-    "audioUrl": "",
-    "audioDuration": ""
+    "youtubeId": "Z7-BeUaGnXQ"
    }
   },
   "ch05": {
@@ -13085,9 +12843,7 @@ window.CHAPTER_CONTENT = {
     ]
    },
    "media": {
-    "youtubeId": "l3BtMMKr1pA",
-    "audioUrl": "",
-    "audioDuration": ""
+    "youtubeId": "l3BtMMKr1pA"
    }
   }
  },
@@ -13194,9 +12950,7 @@ window.CHAPTER_CONTENT = {
     ]
    },
    "media": {
-    "youtubeId": "85euPc-XjpE",
-    "audioUrl": "",
-    "audioDuration": ""
+    "youtubeId": "85euPc-XjpE"
    }
   },
   "ch02": {
@@ -13301,9 +13055,7 @@ window.CHAPTER_CONTENT = {
     ]
    },
    "media": {
-    "youtubeId": "eZs-KfVTm14",
-    "audioUrl": "",
-    "audioDuration": ""
+    "youtubeId": "eZs-KfVTm14"
    }
   },
   "ch03": {
@@ -13408,9 +13160,7 @@ window.CHAPTER_CONTENT = {
     ]
    },
    "media": {
-    "youtubeId": "JKQZnLvpqp0",
-    "audioUrl": "",
-    "audioDuration": ""
+    "youtubeId": "JKQZnLvpqp0"
    }
   },
   "ch04": {
@@ -13515,9 +13265,7 @@ window.CHAPTER_CONTENT = {
     ]
    },
    "media": {
-    "youtubeId": "wS2qWA8Xnp4",
-    "audioUrl": "",
-    "audioDuration": ""
+    "youtubeId": "wS2qWA8Xnp4"
    }
   },
   "ch05": {
@@ -13622,9 +13370,7 @@ window.CHAPTER_CONTENT = {
     ]
    },
    "media": {
-    "youtubeId": "QCZoeGUr9vc",
-    "audioUrl": "",
-    "audioDuration": ""
+    "youtubeId": "QCZoeGUr9vc"
    }
   },
   "ch06": {
@@ -13729,9 +13475,7 @@ window.CHAPTER_CONTENT = {
     ]
    },
    "media": {
-    "youtubeId": "wTYKafjVlC8",
-    "audioUrl": "",
-    "audioDuration": ""
+    "youtubeId": "wTYKafjVlC8"
    }
   },
   "ch07": {
@@ -13836,9 +13580,7 @@ window.CHAPTER_CONTENT = {
     ]
    },
    "media": {
-    "youtubeId": "OTj5dv1jFm4",
-    "audioUrl": "",
-    "audioDuration": ""
+    "youtubeId": "OTj5dv1jFm4"
    }
   },
   "ch08": {
@@ -13943,9 +13685,7 @@ window.CHAPTER_CONTENT = {
     ]
    },
    "media": {
-    "youtubeId": "RWRJlBpdIvc",
-    "audioUrl": "",
-    "audioDuration": ""
+    "youtubeId": "RWRJlBpdIvc"
    }
   }
  }

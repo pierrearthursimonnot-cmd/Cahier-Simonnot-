@@ -3,7 +3,7 @@ import fs from "node:fs";
 import path from "node:path";
 
 const FILE_PATH = path.resolve("assets/media-bank.js");
-const EXPECTED_COUNT = 97;
+const EXPECTED_COUNT = 130;
 
 const raw = fs.readFileSync(FILE_PATH, "utf8");
 
@@ -53,9 +53,9 @@ for (const k of keys) {
 
 const missingMedia = [];
 for (const [key, val] of Array.isArray(bank) ? entries.map((v, i) => [keys[i], v]) : entries) {
-  const audioUrl = typeof val === "string" ? val : val?.audioUrl ?? val?.mp3 ?? val?.url ?? "";
-  if (!audioUrl || /placeholder/i.test(audioUrl)) {
-    missingMedia.push({ key, audioUrl });
+  const youtubeId = typeof val === "string" ? val : val?.youtubeId ?? "";
+  if (!youtubeId || /placeholder/i.test(youtubeId)) {
+    missingMedia.push({ key, youtubeId });
   }
 }
 
@@ -63,5 +63,5 @@ console.log(`Clés détectées : ${keys.length} / ${EXPECTED_COUNT}`);
 console.log(`Doublons : ${duplicates.length}`, duplicates);
 console.log(`Lignes suspectes (placeholder/TODO) : ${placeholderHits.length}`);
 console.table(placeholderHits.slice(0, 30));
-console.log(`Entrées sans MP3 final : ${missingMedia.length}`);
+console.log(`Entrées sans vidéo validée (youtubeId) : ${missingMedia.length}`);
 console.table(missingMedia.slice(0, 30));

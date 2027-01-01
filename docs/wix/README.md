@@ -37,7 +37,7 @@ Conséquence : les 138 tâches du lot X02 ne sont pas exécutables par ce chemin
 ## Ce qui manque, et qui n'est pas inventable
 
 - **Titres de chapitres** : ils doivent venir des documents du pilote (lot J). En attendant, `Chapitre NN` est le seul libellé autorisé.
-- **Banque média** : `assets/media-bank.js` n'est pas versionné, donc aucun média vidéo ou audio n'est inventorié ici. `medias.csv` ne liste que les fichiers réellement présents.
+- **Banque média** : `assets/media-bank.js` est versionné avec les 130 liens directs YouTube validés (`docs/wix/cibles-medias.csv`). Aucun média audio n'est embarqué côté code ; les liens podcasts restent dans le CSV pour un collage manuel Wix. `medias.csv` ne liste que les fichiers réellement présents.
 - **Domaine définitif** : la colonne `canonical` garde `<domaine>` en attente d'arbitrage.
 
 ## Régénérer

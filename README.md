@@ -5,12 +5,12 @@ Dépôt public contenant les fichiers du portail pédagogique validés technique
 ## Contenu
 
 - `index.html` : accueil responsive du prototype, recherche, gestion de la progression et liens vers les fiches de révision.
-- `bts-cejm.html`, `bts-ndrc.html`, `bts-sam.html` : fiches de révision statiques générées depuis la banque de QCM, sans script et sans publication des règles pédagogiques.
+- `bts-cejm.html`, `bts-ndrc.html`, `bts-sam.html`, `1stmg-droit.html`, `1stmg-eco.html`, `1stmg-mgmt.html`, `sup-strategie.html`, `sup-luxe.html`, `ses-seconde.html`, `tstmg-droit.html` et `tstmg-eco.html` : les onze fiches de révision statiques générées depuis les banques de QCM, sans script et sans publication des règles pédagogiques.
 - `assets/styles.css` : thème Bleu et Or avec une couleur d'accent par cours (or, bleu, marine), polices système, thème clair, sombre et automatique, mise en page mobile, styles des fiches et feuille d'impression A4.
 - `assets/site-core.js` : noyau pur du portail, contrat de progression version 2, validation des scores, recherche et comptage.
 - `assets/home-v3.js` : navigation, lecteur de QCM, export et import local, diffusion de `portail:progress-updated`.
-- `assets/search-index.js` : index des 69 chapitres et des 690 questions, classement documenté, regroupement par parcours et navigation clavier dans les résultats.
-- `assets/quiz-bts.js`, `assets/quiz-1stmg.js` et `assets/quiz-sup.js` : banques de 690 QCM pour 8 parcours (BTS CEJM, NDRC et SAM ; 1re STMG droit, éco et management ; supérieur Stratégie & Sourcing et Univers du Luxe).
+- `assets/search-index.js` : index des 97 chapitres et des 970 questions, classement documenté, regroupement par parcours et navigation clavier dans les résultats.
+- `assets/quiz-bts.js`, `assets/quiz-1stmg.js`, `assets/quiz-sup.js`, `assets/quiz-ses.js` et `assets/quiz-tstmg.js` : banques de 970 QCM pour 11 parcours (BTS CEJM, NDRC et SAM ; 1re STMG droit, éco et management ; SES Seconde ; Terminale STMG droit et éco ; supérieur Stratégie & Sourcing et Univers du Luxe).
 - `sw.js`, `manifest.webmanifest`, `offline.html`, `assets/pwa-register.js`, `assets/icon.svg` : app-shell hors ligne, installation sur écran d'accueil et page de repli.
 - `assets/youtube-lite-rgpd.js`, `assets/consent-analytics.js` : façade vidéo sans cookie et coupe-circuit de mesure d'audience.
 - `assets/docs-links.js`, `assets/icons-sprite.svg`, `mentions-legales.html` : liens vers les supports Google Docs, sprite d'icônes et modèle de mentions légales.
@@ -74,7 +74,7 @@ L'état d'apprentissage est conservé dans le stockage local sous la clé `porta
 
 ## Fiches de révision statiques
 
-Les trois fiches sont produites depuis `assets/quiz-bts.js`, seule source de vérité des questions :
+Les onze fiches sont produites depuis les banques, sources de vérité des questions :
 
 ```bash
 node scripts/build-course-pages.mjs
@@ -138,7 +138,7 @@ Restent hors de portée dans ce dépôt : `ELV-26-QRC1B`, faute de décodeur QR 
 
 ## Hors ligne et installation
 
-`sw.js` versionne son cache en `cahiers-shell-vN` et précache l'app-shell sous 150 Ko : accueil, feuille de style, thème, noyau, index de recherche, lecteur, page de repli, manifeste et icône. `assets/pwa-register.js` annonce la perte et le retour du réseau dans un bandeau `role="status"` en `aria-live="polite"`, masqué à l'impression. Les banques de QCM (690 questions) restent hors du précache et entre en cache à l'usage, ce qui garde l'app-shell léger. Les navigations sont servies en network-first avec repli sur `offline.html`, les autres ressources en cache-first, les anciens caches sont purgés à l'activation et les requêtes non sûres ou hors origine sont ignorées.
+`sw.js` versionne son cache en `cahiers-shell-vN` et précache l'app-shell sous 150 Ko : accueil, feuille de style, thème, noyau, index de recherche, lecteur, page de repli, manifeste et icône. `assets/pwa-register.js` annonce la perte et le retour du réseau dans un bandeau `role="status"` en `aria-live="polite"`, masqué à l'impression. Les banques de QCM (970 questions) restent hors du précache et entre en cache à l'usage, ce qui garde l'app-shell léger. Les navigations sont servies en network-first avec repli sur `offline.html`, les autres ressources en cache-first, les anciens caches sont purgés à l'activation et les requêtes non sûres ou hors origine sont ignorées.
 
 `manifest.webmanifest` et `assets/icon.svg` permettent l'installation sur écran d'accueil en affichage autonome. `assets/pwa-register.js` enregistre le service worker après le chargement de la page, sans bloquer le rendu.
 

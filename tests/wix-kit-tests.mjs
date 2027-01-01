@@ -59,7 +59,7 @@ function table(file) {
 function modules() {
   const sandbox = { window: {} };
   vm.createContext(sandbox);
-  for (const file of ["assets/quiz-bts.js", "assets/quiz-1stmg.js", "assets/quiz-sup.js", "assets/site-core.js", "assets/chapter-titles.js"]) {
+  for (const file of ["assets/quiz-bts.js", "assets/quiz-1stmg.js", "assets/quiz-sup.js", "assets/quiz-ses.js", "assets/quiz-tstmg.js", "assets/site-core.js", "assets/chapter-titles.js"]) {
     vm.runInContext(read(file), sandbox, { filename: path.basename(file) });
   }
   return { core: sandbox.window.CahiersCore, bank: sandbox.window.QUIZ_BANK, titles: sandbox.window.CahiersChapterTitles };
@@ -110,8 +110,8 @@ test("Les volumes du kit correspondent à la banque de QCM", () => {
     chapitres += Number(row.chapitres);
     questions += Number(row.questions);
   }
-  assert.equal(chapitres, 69);
-  assert.equal(questions, 690);
+  assert.equal(chapitres, 97);
+  assert.equal(questions, 970);
 });
 
 test("Le modèle CMS ne contient aucune donnée d'élève", () => {
@@ -140,7 +140,7 @@ test("Les médias déclarés existent avec leur taille réelle", () => {
 test("chapitres.csv dérive de la banque et des intitulés sourcés", () => {
   const chapitres = table("chapitres.csv");
   const { core, bank, titles } = modules();
-  assert.equal(chapitres.length, 69);
+  assert.equal(chapitres.length, 97);
   const parCourse = {};
   for (const row of chapitres) {
     const questions = bank[row.parcours] && bank[row.parcours][row.id_chapitre];
@@ -157,7 +157,8 @@ test("chapitres.csv dérive de la banque et des intitulés sourcés", () => {
   assert.deepEqual(parCourse, {
     "bts-cejm": 12, "bts-ndrc": 8, "bts-sam": 5,
     "1stmg-droit": 9, "1stmg-eco": 9, "1stmg-mgmt": 8,
-    "sup-strategie": 8, "sup-luxe": 10
+    "sup-strategie": 8, "sup-luxe": 10,
+    "ses-seconde": 6, "tstmg-droit": 10, "tstmg-eco": 12
   });
   assert.equal(JSON.stringify(chapitres.map((row) => row.parcours).filter((value, index, all) => all.indexOf(value) === index)), JSON.stringify(core.courses.map((course) => course.id)));
 });
@@ -165,9 +166,9 @@ test("chapitres.csv dérive de la banque et des intitulés sourcés", () => {
 test("questions.csv reprend la banque mot pour mot", () => {
   const questions = table("questions.csv");
   const { core, bank } = modules();
-  assert.equal(questions.length, 690);
+  assert.equal(questions.length, 970);
   const byId = new Map(questions.map((row) => [row.id_question, row]));
-  assert.equal(byId.size, 690, "Identifiants de question uniques attendus");
+  assert.equal(byId.size, 970, "Identifiants de question uniques attendus");
   const counts = {};
   for (const course of core.courses) {
     const chapters = Object.entries(bank[course.id]).sort(([a], [b]) => a.localeCompare(b));
@@ -190,7 +191,8 @@ test("questions.csv reprend la banque mot pour mot", () => {
   assert.deepEqual(counts, {
       "bts-cejm": 120, "bts-ndrc": 80, "bts-sam": 50,
       "1stmg-droit": 90, "1stmg-eco": 90, "1stmg-mgmt": 80,
-      "sup-strategie": 80, "sup-luxe": 100
+      "sup-strategie": 80, "sup-luxe": 100,
+      "ses-seconde": 60, "tstmg-droit": 100, "tstmg-eco": 120
     });
   const header = read("docs/wix/questions.csv").split("\n")[0].toLowerCase();
   for (const interdit of ["eleve", "élève", "progression", "score", "classe", "email", "adresse"]) {
@@ -217,7 +219,7 @@ test("Le runbook interdit de deviner un endpoint et impose la sécurité", () =>
   assert.ok(!/wixapis\.com\/[a-z0-9-]+\/v\d/.test(runbook), "Aucun endpoint REST ne doit être figé dans le runbook");
   assert.match(runbook, /401/);
   assert.match(runbook, /accord explicite/);
-  assert.match(runbook, /8 \/ 69 \/ 690/);
+  assert.match(runbook, /11 \/ 97 \/ 970/);
   assert.match(runbook, /hasMutations: true/);
 });
 
@@ -272,7 +274,7 @@ test("Le guide de collage CMS suit les données versionnées", () => {
   for (const collection of new Set(collections.map((row) => row.collection))) {
     assert.ok(guide.includes(`| \`${collection}\` |`), `Collection absente du guide : ${collection}`);
   }
-  for (const [attendu, mention] of [[8, "parcours` = 8"], [69, "chapitres` = 69"], [690, "questions` = 690"]]) {
+  for (const [attendu, mention] of [[11, "parcours` = 11"], [97, "chapitres` = 97"], [970, "questions` = 970"]]) {
     assert.ok(guide.includes(mention), `Comptage absent du guide : ${mention}`);
   }
   for (const sansTitre of ["cejm ch05", "cejm ch11", "ndrc ch07", "sam ch04"]) {

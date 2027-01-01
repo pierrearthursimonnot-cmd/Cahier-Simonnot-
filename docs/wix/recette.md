@@ -5,7 +5,7 @@ Checklist d'acceptation, à cocher en prévisualisation avant toute publication.
 ## Accueil
 
 - [ ] Un seul `h1` visible, et il porte le titre d'accueil.
-- [ ] Les trois chiffres de `hero-stats` affichent 3 parcours, 25 chapitres, 250 QCM.
+- [ ] Les trois chiffres de `hero-stats` affichent 11 parcours, 97 chapitres, 970 QCM.
 - [ ] La navigation contient les quatre entrées et les ancres `#parcours`, `#recherche`, `#confidentialite` existent réellement.
 - [ ] Les trois cartes de parcours affichent le bon nombre de chapitres et de questions.
 - [ ] Le bouton de progression ouvre bien le panneau, et se ferme au clavier par `Échap`.

@@ -5,7 +5,7 @@ import vm from "node:vm";
 import { fileURLToPath } from "node:url";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
-const BANKS = ["assets/quiz-bts.js", "assets/quiz-1stmg.js", "assets/quiz-sup.js"];
+const BANKS = ["assets/quiz-bts.js", "assets/quiz-1stmg.js", "assets/quiz-sup.js", "assets/quiz-ses.js", "assets/quiz-tstmg.js"];
 
 const META_OPTION = /\b(toutes|tous)\s+(les\s+)?(réponses|reponses|propositions|assertions)|\baucune?\b.*(réponse|proposition)|ci-?dessus|ci-?après|\b([abcd1-3])\s+et\s+([abcd1-3])\b/i;
 const ORDRE_QUESTION = /\b(ordre|chronolog|classe[rz]|classement|hiérarchie|séquence|du plus|de la plus|du plus petit|étapes?|successif)\b/i;

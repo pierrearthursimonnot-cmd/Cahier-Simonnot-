@@ -1,6 +1,19 @@
 # Rapport de validation
 
-Date du contrôle : 31 décembre 2026.
+Date du contrôle : 31 décembre 2026 (dernier ajout : 1er janvier 2027).
+
+## Parcours manquants livrés le 1er janvier 2027
+
+Le périmètre cible du Document Maître (11 parcours, 97 chapitres, 970 QCM) est atteint dans le dépôt.
+
+- Banques ajoutées : `assets/quiz-ses.js` (ses-seconde, 6 chapitres, 60 QCM) et `assets/quiz-tstmg.js` (tstmg-droit, 10 chapitres, 100 QCM ; tstmg-eco, 12 chapitres, 120 QCM). Total du portail : 11 parcours, 97 chapitres, 970 QCM, vérifié par `tests/site-tests.mjs` et `scripts/audit-qcm-balance.mjs` (répartition 244/244/241/241, écart maximal 3, équilibré).
+- Source SES : « Banque de Quiz Expert SES Seconde générale V3 » (Archives Drive, document `1iVdJDoNEQOpGZC-SWHsySxUG3w9c_6tU26fUBZHtPeY`), 10 questions retenues par chapitre sur 12, règles condensées à partir des corrigés de la même source.
+- Sources Terminale : intitulés de chapitres copiés verbatim depuis les dossiers Drive « DROIT - TERMINALE STMG 2026 » et « ÉCONOMIE - TERMINALE STMG 2026 » ; questions rédigées sur le programme en vigueur. **Ces 220 questions ne sont pas importées d'une banque validée : validation pédagogique du pilote requise avant tout usage élève.**
+- Intitulés : `assets/chapter-titles.js`, `docs/wix/referentiel-editorial-source.md` et `docs/wix/titres-chapitres.md` étendus aux 53 chapitres sourcés, contrôlés par `tests/chapter-titles-tests.mjs`.
+- Réponses rééquilibrées par permutation mécanique des options (`scripts/equilibre-qcm.mjs`, liste des banques étendue), puis fiches régénérées (`scripts/build-course-pages.mjs`) et kit Wix mis à jour (`scripts/build-wix-kit.mjs` : seo, volumes, collections, chapitres, questions, medias).
+- Câblage : `assets/site-core.js` (catalogue), `index.html` et `tableau-de-bord.html` (chargement des deux banques, compteurs 11/97/970, liens vers les trois fiches), `scripts/audit-jsonld.mjs`, `scripts/audit-qcm-balance.mjs`, `tests/` mis à jour aux nouveaux volumes.
+- Contrôles exécutés : syntaxe de tous les fichiers, 123 tests du portail verts, 8 tests du scanner, six audits (contraste, ARIA, CSP, JSON-LD, équilibre QCM, liens externes) sans échec, contrôle de dérive des fiches, kit Wix `--check`, plan de site et publication avec adresse de base.
+- Limites inchangées : contenu Terminale à valider pédagogiquement, recette appareil non réalisée, publication Wix non lancée.
 
 ## Prototype du nouveau site web
 

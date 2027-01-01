@@ -37,3 +37,46 @@ Chaque titre appliqué dans `assets/chapter-titles.js` est l'intitulé complet c
 - Chapitre 3 (ch03) — Planification opérationnelle : WBS, Gantt, PERT et chemin critique
 - Chapitre 4 (ch04) — Budgétisation, cartographie des risques et pilotage
 - Chapitre 5 (ch05) — Conduite du changement, clôture REX et soutenance Jury E5 SAM
+
+## SES-Seconde
+
+Copie verbatim des six intitulés de chapitres de la « Banque de Quiz Expert — SES Seconde générale V3 » (Archives Drive, document `1iVdJDoNEQOpGZC-SWHsySxUG3w9c_6tU26fUBZHtPeY`), relevée le 1er janvier 2027. Le document source numérote ses chapitres de 0 à 5 (`#ch-0` à `#ch-5`) ; la banque du dépôt les porte en `ch01` à `ch06`, sans autre modification des intitulés.
+
+- Chapitre 1 (ch01) — Comment les économistes, les sociologues et les politistes raisonnent-ils et travaillent-ils ?
+- Chapitre 2 (ch02) — Comment la richesse se crée-t-elle et se répartit-elle ?
+- Chapitre 3 (ch03) — Comment se forment les prix sur un marché ?
+- Chapitre 4 (ch04) — Comment devenons-nous des acteurs sociaux ?
+- Chapitre 5 (ch05) — Comment s'organise la vie politique ?
+- Chapitre 6 (ch06) — Quelles relations entre le diplôme, l'emploi et le salaire ?
+
+## Tle-Droit
+
+Copie verbatim des dix intitulés de chapitres relevés dans les sous-dossiers de thèmes du dossier Drive « DROIT - TERMINALE STMG 2026 » (dossier `1Z09clakLpdw7I395EA5JIDTfc4IDJ7xo`), relevée le 1er janvier 2027. Chaque intitulé est celui du document de chapitre (« Chapitre N : … »), sans modification.
+
+- Chapitre 1 (ch01) — La formation du contrat
+- Chapitre 2 (ch02) — L'exécution du contrat
+- Chapitre 3 (ch03) — Le dommage réparable
+- Chapitre 4 (ch04) — Les différents régimes de responsabilité
+- Chapitre 5 (ch05) — Le contrat de travail
+- Chapitre 6 (ch06) — La rupture du contrat de travail
+- Chapitre 7 (ch07) — Les libertés individuelles et collectives des salariés
+- Chapitre 8 (ch08) — L'entreprise individuelle et la société commerciale
+- Chapitre 9 (ch09) — Le respect de la concurrence
+- Chapitre 10 (ch10) — Les partenariats contractuels
+
+## Tle-Eco
+
+Copie verbatim des douze intitulés de chapitres relevés dans les sous-dossiers de thèmes du dossier Drive « ÉCONOMIE - TERMINALE STMG 2026 » (dossier `1YMXcSl0PNVIJblBTTDlg-otV9EqYakin`), relevée le 1er janvier 2027. Chaque intitulé est celui du document de chapitre (« Chapitre N : … »), sans modification.
+
+- Chapitre 1 (ch01) — L'intervention de l'État
+- Chapitre 2 (ch02) — Défaillances des marchés et défaillances de l'État
+- Chapitre 3 (ch03) — Les politiques économiques de l'État et de l'Europe
+- Chapitre 4 (ch04) — Les politiques sociales
+- Chapitre 5 (ch05) — Activité et chômage
+- Chapitre 6 (ch06) — L'offre et la demande de travail
+- Chapitre 7 (ch07) — Politiques de l'emploi
+- Chapitre 8 (ch08) — Les transformations du commerce mondial
+- Chapitre 9 (ch09) — Des politiques commerciales divergentes
+- Chapitre 10 (ch10) — Une organisation mondiale pour gérer les différends
+- Chapitre 11 (ch11) — Les sources d'une croissance économique soutenable
+- Chapitre 12 (ch12) — La réduction de la pauvreté et le rôle de l'éducation

@@ -13,13 +13,15 @@ vm.createContext(sandbox);
 vm.runInContext(read("assets/quiz-bts.js"), sandbox, { filename: "quiz-bts.js" });
 vm.runInContext(read("assets/quiz-1stmg.js"), sandbox, { filename: "quiz-1stmg.js" });
 vm.runInContext(read("assets/quiz-sup.js"), sandbox, { filename: "quiz-sup.js" });
+vm.runInContext(read("assets/quiz-ses.js"), sandbox, { filename: "quiz-ses.js" });
+vm.runInContext(read("assets/quiz-tstmg.js"), sandbox, { filename: "quiz-tstmg.js" });
 vm.runInContext(read("assets/site-core.js"), sandbox, { filename: "site-core.js" });
 const bank = sandbox.window.QUIZ_BANK;
 const core = sandbox.window.CahiersCore;
 const plain = (value) => JSON.parse(JSON.stringify(value));
 
-test("La banque contient 8 parcours, 69 chapitres et 690 QCM valides", () => {
-  assert.deepEqual(plain(core.countBank(bank)), { courses: 8, chapters: 69, questions: 690 });
+test("La banque contient 11 parcours, 97 chapitres et 970 QCM valides", () => {
+  assert.deepEqual(plain(core.countBank(bank)), { courses: 11, chapters: 97, questions: 970 });
   for (const course of core.courses) {
     const chapters = bank[course.id];
     for (const [chapterId, questions] of Object.entries(chapters)) {

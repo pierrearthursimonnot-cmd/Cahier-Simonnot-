@@ -10,7 +10,7 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 function load() {
   const sandbox = { window: {} };
   vm.createContext(sandbox);
-  for (const file of ["assets/quiz-bts.js", "assets/site-core.js", "assets/chapter-titles.js"]) {
+  for (const file of ["assets/quiz-bts.js", "assets/quiz-ses.js", "assets/quiz-tstmg.js", "assets/site-core.js", "assets/chapter-titles.js"]) {
     vm.runInContext(fs.readFileSync(path.join(root, file), "utf8"), sandbox, { filename: file });
   }
   return {
@@ -24,7 +24,7 @@ function traceabilityRows() {
   const text = fs.readFileSync(path.join(root, "docs/wix/titres-chapitres.md"), "utf8");
   const rows = [];
   for (const line of text.split("\n")) {
-    if (!line.startsWith("| bts-")) continue;
+    if (!/^\| (bts-\w+|ses-seconde|tstmg-\w+) /.test(line)) continue;
     const cells = line.split("|").map((cell) => cell.trim()).filter((cell, index, all) => !(index === 0 && cell === "") && !(index === all.length - 1 && cell === ""));
     if (cells.length !== 4 || cells[0] === "Chapitre banque") continue;
     rows.push({ chapter: cells[0], decision: cells[1], referentiel: cells[2], segment: cells[3] });
@@ -48,7 +48,7 @@ test("Chaque titre déclaré correspond à un chapitre réel de la banque", () =
 test("Chaque titre appliqué est un segment verbatim de l'intitulé référentiel cité", () => {
   const { bank, titles } = load();
   const rows = traceabilityRows();
-  assert.equal(rows.length, 25, "La table de traçabilité doit couvrir les 25 chapitres");
+  assert.equal(rows.length, 53, "La table de traçabilité doit couvrir les 53 chapitres");
   let applied = 0;
   for (const row of rows) {
     const [courseId, chapterId] = row.chapter.split(" ");
@@ -67,7 +67,7 @@ test("Chaque titre appliqué est un segment verbatim de l'intitulé référentie
     }
     assert.ok(Array.isArray(bank[courseId][chapterId]), `Chapitre de traçabilité absent de la banque : ${row.chapter}`);
   }
-  assert.equal(applied, 21, "Le nombre de titres appliqués doit rester celui arbitré");
+  assert.equal(applied, 49, "Le nombre de titres appliqués doit rester celui arbitré");
 });
 
 test("Les quatre chapitres sans titre fidèle restent sans titre", () => {
@@ -82,14 +82,17 @@ test("Le référentiel source versionné couvre les 25 intitulés et porte les s
   const sections = {};
   let current = null;
   for (const line of text.split("\n")) {
-    const header = line.match(/^## (CEJM|NDRC|SAM)$/);
-    if (header) { current = { CEJM: "cejm", NDRC: "ndrc", SAM: "sam" }[header[1]]; sections[current] = []; continue; }
+    const header = line.match(/^## (CEJM|NDRC|SAM|SES-Seconde|Tle-Droit|Tle-Eco)$/);
+    if (header) {
+      current = { CEJM: "cejm", NDRC: "ndrc", SAM: "sam", "SES-Seconde": "ses-seconde", "Tle-Droit": "tstmg-droit", "Tle-Eco": "tstmg-eco" }[header[1]];
+      sections[current] = []; continue;
+    }
     const entry = line.match(/^- (?:Chapitre|Module) \d+ \((ch\d\d)\) — (.+)$/);
     if (entry) sections[current].push({ chapterId: entry[1], intitule: entry[2] });
   }
   assert.deepEqual(
     Object.fromEntries(Object.entries(sections).map(([key, list]) => [key, list.length])),
-    { cejm: 12, ndrc: 8, sam: 5 }
+    { cejm: 12, ndrc: 8, sam: 5, "ses-seconde": 6, "tstmg-droit": 10, "tstmg-eco": 12 }
   );
   const { titles } = load();
   for (const [courseId, chapters] of Object.entries(titles)) {

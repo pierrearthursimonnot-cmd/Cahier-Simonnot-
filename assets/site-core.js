@@ -11,7 +11,13 @@ const CAHIERS_COURSES = Object.freeze([
   { id: "sup-strategie", name: "Stratégie-Sourcing", short: "Stratégie",
     resume: "Stratégie-Sourcing : 8 chapitres et 80 QCM corrigés avec règle pédagogique. Recherche locale, scores conservés sur l'appareil, sans compte ni traceur." },
   { id: "sup-luxe", name: "Univers du Luxe", short: "Luxe",
-    resume: "Univers du Luxe : 10 chapitres et 100 QCM corrigés avec règle pédagogique. Recherche locale, scores conservés localement, sans compte ni traceur. Aucun réseau." }
+    resume: "Univers du Luxe : 10 chapitres et 100 QCM corrigés avec règle pédagogique. Recherche locale, scores conservés localement, sans compte ni traceur. Aucun réseau." },
+  { id: "ses-seconde", name: "SES Seconde", short: "SES",
+    resume: "SES Seconde : 6 chapitres et 60 QCM corrigés avec règle pédagogique. Recherche locale, scores conservés sur l'appareil, sans compte ni traceur. Aucun réseau." },
+  { id: "tstmg-droit", name: "Tle STMG Droit", short: "Droit",
+    resume: "Tle STMG Droit : 10 chapitres et 100 QCM corrigés avec règle pédagogique. Recherche locale, scores conservés sur l'appareil, sans compte ni traceur. Hors ligne." },
+  { id: "tstmg-eco", name: "Tle STMG Éco", short: "Éco",
+    resume: "Tle STMG Éco : 12 chapitres et 120 QCM corrigés avec règle pédagogique. Recherche locale, scores conservés sur l'appareil, sans compte ni traceur. Aucun réseau." }
 ]);
 
 const CAHIERS_VERSION = 2;

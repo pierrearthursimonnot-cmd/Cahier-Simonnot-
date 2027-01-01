@@ -113,7 +113,7 @@ function dashboardRenderCourses(analysis) {
     const review = course.catchUp.length
       ? `<ul class="progress-list">${course.catchUp.map((entry) => `<li><span>${dashboardChapterLabel(entry.chapterId)}</span><strong>${entry.score}/10</strong></li>`).join("")}</ul>`
       : `<p class="empty-state">Aucun chapitre sous ${DASHBOARD_CATCHUP}/10 pour ce parcours.</p>`;
-    return `<article class="dashboard-course">
+    return `<article class="dashboard-course" data-course="${dashboardEscape(course.id)}">
       <header class="dashboard-course-header">
         <h3>${dashboardEscape(course.name)}</h3>
         <span class="course-badge">${dashboardEscape(course.short)}</span>

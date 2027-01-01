@@ -55,7 +55,7 @@ function readPage(file) {
 function loadBank() {
   const sandbox = { window: {} };
   vm.createContext(sandbox);
-  for (const file of ["assets/quiz-bts.js", "assets/quiz-1stmg.js", "assets/quiz-sup.js", "assets/quiz-ses.js", "assets/quiz-tstmg.js", "assets/site-core.js", "assets/chapter-titles.js"]) {
+  for (const file of ["assets/quiz-bts.js", "assets/quiz-1stmg.js", "assets/quiz-sup.js", "assets/quiz-ses.js", "assets/quiz-tstmg.js", "assets/quiz-lot2-msgn.js", "assets/quiz-lot2-nego.js", "assets/quiz-lot2-wp.js", "assets/quiz-lot2-sp3s.js", "assets/quiz-lot2-paid.js", "assets/site-core.js", "assets/chapter-titles.js"]) {
     vm.runInContext(fs.readFileSync(path.join(root, file), "utf8"), sandbox, { filename: file });
   }
   return {
@@ -138,7 +138,7 @@ function collectionRows() {
     ["id_question", "Texte", "oui", "parcours-chapitre-index, par exemple bts-cejm-ch01-01"],
     ["parcours", "Référence parcours", "oui", "Parcours parent"],
     ["chapitre", "Référence chapitres", "oui", "Chapitre parent"],
-    ["enonce", "Texte", "oui", "Énoncé repris mot pour mot des banques quiz-bts.js, quiz-1stmg.js, quiz-sup.js, quiz-ses.js et quiz-tstmg.js"],
+    ["enonce", "Texte", "oui", "Énoncé repris mot pour mot des banques quiz-bts.js, quiz-1stmg.js, quiz-sup.js, quiz-ses.js, quiz-tstmg.js et les cinq banques quiz-lot2-*.js"],
     ["option_a", "Texte", "oui", "Première proposition"],
     ["option_b", "Texte", "oui", "Deuxième proposition"],
     ["option_c", "Texte", "oui", "Troisième proposition"],

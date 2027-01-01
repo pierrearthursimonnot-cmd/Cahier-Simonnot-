@@ -9,14 +9,14 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 function loadSources() {
   const sandbox = { window: {} };
   vm.createContext(sandbox);
-  for (const file of ["assets/quiz-bts.js", "assets/quiz-1stmg.js", "assets/quiz-sup.js", "assets/quiz-ses.js", "assets/quiz-tstmg.js", "assets/site-core.js", "assets/chapter-titles.js"]) {
+  for (const file of ["assets/quiz-bts.js", "assets/quiz-1stmg.js", "assets/quiz-sup.js", "assets/quiz-ses.js", "assets/quiz-tstmg.js", "assets/quiz-lot2-msgn.js", "assets/quiz-lot2-nego.js", "assets/quiz-lot2-wp.js", "assets/quiz-lot2-sp3s.js", "assets/quiz-lot2-paid.js", "assets/site-core.js", "assets/chapter-titles.js"]) {
     vm.runInContext(fs.readFileSync(path.join(root, file), "utf8"), sandbox, { filename: file });
   }
   return { bank: sandbox.window.QUIZ_BANK, core: sandbox.window.CahiersCore, titles: sandbox.window.CahiersChapterTitles || {} };
 }
 
 function educationalLevel(courseId) {
-  if (["ses-seconde", "tstmg-droit", "tstmg-eco"].includes(courseId) || courseId.startsWith("1stmg")) return "Lycée";
+  if (["ses-seconde", "tstmg-droit", "tstmg-eco", "tstmg-msgn"].includes(courseId) || courseId.startsWith("1stmg")) return "Lycée";
   if (courseId.startsWith("sup-")) return "Enseignement supérieur";
   return "BTS";
 }
@@ -51,6 +51,10 @@ function buildPage(core, course, chapters, titles) {
     return `      <section class="course-chapter" id="${chapterId}" aria-labelledby="${chapterId}-title">
         <h2 id="${chapterId}-title">${chapterHeading(course.id, chapterId, titles)}</h2>
         <p class="chapter-meta">${chapters[chapterId].length} questions, correction disponible dans le QCM interactif.</p>
+        <figure class="chapter-schema">
+          <img src="assets/schemas/${escape(course.id)}/${escape(chapterId)}.svg" alt="Schéma de synthèse du chapitre : ${escape(chapterHeading(course.id, chapterId, titles))}" width="800" height="540" loading="lazy">
+          <figcaption>Schéma de synthèse original du chapitre, lisible à l'impression.</figcaption>
+        </figure>
         <ol class="chapter-questions">
 ${questions}
         </ol>
@@ -96,7 +100,9 @@ ${questions}
       <nav class="main-nav" aria-label="Navigation principale">
         <a href="index.html#parcours">Parcours</a>
         <a href="index.html#recherche">Recherche</a>
-        <a href="index.html#confidentialite">Confidentialité</a>
+        <a href="confidentialite.html">Confidentialité</a>
+        <a href="glossaire.html">Glossaire</a>
+        <a href="methodologie.html">Méthodologie</a>
       </nav>
     </div>
   </header>
@@ -114,6 +120,7 @@ ${sections}
   <footer class="site-footer">
     <div class="page-shell footer-inner">
       <p>Cahiers Simonnot, fiche de révision statique du parcours ${escape(course.name)}.</p>
+      <p><a href="mentions-legales.html">Mentions légales &amp; Confidentialité</a> · <a href="accessibilite.html">Accessibilité</a> · <a href="plan-du-site.html">Plan du site</a></p>
       <p>Aucun script, aucune requête tierce, progression conservée sur l'appareil.</p>
     </div>
   </footer>

@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Engagement d’accessibilité du portail : conformité RGAA 4.1 / WCAG 2.1 AA, confort de lecture DYS, mode sombre, mode classe TBI et navigation au clavier.">
+  <meta name="robots" content="index, follow">
+  <meta name="color-scheme" content="light dark">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'none'; style-src 'self'; img-src 'self' data:; connect-src 'none'; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+  <meta property="og:title" content="Accessibilité, Cahiers Simonnot">
+  <meta property="og:description" content="Engagement RGAA/WCAG 2.1 AA, confort de lecture et aides à la révision pour tous les élèves.">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="fr_FR">
+  <title>Accessibilité, Cahiers Simonnot</title>
+  <link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#contenu">Aller au contenu</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="index.html" aria-label="Cahiers Simonnot, retour à l’accueil">
+        <span class="brand-text"><strong>Cahiers</strong><span>Simonnot</span></span>
+      </a>
+      <nav class="main-nav" aria-label="Navigation principale">
+        <a href="index.html#parcours">Parcours</a>
+        <a href="index.html#recherche">Recherche</a>
+        <a href="confidentialite.html">Confidentialité</a>
+        <a href="glossaire.html">Glossaire</a>
+        <a href="methodologie.html">Méthodologie</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenu" class="page-shell">
+    <article class="legal-page" aria-labelledby="accessibilite-title">
+      <p class="eyebrow">Inclusion scolaire</p>
+      <h1 id="accessibilite-title">Engagement d’accessibilité &amp; confort d’étude</h1>
+      <p class="hero-intro">Le portail s’engage à rendre l’ensemble de ses ressources pédagogiques accessibles au plus grand nombre d’élèves, d’étudiants et d’enseignants, quels que soient leur équipement (smartphone, tablette, ordinateur, tableau blanc interactif) ou leurs besoins spécifiques (troubles DYS, déficience visuelle, daltonisme, fatigue oculaire ou navigation sans souris). Même non soumis aux sanctions financières de l’article 47 de la loi du 11 février 2005, le portail respecte le socle RGAA 4.1 / WCAG 2.1 niveau AA.</p>
+
+      <section class="legal-section" aria-labelledby="lecture-title">
+        <h2 id="lecture-title">Confort de lecture et troubles DYS</h2>
+        <ul>
+          <li>Typographie sans empattement haute lisibilité pour le corps des cours, polices natives du système, sans téléchargement externe.</li>
+          <li>Alignement ferré à gauche, sans justification forcée (aucun « couloir blanc » pénalisant en cas de dyslexie).</li>
+          <li>Largeur de colonne maîtrisée (68 à 72 caractères) et interlignage aéré (1,68).</li>
+          <li>Tailles de police fixées au pixel entier, zones tactiles d’au moins 16 pixels et hauteur minimale de 48 pixels sur mobile.</li>
+        </ul>
+      </section>
+
+      <section class="legal-section" aria-labelledby="contrastes-title">
+        <h2 id="contrastes-title">Contrastes élevés, thème clair/sombre et mode classe</h2>
+        <ul>
+          <li>Contrastes conformes aux seuils WCAG 2.1 AA (minimum 4,5:1) en thème clair comme en thème sombre ; l accent doré est assombri en bronze le jour pour dépasser 5:1 sur fond clair.</li>
+          <li>Mode Classe / TBI plein écran à très fort contraste (niveau AAA, 7:1), lisible à plus de 6 mètres sur vidéoprojecteur.</li>
+          <li>Thème sombre à fond bleu minéral (jamais noir pur) pour éviter l’effet de halo et la fatigue oculaire.</li>
+        </ul>
+      </section>
+
+      <section class="legal-section" aria-labelledby="daltonisme-title">
+        <h2 id="daltonisme-title">Indépendance à la couleur</h2>
+        <p>Tous les retours de quiz et indicateurs de maîtrise associent systématiquement une icône explicite (✓ ou ✕), un libellé textuel (« Exact » / « À revoir ») et un style de bordure distinct, garantissant une lecture sans ambiguïté pour les personnes daltoniennes. Le statut ne repose jamais sur le seul couple vert/rouge.</p>
+      </section>
+
+      <section class="legal-section" aria-labelledby="clavier-title">
+        <h2 id="clavier-title">Navigation intégrale au clavier et lecteurs d’écran</h2>
+        <ul>
+          <li>Lien d’évitement « Aller au contenu principal » dès la première tabulation.</li>
+          <li>Hiérarchie stricte des titres : un seul titre de premier niveau par page, sans saut de niveau arbitraire.</li>
+          <li>Pilotage complet des onglets de cours, des cartes mémo, des étapes méthodologiques et des QCM via la touche de tabulation, les touches de validation et les flèches directionnelles.</li>
+          <li>Anneau de focus clavier haute visibilité (double contour blanc et bleu) sur tout élément atteignable.</li>
+          <li>Respect de la préférence système « Réduire les animations » : les micro-transitions sont alors coupées.</li>
+        </ul>
+      </section>
+
+      <section class="legal-section" aria-labelledby="medias-title">
+        <h2 id="medias-title">Alternatives multimédias</h2>
+        <ul>
+          <li>Chaque schéma vectoriel embarque un titre et une description lus par les lecteurs d’écran (VoiceOver).</li>
+          <li>Chaque chapitre propose une synthèse écrite complète, utilisable sans aucune ressource multimédia.</li>
+          <li>Chaque vidéo externe retenue doit disposer de sous-titres activables ; la façade vidéo affiche une information préalable avant toute connexion à YouTube.</li>
+          <li>Feuille d’impression A4 dédiée : fond blanc, encre noire, navigation masquée et corrigés déployés à l’impression.</li>
+        </ul>
+      </section>
+
+      <section class="legal-section" aria-labelledby="signalement-title">
+        <h2 id="signalement-title">Signaler une difficulté d’accès</h2>
+        <p>Si vous rencontrez un défaut d’accessibilité vous empêchant d’accéder à un cours, un schéma ou un exercice, signalez-le via le contact éditorial publié dans les <a href="mentions-legales.html">mentions légales</a> en précisant l’adresse de la page concernée et l’appareil utilisé, afin qu’un correctif rapide soit déployé.</p>
+      </section>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="page-shell footer-inner">
+      <p>Cahiers Simonnot, engagement d’accessibilité du portail pédagogique.</p>
+      <p><a href="mentions-legales.html">Mentions légales &amp; Confidentialité</a> · <a href="accessibilite.html">Accessibilité</a> · <a href="plan-du-site.html">Plan du site</a></p>
+      <p>Aucun script, aucune ressource tierce.</p>
+    </div>
+  </footer>
+</body>
+</html>

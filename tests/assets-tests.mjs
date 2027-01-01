@@ -47,7 +47,7 @@ test("Le sprite d’icônes reste vectoriel, léger et local", () => {
   const ids = [...sprite.matchAll(/<symbol id="([^"]+)"/g)].map((match) => match[1]);
   assert.ok(ids.length >= 10, `Icônes trop peu nombreuses: ${ids.length}`);
   assert.equal(new Set(ids).size, ids.length, "Identifiants dupliqués");
-  for (const required of ["ic-book", "ic-scale", "ic-chart", "ic-briefcase", "ic-document", "ic-play", "ic-audio"]) {
+  for (const required of ["ic-book", "ic-scale", "ic-chart", "ic-briefcase", "ic-document", "ic-play"]) {
     assert.ok(ids.includes(required), `Icône absente: ${required}`);
   }
   assert.equal((sprite.match(/viewBox="0 0 24 24"/g) || []).length, ids.length, "Chaque symbole doit avoir un viewBox");
@@ -99,7 +99,7 @@ test("Le rendu d’un lien absent ne produit aucun espace vide", () => {
   sandbox.window.DOCS_LINKS = {};
 });
 
-test("Les mentions légales restent un modèle sans identité inventée", () => {
+test("Les mentions légales suivent le modèle LCEN art. 6-III-2 sans donnée nominative", () => {
   const html = read("mentions-legales.html");
   assert.equal((html.match(/<h1[\s>]/g) || []).length, 1);
   assert.ok(html.includes('lang="fr"'));
@@ -107,14 +107,17 @@ test("Les mentions légales restent un modèle sans identité inventée", () => 
   assert.ok(html.includes("connect-src 'none'"));
   assert.ok(!/https?:\/\//i.test(html), "Aucune URL externe dans le document");
   assert.ok(!html.includes("\u2014"));
-  assert.ok((html.match(/\[À compléter/g) || []).length >= 1, "Champ contact hébergeur manquant");
-  assert.ok(html.includes("sans objet"), "Immatriculation non renseignée");
-  assert.ok(html.includes("Pierre-Arthur SIMONNOT"), "Éditeur non renseigné");
-  assert.ok(html.includes("Wix Online Platform Limited"), "Hébergeur non renseigné");
-  assert.ok(!/\b\d{9}\b/.test(html), "Numéro d’immatriculation inventé");
-  assert.ok(!/\b\d{5}\s?\d{5}\b/.test(html), "Code postal inventé");
-  assert.ok(html.includes("stockage local"));
-  assert.ok(html.includes("consentement explicite"));
+  assert.ok(html.includes("noindex, follow"), "Page légale non indexée");
+  assert.ok(html.includes("6, III, 2"), "Référence LCEN art. 6-III-2 manquante");
+  assert.ok(html.includes("2004-575"), "Loi du 21 juin 2004 non citée");
+  assert.ok(html.includes("strictement non professionnel"), "Statut non professionnel non affirmé");
+  assert.ok((html.match(/\[À compléter/g) || []).length >= 1, "Champs hébergeur à compléter");
+  assert.ok(!/\b[\w.+-]+@(?:gmail|yahoo|hotmail|outlook|icloud|free|orange|wanadoo|sfr|laposte)\.[a-z]{2,}\b/i.test(html), "Aucun courriel personnel dans les mentions");
+  assert.ok(!/pierre/i.test(html), "Aucun prénom civil dans les mentions");
+  assert.ok(!/\b\d{3}[\s.]?\d{3}[\s.]?\d{3}[\s.]?\d{5}\b/.test(html), "Numéro SIREN/SIRET inventé");
+  assert.ok(html.includes("Propriété intellectuelle"), "Clause CPI manquante");
+  assert.ok(html.includes("ni édité, ni agréé, ni mandaté"), "Clause d'indépendance manquante");
+  assert.ok(html.includes("marques"), "Clause marques tierces manquante");
   for (const reference of [...html.matchAll(/(?:src|href)="([^"]+)"/g)].map((match) => match[1])) {
     if (reference.startsWith("#")) {
       assert.ok(html.includes(`id="${reference.slice(1)}"`), `Ancre absente: ${reference}`);

@@ -17,7 +17,17 @@ const CAHIERS_COURSES = Object.freeze([
   { id: "tstmg-droit", name: "Tle STMG Droit", short: "Droit",
     resume: "Tle STMG Droit : 10 chapitres et 100 QCM corrigés avec règle pédagogique. Recherche locale, scores conservés sur l'appareil, sans compte ni traceur. Hors ligne." },
   { id: "tstmg-eco", name: "Tle STMG Éco", short: "Éco",
-    resume: "Tle STMG Éco : 12 chapitres et 120 QCM corrigés avec règle pédagogique. Recherche locale, scores conservés sur l'appareil, sans compte ni traceur. Aucun réseau." }
+    resume: "Tle STMG Éco : 12 chapitres et 120 QCM corrigés avec règle pédagogique. Recherche locale, scores conservés sur l'appareil, sans compte ni traceur. Aucun réseau." },
+  { id: "tstmg-msgn", name: "Tle STMG MSGN", short: "MSGN",
+    resume: "Tle STMG MSGN : 10 chapitres et 100 QCM corrigés avec règle pédagogique. Recherche locale, scores conservés sur l'appareil, sans compte ni traceur. Local." },
+  { id: "bts-ndrc-nego", name: "BTS NDRC E4", short: "NDRC E4",
+    resume: "BTS NDRC E4 Négociation-vente : 6 chapitres et 60 QCM corrigés avec règle pédagogique. Recherche locale, scores conservés sur l'appareil, sans compte ni." },
+  { id: "bts-ndrc-wp", name: "BTS NDRC E5B", short: "NDRC E5B",
+    resume: "BTS NDRC atelier WordPress (E5B) : 4 chapitres et 40 QCM corrigés avec règle pédagogique. Recherche locale, scores conservés sur l'appareil, sans compte ni." },
+  { id: "bts-sp3s", name: "BTS SP3S", short: "SP3S",
+    resume: "BTS SP3S parcours usager (E5) : 5 chapitres et 50 QCM corrigés avec règle pédagogique. Recherche locale, scores conservés sur l'appareil, sans compte ni." },
+  { id: "sup-paid-media", name: "Master Paid Media", short: "Paid Media",
+    resume: "Master acquisition et paid media : 8 chapitres et 80 QCM corrigés avec règle pédagogique. Recherche locale, scores conservés sur l'appareil, sans compte ni." }
 ]);
 
 const CAHIERS_VERSION = 2;

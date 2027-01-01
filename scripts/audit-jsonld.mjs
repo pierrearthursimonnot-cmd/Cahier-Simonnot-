@@ -4,7 +4,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
-const PAGES = ["bts-cejm.html", "bts-ndrc.html", "bts-sam.html", "1stmg-droit.html", "1stmg-eco.html", "1stmg-mgmt.html", "sup-strategie.html", "sup-luxe.html", "ses-seconde.html", "tstmg-droit.html", "tstmg-eco.html"];
+const PAGES = ["bts-cejm.html", "bts-ndrc.html", "bts-sam.html", "1stmg-droit.html", "1stmg-eco.html", "1stmg-mgmt.html", "sup-strategie.html", "sup-luxe.html", "ses-seconde.html", "tstmg-droit.html", "tstmg-eco.html", "tstmg-msgn.html", "bts-ndrc-nego.html", "bts-ndrc-wp.html", "bts-sp3s.html", "sup-paid-media.html"];
 
 function blocks(html) {
   return [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map((match) => match[1]);

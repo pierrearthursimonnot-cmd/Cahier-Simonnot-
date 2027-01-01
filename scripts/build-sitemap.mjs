@@ -29,7 +29,8 @@ function courseIds() {
 
 function buildSitemap(baseUrl) {
   const today = new Date().toISOString().slice(0, 10);
-  const paths = ["/"].concat(courseIds().map((id) => `/${id}.html`));
+  const editorialPages = ["/glossaire.html", "/methodologie.html", "/plan-du-site.html", "/accessibilite.html"];
+  const paths = ["/"].concat(courseIds().map((id) => `/${id}.html`), editorialPages);
   const urls = paths.map((urlPath) => {
     const loc = `${baseUrl}${urlPath}`;
     return `  <url>\n    <loc>${loc}</loc>\n    <lastmod>${today}</lastmod>\n  </url>`;

@@ -96,3 +96,36 @@ ch09,tstmg-eco,9,Chapitre 09 — Des politiques commerciales divergentes,10
 ch10,tstmg-eco,10,Chapitre 10 — Une organisation mondiale pour gérer les différends,10
 ch11,tstmg-eco,11,Chapitre 11 — Les sources d'une croissance économique soutenable,10
 ch12,tstmg-eco,12,Chapitre 12 — La réduction de la pauvreté et le rôle de l'éducation,10
+ch01,tstmg-msgn,1,Chapitre 01 — Organisations et business models,10
+ch02,tstmg-msgn,2,"Chapitre 02 — La création de valeur (valeur ajoutée, valeur perçue, valeur financière)",10
+ch03,tstmg-msgn,3,"Chapitre 03 — Coûts, marges et seuil de rentabilité",10
+ch04,tstmg-msgn,4,"Chapitre 04 — Bilan fonctionnel, BFR et financement",10
+ch05,tstmg-msgn,5,"Chapitre 05 — GRH, motivation et QVCT",10
+ch06,tstmg-msgn,6,"Chapitre 06 — Transformation numérique, PGI/Cloud et intelligence artificielle",10
+ch07,tstmg-msgn,7,Chapitre 07 — Personnalisation de l'offre et marketing expérientiel,10
+ch08,tstmg-msgn,8,Chapitre 08 — Politique de prix et distribution omnicanale,10
+ch09,tstmg-msgn,9,Chapitre 09 — Communication commerciale et éthique,10
+ch10,tstmg-msgn,10,"Chapitre 10 — Performance globale, RSE et préparation au Grand Oral",10
+ch01,bts-ndrc-nego,1,"Chapitre 01 — Ciblage, profilage et qualification (BANT, CRM)",10
+ch02,bts-ndrc-nego,2,"Chapitre 02 — Préparation de la négociation (objectifs, marges de manœuvre, BATNA, OAV)",10
+ch03,bts-ndrc-nego,3,"Chapitre 03 — Prise de contact, écoute active et découverte du besoin (SPIN)",10
+ch04,bts-ndrc-nego,4,Chapitre 04 — Argumentaire structuré (CAP/SONCASE) et traitement des objections (ADERA/CRAC),10
+ch05,bts-ndrc-nego,5,"Chapitre 05 — Défense du prix par le ROI, concessions et verrouillage (closing)",10
+ch06,bts-ndrc-nego,6,"Chapitre 06 — Suivi post-vente, up-selling/cross-selling, réclamations et LTV",10
+ch01,bts-ndrc-wp,1,"Chapitre 01 — Architecture CMS WordPress, réglages back-office, rôles et arborescence orientée UX",10
+ch02,bts-ndrc-wp,2,"Chapitre 02 — Édition Gutenberg, structuration sémantique et optimisation SEO on-page",10
+ch03,bts-ndrc-wp,3,"Chapitre 03 — Génération de prospects (formulaires, CTA), modération et conformité légale (LCEN/RGPD)",10
+ch04,bts-ndrc-wp,4,Chapitre 04 — Déploiement marchand WooCommerce et simulation d'épreuve E5B,10
+ch01,bts-sp3s,1,"Chapitre 01 — Premier accueil, écoute active et distinction demande explicite / besoin réel",10
+ch02,bts-sp3s,2,"Chapitre 02 — Co-construction du diagnostic partagé, autonomie et devis transparent (loi 2002-2)",10
+ch03,bts-sp3s,3,"Chapitre 03 — Logistique administrative, dossier usager informatisé et secret professionnel/RGPD santé",10
+ch04,bts-sp3s,4,"Chapitre 04 — Coordination pluridisciplinaire, animation d'équipe et prévention des ruptures de parcours",10
+ch05,bts-sp3s,5,"Chapitre 05 — Inclusion numérique (FALC, illectronisme), gestion des réclamations et veille médico-sociale",10
+ch01,sup-paid-media,1,Chapitre 01 — Du besoin business à l'objectif SMART et au plan média,10
+ch02,sup-paid-media,2,"Chapitre 02 — Protocole de lancement et contrôle technique initial (tracking, pixels, UTM, 24-72 h)",10
+ch03,sup-paid-media,3,"Chapitre 03 — Maîtrise des KPI d'acquisition (CPM, CTR, CPC, CPL, CPA, ROAS, MER, LTV)",10
+ch04,sup-paid-media,4,"Chapitre 04 — Pile d'outils d'analytics, attribution et tableaux de bord (Looker Studio)",10
+ch05,sup-paid-media,5,"Chapitre 05 — Optimisation continue (A/B testing créatifs, audiences, enchères, fatigue publicitaire)",10
+ch06,sup-paid-media,6,Chapitre 06 — Ingénierie complète d'une campagne Meta Ads (Facebook/Instagram),10
+ch07,sup-paid-media,7,Chapitre 07 — Ingénierie complète d'une campagne Google Ads (Search et Performance Max),10
+ch08,sup-paid-media,8,"Chapitre 08 — Campagnes TikTok Ads, conformité vie privée (Consent Mode) et étude de cas budgétaire",10

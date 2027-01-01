@@ -28,6 +28,22 @@ jobs:
             node --check "$file"
           done
 
+      - name: Audit d’anonymat des sources (gatekeeper 02)
+        run: node scripts/audit-anonymity.mjs
+
+      - name: Gatekeeper 12 points avant mise en ligne
+        run: node scripts/gatekeeper.mjs
+
+      - name: Vérifier les schémas de synthèse des chapitres
+        run: |
+          [ -f scripts/build-chapter-schemas.mjs ] || exit 0
+          node scripts/build-chapter-schemas.mjs --check
+
+      - name: Vérifier les contenus éditoriaux des chapitres (4 temps)
+        run: |
+          [ -f scripts/build-chapter-content.mjs ] || exit 0
+          node scripts/build-chapter-content.mjs --check
+
       - name: Tester le scanner anti-IA
         run: node tests/run-tests.mjs
 

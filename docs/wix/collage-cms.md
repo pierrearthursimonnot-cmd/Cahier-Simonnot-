@@ -32,7 +32,7 @@ Libellés complets (« Chapitre NN — Intitulé sourcé »). 48 chapitres reste
 
 ## 5. Vérifications du pilote à l'écran (la session ne peut pas relire : 403 visiteur prouvé)
 
-- Comptages affichés par l'écran CMS : `parcours` = 11, `chapitres` = 97, `questions` = 970 (attendus de `docs/wix/volumes.csv`).
+- Comptages affichés par l'écran CMS : `parcours` = 16, `chapitres` = 130, `questions` = 1300 (attendus de `docs/wix/volumes.csv`).
 - Échantillon : la question ch01-01 de CEJM porte « Finalités de l'entreprise, parties prenantes et logiques entrepreneuriale / managériale » comme intitulé de chapitre et sa bonne réponse est l'option « Créer et satisfaire une clientèle par l'offre de valeur » (position D, `index_correct` = 3 après X06 — le CSV fait foi).
 - Tout écart arrête la publication.
 

@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Politique de confidentialité du portail : zéro collecte de données personnelles sur serveur, stockage local, vidéos YouTube sans cookie et exercice de vos droits.">
+  <meta name="robots" content="noindex, follow">
+  <meta name="color-scheme" content="light dark">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'none'; style-src 'self'; img-src 'self' data:; connect-src 'none'; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+  <meta property="og:title" content="Confidentialité, Cahiers Simonnot">
+  <meta property="og:description" content="Zéro collecte serveur, stockage local, façade vidéo sans cookie et droits RGPD.">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="fr_FR">
+  <title>Confidentialité, Cahiers Simonnot</title>
+  <link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#contenu">Aller au contenu</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="index.html" aria-label="Cahiers Simonnot, retour à l’accueil">
+        <span class="brand-text"><strong>Cahiers</strong><span>Simonnot</span></span>
+      </a>
+      <nav class="main-nav" aria-label="Navigation principale">
+        <a href="index.html#parcours">Parcours</a>
+        <a href="index.html#recherche">Recherche</a>
+        <a href="confidentialite.html">Confidentialité</a>
+        <a href="glossaire.html">Glossaire</a>
+        <a href="methodologie.html">Méthodologie</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenu" class="page-shell">
+    <article class="legal-page" aria-labelledby="confidentialite-title">
+      <p class="eyebrow">Protection des données</p>
+      <h1 id="confidentialite-title">Politique de confidentialité, protection des données (RGPD) &amp; gestion du stockage local</h1>
+      <p class="hero-intro">Le portail applique une doctrine de « zéro collecte de données personnelles sur serveur », conforme au principe de protection de la vie privée dès la conception (Privacy by Design, article 25 du RGPD), avec une exigence renforcée adaptée au public scolaire et étudiant, qui comprend des mineurs.</p>
+
+      <section class="legal-section" aria-labelledby="principe-title">
+        <h2 id="principe-title">1. Principe directeur : zéro collecte de données personnelles sur serveur</h2>
+        <ul>
+          <li>Aucun compte utilisateur n’est requis ni proposé.</li>
+          <li>Aucun nom, prénom, établissement scolaire, adresse postale ou numéro de téléphone n’est demandé aux apprenants.</li>
+          <li>Aucune base de données nominative distante n’enregistre vos résultats aux quiz ou vos chapitres consultés.</li>
+          <li>Aucun cookie publicitaire, traceur de profilage ou outil de reciblage commercial n’est présent sur le site.</li>
+        </ul>
+      </section>
+
+      <section class="legal-section" aria-labelledby="stockage-title">
+        <h2 id="stockage-title">2. Fonctionnement du stockage local sur votre appareil et mode hors ligne</h2>
+        <p>Afin de vous permettre de retrouver votre progression, vos scores aux QCM et vos préférences de lecture (thème clair ou sombre) sans créer de compte, votre navigateur enregistre ces seules informations techniques directement sur votre propre appareil :</p>
+        <ul>
+          <li><strong>Enregistrement local de l’état</strong> (clé <code>portail_acad_progress_v2</code>) : chapitres étudiés, scores de quiz, dernier chapitre consulté et réglages d’affichage.</li>
+          <li><strong>Cache technique hors ligne</strong> (Cache Storage du service worker) : pages de cours et schémas déjà consultés, pour réviser même en cas de coupure de réseau ou en mode avion.</li>
+        </ul>
+        <p>Ces données techniques ne quittent jamais votre appareil vers les serveurs. Conformément à l’article 82 de la loi Informatique et Libertés et aux lignes directrices de la CNIL, ces stockages locaux strictement nécessaires à la fourniture d’une fonctionnalité expressément demandée par l’utilisateur (sauvegarde locale de la progression et mode hors ligne) ne nécessitent pas de bandeau de consentement préalable, à la condition qu’aucun script tiers non exempté ne soit chargé sur le site.</p>
+        <p><strong>Contrôle total et effacement immédiat :</strong> vous pouvez à tout moment exporter votre code de progression pour le transférer volontairement sur un second appareil, ou supprimer définitivement l’intégralité de vos données locales en un clic depuis le bouton de réinitialisation situé en bas de la page <a href="tableau-de-bord.html">Tableau de bord</a>.</p>
+        <p><strong>Synchronisation inter-appareils :</strong> lorsque vous transférez votre progression d’un appareil à un autre par lien ou QR code, le code de synchronisation transite uniquement par le fragment d’URL après dièse (#sync=...), jamais par un paramètre de requête, car le fragment est lu exclusivement par le navigateur local et n’est jamais transmis dans les journaux d’accès HTTP de l’hébergeur.</p>
+      </section>
+
+      <section class="legal-section" aria-labelledby="video-title">
+        <h2 id="video-title">3. Contenus vidéo externes (YouTube en mode protecteur)</h2>
+        <p>Certains chapitres proposent en complément facultatif le visionnage d’une vidéo éducative hébergée sur YouTube. Par défaut, seule une vignette statique locale est affichée : aucune requête réseau ni aucun cookie n’est envoyé à YouTube tant que vous ne cliquez pas volontairement sur le bouton de lecture. Lorsque vous activez une vidéo, le lecteur s’ouvre via le domaine de confidentialité renforcée youtube-nocookie.com, et une mention d’information préalable précise que la lecture établit une connexion directe avec les serveurs de YouTube (Google Ireland Ltd).</p>
+      </section>
+
+      <section class="legal-section" aria-labelledby="droits-title">
+        <h2 id="droits-title">4. Correspondance par courriel et exercice de vos droits</h2>
+        <p>Si vous contactez volontairement l’éditeur par courrier électronique (par exemple pour signaler une coquille dans un cours), votre adresse et votre message sont utilisés exclusivement pour traiter votre demande puis supprimés dans un délai maximal de 6 mois. Conformément au RGPD, vous disposez d’un droit d’accès, de rectification et d’effacement sur cet échange en écrivant à l’adresse fonctionnelle de contact publiée dans les <a href="mentions-legales.html">mentions légales</a>, ainsi que du droit d’introduire une réclamation auprès de la CNIL.</p>
+      </section>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="page-shell footer-inner">
+      <p>Cahiers Simonnot, politique de confidentialité du portail pédagogique.</p>
+      <p><a href="mentions-legales.html">Mentions légales &amp; Confidentialité</a> · <a href="accessibilite.html">Accessibilité</a> · <a href="plan-du-site.html">Plan du site</a></p>
+      <p>Aucun script, aucune ressource tierce.</p>
+    </div>
+  </footer>
+</body>
+</html>

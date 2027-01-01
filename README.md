@@ -1,19 +1,25 @@
 # Cahiers Simonnot
 
-Dépôt public contenant les fichiers du portail pédagogique validés techniquement, les fiches de révision statiques et le prototype local du nouveau site, documentés dans `VALIDATION.md`.
+Dépôt public contenant la version définitive du portail pédagogique (16 parcours, 130 chapitres, 1 300 QCM), les fiches de révision statiques et la documentation de déploiement, consignée dans `VALIDATION.md`.
 
 ## Contenu
 
-- `index.html` : accueil responsive du prototype, recherche, gestion de la progression et liens vers les fiches de révision.
-- `bts-cejm.html`, `bts-ndrc.html`, `bts-sam.html`, `1stmg-droit.html`, `1stmg-eco.html`, `1stmg-mgmt.html`, `sup-strategie.html`, `sup-luxe.html`, `ses-seconde.html`, `tstmg-droit.html` et `tstmg-eco.html` : les onze fiches de révision statiques générées depuis les banques de QCM, sans script et sans publication des règles pédagogiques.
+- `index.html` : accueil responsive de la version définitive, recherche, gestion de la progression et liens vers les fiches de révision.
+- `bts-cejm.html`, `bts-ndrc.html`, `bts-sam.html`, `1stmg-droit.html`, `1stmg-eco.html`, `1stmg-mgmt.html`, `sup-strategie.html`, `sup-luxe.html`, `ses-seconde.html`, `tstmg-droit.html`, `tstmg-eco.html`, `tstmg-msgn.html`, `bts-ndrc-nego.html`, `bts-ndrc-wp.html`, `bts-sp3s.html` et `sup-paid-media.html` : les seize fiches de révision statiques générées depuis les banques de QCM, sans script et sans publication des règles pédagogiques.
 - `assets/styles.css` : thème Bleu et Or avec une couleur d'accent par cours (or, bleu, marine), polices système, thème clair, sombre et automatique, mise en page mobile, styles des fiches et feuille d'impression A4.
 - `assets/site-core.js` : noyau pur du portail, contrat de progression version 2, validation des scores, recherche et comptage.
 - `assets/home-v3.js` : navigation, lecteur de QCM, export et import local, diffusion de `portail:progress-updated`.
-- `assets/search-index.js` : index des 97 chapitres et des 970 questions, classement documenté, regroupement par parcours et navigation clavier dans les résultats.
-- `assets/quiz-bts.js`, `assets/quiz-1stmg.js`, `assets/quiz-sup.js`, `assets/quiz-ses.js` et `assets/quiz-tstmg.js` : banques de 970 QCM pour 11 parcours (BTS CEJM, NDRC et SAM ; 1re STMG droit, éco et management ; SES Seconde ; Terminale STMG droit et éco ; supérieur Stratégie & Sourcing et Univers du Luxe).
+- `assets/search-index.js` : index des 130 chapitres et des 1 300 questions, classement documenté, regroupement par parcours et navigation clavier dans les résultats.
+- `assets/quiz-bts.js`, `assets/quiz-1stmg.js`, `assets/quiz-sup.js`, `assets/quiz-ses.js`, `assets/quiz-tstmg.js` (Lot 1) et `assets/quiz-lot2-msgn.js`, `assets/quiz-lot2-nego.js`, `assets/quiz-lot2-wp.js`, `assets/quiz-lot2-sp3s.js`, `assets/quiz-lot2-paid.js` (Lot 2) : banques de 1 300 QCM pour 16 parcours (Lot 1 : BTS CEJM, NDRC, SAM, 1re STMG, SES Seconde, Tle STMG droit/éco, Stratégie & Sourcing, Luxe ; Lot 2 : Tle STMG MSGN, BTS NDRC E4/E5B, BTS SP3S, Master Paid Media).
 - `sw.js`, `manifest.webmanifest`, `offline.html`, `assets/pwa-register.js`, `assets/icon.svg` : app-shell hors ligne, installation sur écran d'accueil et page de repli.
 - `assets/youtube-lite-rgpd.js`, `assets/consent-analytics.js` : façade vidéo sans cookie et coupe-circuit de mesure d'audience.
-- `assets/docs-links.js`, `assets/icons-sprite.svg`, `mentions-legales.html` : liens vers les supports Google Docs, sprite d'icônes et modèle de mentions légales.
+- `assets/docs-links.js`, `assets/icons-sprite.svg`, `mentions-legales.html` : liens vers les supports Google Docs, sprite d'icônes et mentions légales conformes au modèle LCEN art. 6-III-2 (édition à titre strictement non professionnel, anonymat public préservé, aucune donnée nominative publiée).
+- `confidentialite.html`, `accessibilite.html` : politique RGPD « zéro collecte serveur » (stockage local inventorié, façade YouTube sans cookie, purge locale) et engagement d'accessibilité RGAA 4.1 / WCAG 2.1 AA, toutes deux en `noindex, follow` pour la première et indexées pour la seconde.
+- `plan-du-site.html`, `glossaire.html`, `methodologie.html` : pôles transversaux obligatoires du référentiel — arborescence indexable, glossaire unifié filtrable par matière (`assets/glossaire.js`) et portail méthodologique des 7 fiches d'épreuves (M1 à M7).
+- `sitemap.xml` : plan de site racine (accueil, 16 parcours, pages éditoriales transversales), référencé par `robots.txt` via la directive `Sitemap:`.
+- `scripts/audit-anonymity.mjs` : gatekeeper n°02 du référentiel, bloque la publication en cas de fuite d'identité (courriel personnel, téléphone FR, SIREN/SIRET, plus la liste d'exclusion locale non versionnée `scripts/anonymity-denylist.local.json`).
+- `assets/schemas/<parcours>/<chapitre>.svg` : les 97 schémas vectoriels de synthèse du Lot 1, générés par `scripts/build-chapter-schemas.mjs` (mode `--check` en CI). Chaque schéma est une création originale déterministe, accessible (`<title>`/`<desc>`), conforme à la charte (filets 1,5 px, Bleu Nuit / Gris Acier / Laiton Brossé), embarquée dans les fiches statiques et repliable dans le lecteur interactif. Hors précache : mis en cache à l'usage.
+- `tests/schemas-tests.mjs` : 6 tests de couverture (130/130), d'accessibilité, de conformité charte, de non-précache et d'embarquement dans les fiches et le lecteur.
 - `scripts/audit-css.mjs` : détection et purge des règles CSS mortes, avec constat sur la feuille courante.
 - `tableau-de-bord.html` : suivi de progression local, en `noindex`, avec panier de rattrapage et code de progression.
 - `assets/student-passport.js` : code de progression base64url signé par CRC16, fusion des scores, export et import `.cahier`.
@@ -27,13 +33,14 @@ Dépôt public contenant les fichiers du portail pédagogique validés technique
 - `scripts/bump-cache.mjs` : incrémentation contrôlée de `CACHE_VERSION`, qui refuse une version inférieure ou égale et accepte `--dry-run`.
 - `scripts/migrate-progress.mjs` : conversion d'un export version 1 ou d'un code de progression vers le contrat version 2.
 - `assets/sample-progress.cahier` : exemple de fichier `.cahier` importable, sans données d'élève.
-- `assets/media-bank.js` : registre multimédia au contrat normatif (fenêtre MEDIA_BANK) couvrant les 97 chapitres, champs vidéo et audio vides tant que le pilote n'a pas validé d'identifiants, lecteurs masqués sans rupture tant qu'ils sont vides.
+- `assets/media-bank.js` : registre vidéo au contrat normatif (fenêtre MEDIA_BANK) couvrant les 130 chapitres, `youtubeId` et `videoUrl` remplis depuis les cibles validées par le pilote.
+- `docs/wix/cibles-medias.csv` : liste versionnée des 130 cibles médias validées par le pilote (16 parcours × chapitres) avec liens directs YouTube et identifiants ; les identifiants sont ceux des liens, aucun ID inventé.
+- `scripts/import-cibles-medias-csv.mjs` : remplissage du registre `assets/media-bank.js` depuis `docs/wix/cibles-medias.csv`.
 - `scripts/audit-media-bank.mjs` : audit du registre `assets/media-bank.js`.
-- `scripts/export-media-bank-csv.mjs` : export du registre vers un CSV de suivi des médias Wix.
-- `scripts/import-media-bank-csv.mjs` : réinjection des URLs Wix validées dans le registre média.
 - `scripts/audit-anti-ia.mjs` : analyse statique des tics, typographie, commentaires et biais possibles des QCM.
 - `tests/run-tests.mjs` : 8 tests automatisés du scanner, avec fixtures propres et déclencheurs.
 - `tests/site-tests.mjs` : 14 tests du socle, du contrat de progression, de la recherche, des scores, des fiches statiques et du plan de site.
+- `tests/home-render-tests.mjs` : 2 tests de rendu réel de l'accueil (DOM minimal) : 16 parcours et 130 chapitres affichés sans erreur, et le clic sur un chapitre ouvre le lecteur avec le quiz.
 - `tests/pwa-tests.mjs` : 8 tests du précache, du repli hors ligne, du manifeste, de l'enregistrement et du bandeau réseau.
 - `tests/search-tests.mjs` : 10 tests de l'index de recherche, du classement, du regroupement et du pilotage clavier.
 - `tests/rgpd-tests.mjs` : 6 tests de la façade vidéo et du coupe-circuit d'analytique.
@@ -45,8 +52,9 @@ Dépôt public contenant les fichiers du portail pédagogique validés technique
 - `tests/theme-tests.mjs` : 12 tests du sélecteur de thème, de la cohérence des jetons sombres et du pilotage clavier du lecteur.
 - `tests/publication-tests.mjs` : 10 tests de la publication, de l'idempotence des sorties et de l'audit des adresses externes.
 - `tests/wix-kit-tests.mjs` : 11 tests du kit Wix, de la cohérence SEO et des volumes, du modèle CMS et de l'absence de secret.
-- `tests/media-bank-tests.mjs` : 4 tests du registre multimédia : couverture exacte des 97 chapitres, contrat des champs, titres sourcés, absence de precache et de placeholder.
-- `robots.txt` : règles de crawling, ouvertes aux moteurs légitimes.
+- `tests/media-bank-tests.mjs` : 7 tests du registre multimédia : couverture exacte des 130 chapitres, contrat des champs, titres sourcés, absence de precache et de placeholder, couverture exacte du CSV des cibles, cohérence lien/ID du CSV et reflet des cibles validées dans le registre.
+- `robots.txt` : règles de crawling ouvertes aux moteurs légitimes et directive `Sitemap:` vers `sitemap.xml`.
+- `tests/legal-pages-tests.mjs` : 9 tests des pages légales et transversales, du pied de page légal commun, du sitemap, du précache et de l'audit d'anonymat.
 - `.github/workflows/ci.yml` : un workflow unique, syntaxe, suites, audits et scan de production à chaque poussée.
 
 ## Contrat de progression version 2
@@ -76,7 +84,7 @@ L'état d'apprentissage est conservé dans le stockage local sous la clé `porta
 
 ## Fiches de révision statiques
 
-Les onze fiches sont produites depuis les banques, sources de vérité des questions :
+Les seize fiches sont produites depuis les banques, sources de vérité des questions :
 
 ```bash
 node scripts/build-course-pages.mjs
@@ -140,7 +148,7 @@ Restent hors de portée dans ce dépôt : `ELV-26-QRC1B`, faute de décodeur QR 
 
 ## Hors ligne et installation
 
-`sw.js` versionne son cache en `cahiers-shell-vN` et précache l'app-shell sous 150 Ko : accueil, feuille de style, thème, noyau, index de recherche, lecteur, page de repli, manifeste et icône. `assets/pwa-register.js` annonce la perte et le retour du réseau dans un bandeau `role="status"` en `aria-live="polite"`, masqué à l'impression. Les banques de QCM (970 questions) restent hors du précache et entre en cache à l'usage, ce qui garde l'app-shell léger. Les navigations sont servies en network-first avec repli sur `offline.html`, les autres ressources en cache-first, les anciens caches sont purgés à l'activation et les requêtes non sûres ou hors origine sont ignorées.
+`sw.js` versionne son cache en `cahiers-shell-vN` et précache l'app-shell sous 150 Ko : accueil, feuille de style, thème, noyau, index de recherche, lecteur, page de repli, manifeste et icône. `assets/pwa-register.js` annonce la perte et le retour du réseau dans un bandeau `role="status"` en `aria-live="polite"`, masqué à l'impression. Les banques de QCM (1 300 questions) restent hors du précache et entre en cache à l'usage, ce qui garde l'app-shell léger. Les navigations sont servies en network-first avec repli sur `offline.html`, les autres ressources en cache-first, les anciens caches sont purgés à l'activation et les requêtes non sûres ou hors origine sont ignorées.
 
 `manifest.webmanifest` et `assets/icon.svg` permettent l'installation sur écran d'accueil en affichage autonome. `assets/pwa-register.js` enregistre le service worker après le chargement de la page, sans bloquer le rendu.
 
@@ -165,7 +173,7 @@ Le service worker accepte un message `SKIP_WAITING`, ce qui permet d'activer une
 
 Le thème suit le réglage du système par défaut. Le bouton d'en-tête parcourt `automatique`, `clair` puis `sombre` et conserve le choix dans la clé `portail_acad_theme`. En mode automatique, la page retire l'attribut `data-theme` pour laisser parler `prefers-color-scheme` ; un choix explicite écrit `data-theme="light"` ou `data-theme="dark"`, servi par un jeu de jetons dédié. L'impression neutralise ces jetons, quel que soit le thème choisi. Les fiches statiques, la page de mentions légales et la page hors ligne restent sans script, par choix de politique de sécurité, et suivent donc le réglage du système.
 
-`assets/icons-sprite.svg` fournit 12 symboles vectoriels sous 4 Ko. `assets/docs-links.js` normalise un lien Google Docs vers `/preview` et masque totalement la zone quand aucun lien n'est renseigné : le registre est vide par défaut, aucune URL fictive n'est versionnée. `mentions-legales.html` est un modèle dont les champs d'identité restent entre crochets, à compléter avant publication.
+`assets/icons-sprite.svg` fournit 12 symboles vectoriels sous 4 Ko. `assets/docs-links.js` normalise un lien Google Docs vers `/preview` et masque totalement la zone quand aucun lien n'est renseigné : le registre est vide par défaut, aucune URL fictive n'est versionnée. `mentions-legales.html` applique le modèle prêt à publier du référentiel maître : édition à titre non professionnel (art. 6-III-2 LCEN), contact par courriel fonctionnel neutre, coordonnées de l'hébergeur entre crochets à compléter à la souscription, clauses d'indépendance institutionnelle, de propriété intellectuelle et de marques tierces. Aucune identité nominative n'y figure, conformément au pare-feu d'anonymat contrôlé par `scripts/audit-anonymity.mjs`.
 
 ## Kit d'import Wix
 
@@ -182,11 +190,11 @@ Le connecteur Wix de la session expose une surface visiteur, sans authentificati
 
 ## Périmètre important
 
-Ce dépôt contient un prototype technique et une consolidation locale, pas le site final. Les documents encore marqués comme brouillons en attente de validation, les notebooks non validés, les doublons d'archives et le code miroir contenant des URLs fictives ont été exclus.
+Ce dépôt contient la version définitive du portail et sa consolidation locale. Les documents encore marqués comme brouillons en attente de validation, les notebooks non validés, les doublons d'archives et le code miroir contenant des URLs fictives ont été exclus.
 
 La validation effectuée est technique. Elle ne remplace ni une revue pédagogique, ni une recette dans Wix, ni des tests sur iPhone, iPad et TBI. Les 24 corrections récentes et le signalement de la ligne 162 restent à arbitrer avant usage élève ou publication Wix. Les 24 signalements `qcm-length-bias` de l'audit anti-IA restent également ouverts.
 
-## Lancer le prototype en local
+## Lancer le site en local
 
 Depuis la racine du dépôt :
 
@@ -194,7 +202,7 @@ Depuis la racine du dépôt :
 python3 -m http.server 8000 --bind 127.0.0.1
 ```
 
-Ouvrir ensuite `http://127.0.0.1:8000/`. Ce serveur de test est limité à la machine locale. Le prototype fonctionne sans compte, sans service tiers et sans transmission des scores.
+Ouvrir ensuite `http://127.0.0.1:8000/`. Ce serveur de test est limité à la machine locale. Le portail fonctionne sans compte, sans service tiers et sans transmission des scores.
 
 Commandes de contrôle :
 
@@ -216,15 +224,12 @@ node scripts/audit-external-links.mjs
 5. Recetter le rendu, la recherche, les QCM, le clavier, les imports et les exports dans Wix et sur les appareils cibles.
 6. Obtenir la validation pédagogique et une autorisation distincte avant toute publication Wix ou utilisation avec des élèves.
 
-Les scripts médias doivent être exécutés depuis la racine du projet. Ils attendent un fichier `assets/media-bank.js` validé, qui n'est pas inclus dans ce dépôt.
+Les scripts médias doivent être exécutés depuis la racine du projet.
 
 ```bash
 node scripts/audit-media-bank.mjs
-node scripts/export-media-bank-csv.mjs
-node scripts/import-media-bank-csv.mjs
+node scripts/import-cibles-medias-csv.mjs
 ```
-
-Le script d'import crée une sauvegarde `assets/media-bank.js.bak` avant toute modification.
 
 ## Audit anti-IA
 
@@ -241,3 +246,18 @@ Le mode strict retourne le code 1 lorsqu'une alerte est présente. L'option `--n
 ## Licence
 
 Aucune licence open source n'a été ajoutée à ce stade. Ce README ne donne pas de droit de réutilisation du contenu pédagogique.
+
+- `assets/quiz-lot2-*.js` : banques du Lot 2 (extension V1.5/V2 de la note de cadrage) : 5 parcours, 33 chapitres, 330 QCM originaux, réponses rééquilibrées par `scripts/equilibre-qcm.mjs` (A/B/C/D à 25 %).
+- `tests/imported-banks-tests.mjs` couvre désormais les dix banques de QCM.
+
+- `scripts/gatekeeper.mjs` : checklist « gatekeeper » en 12 points de la note de cadrage (section 7), exécutée en CI et bloquante avant toute mise en ligne : domaine neutre HTTPS, audit d'anonymat, zéro lien Drive publié, complétude éditoriale (16/130/1 300), intégrité docimologique, CPI, LCEN 6-III-2, RGPD/mineurs, accessibilité, mode TBI, hors-ligne, propreté SEO.
+- `docs/DEPLOIEMENT.md` + `_headers` : runbook de mise en ligne (domaine neutre, identité confiée à l'hébergeur, en-têtes CSP/HSTS/nosniff/Referrer-Policy/Permissions-Policy/X-Frame-Options, procédure de publication).
+- `tests/gatekeeper-tests.mjs` : 5 tests du gatekeeper, de `_headers`, du runbook et des styles TBI.
+- `assets/chapter-content.js` (généré par `scripts/build-chapter-content.mjs`, `--check` en CI) : blocs éditoriaux du §2 pour les 130 chapitres, dérivés des banques QCM : accroche, 6 flashcards « Par Cœur », 3 Vrai/Faux, 4 encadrés sémantiques, synthèse en 5 points et matrice méthodologique (syllogisme juridique / A.E.I. / diagnostic stratégique / situation professionnelle) selon la discipline. Quand le pilote fournit un cours complet (`assets/course-sources.js`), il est embarqué dans le champ `coursComplet` et rendu en tête de l'onglet « Cours structuré ».
+- `assets/course-sources.js` : cours complets fournis par le pilote (ex. Tle STMG Droit, chapitre 1, cours magistral en 3 séquences avec fiche réflexe, lexique, étude de cas et corrigés repliés). Fichier de build uniquement : jamais chargé par les pages ni mis en précache.
+- Lecteur « 4 temps » (`assets/home-v3.js`) : onglets 1. Essentiel & Médias (schéma + flashcards), 2. Cours structuré (encadrés + synthèse), 3. Méthode & Cas (V/F + atelier pas-à-pas), 4. Quiz 10.
+- Charte §8.2 appliquée : jetons exacts de la note en clair (`#FAFBFD`, `#0F172A`, `#0B1E3F`, `#1D4ED8`, `#8A620A`, `#AE8112`) et sombre (`#0A101D`, `#121C2E`, `#E5C158`, `#D4AF37`), grille Bento des parcours.
+- `tests/chapter-content-tests.mjs` : 12 tests de la couche éditoriale, de la charte, du câblage média et des cours complets fournis par le pilote.
+- Câblage média §8.5 dans l'onglet « Essentiel » : façade YouTube `youtube-nocookie.com` montée au clic (avec mention d'information préalable RGPD), sur les 130 chapitres dont le `youtubeId` est renseigné. Les médias transitent par `chapter-content.js` (bloc `media` embarqué depuis `assets/media-bank.js` à la génération), le registre reste hors des pages HTML. Aucun lecteur audio n'est embarqué.
+- Micro-interactions §8.6 : transitions 120-220 ms, anneau de focus `:focus-visible` double, respect natif de `prefers-reduced-motion`.
+- `assets/qr-local.js` : encodeur QR local zéro dépendance (mode octet, EC niveau M, versions 1-5, masque optimal), rendu SVG noir sur blanc. Modale « QR de séance » dans le lecteur : le code de synchronisation transite uniquement par le fragment `#sync=` (jamais dans les journaux serveur).

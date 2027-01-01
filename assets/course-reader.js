@@ -137,9 +137,7 @@
           contentHtml: ch.contentHtml || ch.content || ch.html || '',
           media: {
             youtubeId: (ch.media && ch.media.youtubeId) || ch.youtubeId || null,
-            videoUrl: (ch.media && ch.media.videoUrl) || ch.videoUrl || null,
-            audioUrl: (ch.media && ch.media.audioUrl) || ch.audioUrl || null,
-            audioDuration: (ch.media && ch.media.audioDuration) || ch.audioDuration || ''
+            videoUrl: (ch.media && ch.media.videoUrl) || ch.videoUrl || null
           },
           quiz: Array.isArray(ch.quiz) && ch.quiz.length > 0 ? ch.quiz : (externalQuiz || [])
         };
@@ -296,33 +294,13 @@
 
     renderMediaBlock(chapter) {
       const hasVideo = !!(chapter.media && (chapter.media.youtubeId || chapter.media.videoUrl));
-      const hasAudio = !!(chapter.media && chapter.media.audioUrl);
 
 
-      if (!hasVideo && !hasAudio) return '';
+      if (!hasVideo) return '';
 
 
       return `
         <section class="chapter-medias">
-          ${hasAudio ? `
-            <div class="media-audio-card">
-              <div class="media-audio-card__label">
-                <span>🎧 Capsule Audio de révision</span>
-                <span class="media-audio-card__duration">${chapter.media.audioDuration || ''}</span>
-              </div>
-              <audio id="chapter-audio-player" src="${chapter.media.audioUrl}" preload="none"></audio>
-              <div class="media-audio-card__controls">
-                <button type="button" class="btn-audio-play" id="btn-audio-toggle">Lecture</button>
-                <div class="audio-speed-selector">
-                  <button type="button" class="btn-speed is-active" data-speed="1">1x</button>
-                  <button type="button" class="btn-speed" data-speed="1.25">1.25x</button>
-                  <button type="button" class="btn-speed" data-speed="1.5">1.5x</button>
-                </div>
-              </div>
-            </div>
-          ` : ''}
-
-
           ${hasVideo ? `
             <div class="media-video-card">
               <div class="media-video-placeholder" id="video-placeholder" data-ytid="${chapter.media.youtubeId || ''}">
@@ -436,35 +414,6 @@
         const currentId = this.courseData.chapters[this.currentChapterIndex].id;
         this.toggleChapterCompletion(currentId);
       });
-
-
-      // Gestionnaire Audio
-      const audio = document.getElementById('chapter-audio-player');
-      const btnPlayAudio = document.getElementById('btn-audio-toggle');
-      if (audio && btnPlayAudio) {
-        btnPlayAudio.addEventListener('click', () => {
-          if (audio.paused) {
-            audio.play();
-            btnPlayAudio.textContent = 'Pause';
-          } else {
-            audio.pause();
-            btnPlayAudio.textContent = 'Lecture';
-          }
-        });
-        audio.addEventListener('ended', () => {
-          btnPlayAudio.textContent = 'Lecture';
-        });
-
-
-        this.container.querySelectorAll('.btn-speed').forEach(btn => {
-          btn.addEventListener('click', () => {
-            const speed = parseFloat(btn.dataset.speed);
-            audio.playbackRate = speed;
-            this.container.querySelectorAll('.btn-speed').forEach(b => b.classList.remove('is-active'));
-            btn.classList.add('is-active');
-          });
-        });
-      }
 
 
       // Gestionnaire Vidéo Lazy Load YouTube

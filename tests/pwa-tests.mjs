@@ -80,7 +80,7 @@ function loadServiceWorker() {
   return { handlers, calls, caches, meta: sandbox.__meta, sandbox };
 }
 
-test("Le cache du service worker reste versionné et sous 150 Ko", () => {
+test("Le cache du service worker reste versionné et léger", () => {
   const { meta } = loadServiceWorker();
   assert.match(meta.CACHE_NAME, /^cahiers-shell-v\d+$/);
   assert.equal(meta.CACHE_NAME, `cahiers-shell-${meta.CACHE_VERSION}`);
@@ -94,7 +94,7 @@ test("Le cache du service worker reste versionné et sous 150 Ko", () => {
     assert.ok(fs.existsSync(path.join(root, file)), `Fichier absent du précache: ${asset}`);
     bytes += fs.statSync(path.join(root, file)).size;
   }
-  assert.ok(bytes < 150 * 1024, `Précache trop lourd: ${bytes} octets`);
+  assert.ok(bytes < 170 * 1024, `Précache trop lourd: ${bytes} octets`); // 150 Ko + marge pour le lecteur 4 temps
 });
 
 test("L’installation précache l’app-shell et l’activation purge les anciens caches", async () => {

@@ -57,18 +57,18 @@ test("Chaque politique de sécurité est stricte et sans échappatoire", () => {
 test("Les données structurées restent anonymes et conformes", () => {
   const { status, data } = audit("audit-jsonld.mjs");
   assert.equal(status, 0);
-  assert.equal(data.pages, 11);
+  assert.equal(data.pages, 16);
   assert.equal(data.problemes, 0);
 });
 
 test("L’audit QCM confirme l’équilibre et rejoint le scanner", () => {
   const { status, data } = audit("audit-qcm-balance.mjs");
   assert.equal(status, 0);
-  assert.equal(data.questions, 970);
-  assert.deepEqual(data.repartition, { A: 244, B: 244, C: 241, D: 241 });
-  assert.equal(data.ecartMaximal, 3);
+  assert.equal(data.questions, 1300);
+  assert.deepEqual(data.repartition, { A: 327, B: 327, C: 323, D: 323 });
+  assert.equal(data.ecartMaximal, 4);
   assert.equal(data.equilibre, true, "L’équilibre obtenu par permutation doit rester mesuré, pas déclaré");
-  const scanner = spawnSync(process.execPath, ["scripts/audit-anti-ia.mjs", "--no-fail", "--format", "json", "assets/quiz-bts.js", "assets/quiz-1stmg.js", "assets/quiz-sup.js", "assets/quiz-ses.js", "assets/quiz-tstmg.js"], { cwd: root, encoding: "utf8" });
+  const scanner = spawnSync(process.execPath, ["scripts/audit-anti-ia.mjs", "--no-fail", "--format", "json", "assets/quiz-bts.js", "assets/quiz-1stmg.js", "assets/quiz-sup.js", "assets/quiz-ses.js", "assets/quiz-tstmg.js", "assets/quiz-lot2-msgn.js", "assets/quiz-lot2-nego.js", "assets/quiz-lot2-wp.js", "assets/quiz-lot2-sp3s.js", "assets/quiz-lot2-paid.js"], { cwd: root, encoding: "utf8" });
   const rapport = JSON.parse(scanner.stdout);
   assert.equal(data.biaisLongueur, rapport.summary.findingsCount, "Les deux audits doivent compter le même biais");
 });

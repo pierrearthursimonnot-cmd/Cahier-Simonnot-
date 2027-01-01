@@ -25,7 +25,7 @@ Navigation de l'accueil (quatre entrées, ancres obligatoires) : `Parcours` → 
 
 **Chiffres du hero** (`hero-stats`, alimentés par `docs/wix/volumes.csv`) : `11` parcours · `97` chapitres · `970` QCM locaux.
 
-**Note de statut** (encart d'avertissement, mot pour mot) : `Prototype technique. Contenu pédagogique validé par le pilote le 1er janvier 2027 (quinze lots de corrections, banques SES Seconde et Terminale STMG, signalements des lignes 162, 213 et 244 en l'état). Toute révision ultérieure fera l'objet d'une nouvelle validation.`
+**Note de statut** (encart d'avertissement, mot pour mot) : `Version définitive. L'ensemble des cours est intégré : 16 parcours, 130 chapitres, 1 300 QCM corrigés, schémas de synthèse et vidéos validées. Toute révision ultérieure fera l'objet d'une nouvelle validation pédagogique.`
 
 **Recherche** (`#recherche`) — fonction à recoder (Velo ou Headless), aucun champ natif ne couvre la recherche locale :
 - Surtitre : `Recherche locale` — Titre : `Trouver une notion`
@@ -45,7 +45,7 @@ Navigation de l'accueil (quatre entrées, ancres obligatoires) : `Parcours` → 
 - Texte : `Les scores sont enregistrés dans le stockage local du navigateur. Aucun compte, aucun traceur et aucune transmission à un serveur.`
 - Bouton : `Gérer mes données locales`
 
-**Pied de page** : `Cahiers Simonnot, prototype du nouveau portail pédagogique.` · lien `Mentions légales et données personnelles` vers la page légale · `Polices système, contenus locaux, aucune requête tierce.`
+**Pied de page** : `Cahiers Simonnot · Portail pédagogique.` · lien `Mentions légales et données personnelles` vers la page légale · `Polices système, contenus locaux, aucune requête tierce.`
 
 ## 2. Fiches de parcours — `bts-cejm.html`, `bts-ndrc.html`, `bts-sam.html`
 

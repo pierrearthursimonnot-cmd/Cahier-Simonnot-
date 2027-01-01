@@ -3,6 +3,10 @@
     {
       "hote": "www.youtube-nocookie.com",
       "motif": "Lecteur vidéo monté uniquement après un clic, sans cookie publicitaire."
+    },
+    {
+      "hote": "www.youtube.com",
+      "motif": "Liens directs du registre média (assets/media-bank.js) et des cibles (docs/wix/cibles-medias.csv) : données uniquement, jamais chargées directement ; la lecture passe par la façade youtube-nocookie après un clic."
     }
   ],
   "liens": [

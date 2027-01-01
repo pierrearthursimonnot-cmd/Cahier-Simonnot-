@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Prototype local de portail pédagogique BTS avec recherche et QCM hors ligne.">
+  <meta name="description" content="Cahiers Simonnot, portail pédagogique : 16 parcours, 130 chapitres et 1 300 QCM corrigés, avec recherche et progression hors ligne.">
   <meta name="color-scheme" content="light dark">
   <meta name="theme-color" content="#1d4ed8">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
@@ -11,7 +11,7 @@
   <meta property="og:description" content="Parcours BTS, QCM corrigés et suivi de progression local, sans compte ni traceur.">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="fr_FR">
-  <title>Cahiers Simonnot, prototype du portail BTS</title>
+  <title>Cahiers Simonnot · Portail pédagogique</title>
   <link rel="stylesheet" href="assets/styles.css">
   <script src="assets/theme.js"></script>
   <link rel="manifest" href="manifest.webmanifest">
@@ -20,6 +20,15 @@
     <script src="assets/quiz-sup.js" defer></script>
     <script src="assets/quiz-ses.js" defer></script>
     <script src="assets/quiz-tstmg.js" defer></script>
+    <script src="assets/quiz-lot2-msgn.js" defer></script>
+    <script src="assets/quiz-lot2-nego.js" defer></script>
+    <script src="assets/quiz-lot2-wp.js" defer></script>
+    <script src="assets/quiz-lot2-sp3s.js" defer></script>
+    <script src="assets/quiz-lot2-paid.js" defer></script>
+    <script src="assets/chapter-content.js" defer></script>
+    <script src="assets/youtube-lite-rgpd.js" defer></script>
+    <script src="assets/student-passport.js" defer></script>
+    <script src="assets/qr-local.js" defer></script>
   <script src="assets/site-core.js" defer></script>
   <script src="assets/search-index.js" defer></script>
   <script src="assets/home-v3.js" defer></script>
@@ -40,7 +49,9 @@
       <nav class="main-nav" aria-label="Navigation principale">
         <a href="#parcours">Parcours</a>
         <a href="#recherche">Recherche</a>
-        <a href="#confidentialite">Confidentialité</a>
+        <a href="confidentialite.html">Confidentialité</a>
+        <a href="glossaire.html">Glossaire</a>
+        <a href="methodologie.html">Méthodologie</a>
         <a href="tableau-de-bord.html">Tableau de bord</a>
       </nav>
       <button class="button theme-toggle" type="button" data-theme-toggle data-theme-mode="auto" title="Thème automatique">
@@ -66,15 +77,15 @@
         </div>
       </div>
       <ul class="hero-stats" aria-label="Contenu disponible">
-        <li><strong>11</strong><span>parcours</span></li>
-        <li><strong>97</strong><span>chapitres</span></li>
-        <li><strong>970</strong><span>QCM locaux</span></li>
+        <li><strong>16</strong><span>parcours</span></li>
+        <li><strong>130</strong><span>chapitres</span></li>
+        <li><strong>1 300</strong><span>QCM locaux</span></li>
       </ul>
     </section>
 
-    <aside class="prototype-note" role="note" aria-label="Statut du prototype">
+    <aside class="prototype-note" role="note" aria-label="Statut de la version">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 2.8 20h18.4L12 3Z" fill="none" stroke="currentColor" stroke-width="2"></path><path d="M12 9v5m0 3v.1" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path></svg>
-      <p><strong>Prototype technique.</strong> Contenu pédagogique validé par le pilote le 1er janvier 2027 (quinze lots de corrections, banques SES Seconde et Terminale STMG, signalements des lignes 162, 213 et 244 en l'état). Toute révision ultérieure fera l'objet d'une nouvelle validation.</p>
+      <p><strong>Version définitive.</strong> L'ensemble des cours est intégré : 16 parcours, 130 chapitres, 1 300 QCM corrigés, schémas de synthèse et vidéos validées. Toute révision ultérieure fera l'objet d'une nouvelle validation pédagogique.</p>
     </aside>
 
     <section class="search-panel" id="recherche" aria-labelledby="search-title">
@@ -85,7 +96,7 @@
         </div>
         <p>Aucune requête réseau, la recherche porte sur les questions, les options et les règles.</p>
       </div>
-      <label class="search-label" for="search-input">Rechercher dans les 970 QCM</label>
+      <label class="search-label" for="search-input">Rechercher dans les 1 300 QCM</label>
       <div class="search-control">
         <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2"></circle><path d="m16 16 4.5 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path></svg>
         <input id="search-input" type="search" placeholder="Par exemple : PESTEL, contingences, communication" autocomplete="off" spellcheck="false">
@@ -105,19 +116,23 @@
       <div class="course-grid" id="course-list"></div>
       <noscript><p class="noscript-note">Activez JavaScript pour afficher les chapitres et utiliser les QCM locaux. Les fiches de révision ci-dessous restent consultables sans script.</p></noscript>
       <nav class="static-pages" aria-label="Fiches de révision statiques">
-        <p class="eyebrow eyebrow-dark">Fiches imprimables</p>
         <ul>
-          <li><a href="bts-cejm.html">BTS CEJM, 12 chapitres et 120 QCM</a></li>
-          <li><a href="bts-ndrc.html">BTS NDRC, 8 chapitres et 80 QCM</a></li>
-          <li><a href="bts-sam.html">BTS SAM, 5 chapitres et 50 QCM</a></li>
-          <li><a href="1stmg-droit.html">1re STMG Droit, 9 chapitres et 90 QCM</a></li>
-          <li><a href="1stmg-eco.html">1re STMG Éco, 9 chapitres et 90 QCM</a></li>
-          <li><a href="1stmg-mgmt.html">1re STMG Management, 8 chapitres et 80 QCM</a></li>
-          <li><a href="sup-strategie.html">Stratégie-Sourcing (supérieur), 8 chapitres et 80 QCM</a></li>
-          <li><a href="sup-luxe.html">Univers du Luxe (supérieur), 10 chapitres et 100 QCM</a></li>
-          <li><a href="ses-seconde.html">SES Seconde, 6 chapitres et 60 QCM</a></li>
-          <li><a href="tstmg-droit.html">Terminale STMG Droit, 10 chapitres et 100 QCM</a></li>
-          <li><a href="tstmg-eco.html">Terminale STMG Éco, 12 chapitres et 120 QCM</a></li>
+          <li><a href="bts-cejm.html">BTS CEJM (12 ch., 120 QCM)</a></li>
+          <li><a href="bts-ndrc.html">BTS NDRC (8 ch., 80 QCM)</a></li>
+          <li><a href="bts-sam.html">BTS SAM (5 ch., 50 QCM)</a></li>
+          <li><a href="1stmg-droit.html">1re STMG Droit (9 ch., 90 QCM)</a></li>
+          <li><a href="1stmg-eco.html">1re STMG Éco (9 ch., 90 QCM)</a></li>
+          <li><a href="1stmg-mgmt.html">1re STMG Mgmt (8 ch., 80 QCM)</a></li>
+          <li><a href="sup-strategie.html">Stratégie-Sourcing (8 ch., 80 QCM)</a></li>
+          <li><a href="sup-luxe.html">Univers du Luxe (10 ch., 100 QCM)</a></li>
+          <li><a href="ses-seconde.html">SES Seconde (6 ch., 60 QCM)</a></li>
+          <li><a href="tstmg-droit.html">Tle STMG Droit (10 ch., 100 QCM)</a></li>
+          <li><a href="tstmg-eco.html">Tle STMG Éco (12 ch., 120 QCM)</a></li>
+          <li><a href="tstmg-msgn.html">Tle STMG MSGN (10 ch., 100 QCM)</a></li>
+          <li><a href="bts-ndrc-nego.html">BTS NDRC E4 (6 ch., 60 QCM)</a></li>
+          <li><a href="bts-ndrc-wp.html">BTS NDRC E5B (4 ch., 40 QCM)</a></li>
+          <li><a href="bts-sp3s.html">BTS SP3S (5 ch., 50 QCM)</a></li>
+          <li><a href="sup-paid-media.html">Master Paid Media (8 ch., 80 QCM)</a></li>
         </ul>
       </nav>
     </section>
@@ -134,8 +149,8 @@
 
   <footer class="site-footer">
     <div class="page-shell footer-inner">
-      <p>Cahiers Simonnot, prototype du nouveau portail pédagogique.</p>
-      <p><a href="mentions-legales.html">Mentions légales et données personnelles</a></p>
+      <p>Cahiers Simonnot · Portail pédagogique.</p>
+      <p><a href="mentions-legales.html">Mentions légales &amp; Confidentialité</a> · <a href="accessibilite.html">Accessibilité</a> · <a href="plan-du-site.html">Plan du site</a></p>
       <p>Polices système, contenus locaux, aucune requête tierce.</p>
     </div>
   </footer>
@@ -146,6 +161,7 @@
         <p class="dialog-kicker" id="reader-course"></p>
         <h2 id="reader-title"></h2>
       </div>
+      <button class="button button-quiet" id="qr-open" type="button">QR de séance</button>
       <button class="icon-button" id="reader-close" type="button" aria-label="Fermer le lecteur">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path></svg>
       </button>
@@ -171,6 +187,23 @@
       <button class="button button-danger" id="progress-clear" type="button">Effacer mes traces locales</button>
     </div>
     <p class="progress-help" id="progress-help" aria-live="polite">Le fichier exporté contient uniquement les scores et leur date d’export.</p>
+  </dialog>
+
+  <dialog class="reader-dialog" id="qr-dialog" aria-labelledby="qr-title">
+    <div class="dialog-topbar">
+      <div>
+        <p class="dialog-kicker">Mode classe</p>
+        <h2 id="qr-title">QR code de séance</h2>
+      </div>
+      <button class="icon-button" id="qr-close" type="button" aria-label="Fermer la fenêtre QR">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path></svg>
+      </button>
+    </div>
+    <div class="qr-body">
+      <div id="qr-code" class="qr-code"></div>
+      <p class="qr-address" id="qr-address"></p>
+      <p class="media-info">Synchronisation locale : le code transite uniquement par le fragment d’URL (#sync=...), jamais dans les journaux du serveur.</p>
+    </div>
   </dialog>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>

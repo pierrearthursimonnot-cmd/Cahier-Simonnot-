@@ -70,12 +70,12 @@ test("Le kit Wix est à jour avec ses sources", () => {
   assert.equal(result.status, 0, result.stderr);
 });
 
-test("Le plan SEO couvre les douze pages et respecte les longueurs", () => {
+test("Le plan SEO couvre les treize pages et respecte les longueurs", () => {
   const seo = table("seo.csv");
-  assert.equal(seo.length, 12);
+  assert.equal(seo.length, 13);
   assert.deepEqual(
     seo.map((row) => row.fichier).sort(),
-    ["1stmg-droit.html", "1stmg-eco.html", "1stmg-mgmt.html", "bts-cejm.html", "bts-ndrc.html", "bts-sam.html", "index.html", "mentions-legales.html", "offline.html", "sup-luxe.html", "sup-strategie.html", "tableau-de-bord.html"]
+    ["1stmg-droit.html", "1stmg-eco.html", "1stmg-mgmt.html", "bts-cejm.html", "bts-ndrc.html", "bts-sam.html", "cours.html", "index.html", "mentions-legales.html", "offline.html", "sup-luxe.html", "sup-strategie.html", "tableau-de-bord.html"]
   );
   for (const row of seo) {
     assert.equal(Number(row.longueur_titre), row.titre.length, `Longueur de titre incohérente : ${row.fichier}`);

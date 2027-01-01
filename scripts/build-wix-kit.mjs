@@ -9,6 +9,7 @@ const kit = path.join(root, "docs/wix");
 
 const PAGES = [
   "index.html",
+  "cours.html",
   "bts-cejm.html",
   "bts-ndrc.html",
   "bts-sam.html",

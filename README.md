@@ -18,6 +18,8 @@ Dépôt public contenant les fichiers du portail pédagogique validés technique
 - `plan-du-site.html`, `glossaire.html`, `methodologie.html` : pôles transversaux obligatoires du référentiel — arborescence indexable, glossaire unifié filtrable par matière (`assets/glossaire.js`) et portail méthodologique des 7 fiches d'épreuves (M1 à M7).
 - `sitemap.xml` : plan de site racine (accueil, 11 parcours, pages éditoriales transversales), référencé par `robots.txt` via la directive `Sitemap:`.
 - `scripts/audit-anonymity.mjs` : gatekeeper n°02 du référentiel, bloque la publication en cas de fuite d'identité (courriel personnel, téléphone FR, SIREN/SIRET, plus la liste d'exclusion locale non versionnée `scripts/anonymity-denylist.local.json`).
+- `assets/schemas/<parcours>/<chapitre>.svg` : les 97 schémas vectoriels de synthèse du Lot 1, générés par `scripts/build-chapter-schemas.mjs` (mode `--check` en CI). Chaque schéma est une création originale déterministe, accessible (`<title>`/`<desc>`), conforme à la charte (filets 1,5 px, Bleu Nuit / Gris Acier / Laiton Brossé), embarquée dans les fiches statiques et repliable dans le lecteur interactif. Hors précache : mis en cache à l'usage.
+- `tests/schemas-tests.mjs` : 6 tests de couverture (97/97), d'accessibilité, de conformité charte, de non-précache et d'embarquement dans les fiches et le lecteur.
 - `scripts/audit-css.mjs` : détection et purge des règles CSS mortes, avec constat sur la feuille courante.
 - `tableau-de-bord.html` : suivi de progression local, en `noindex`, avec panier de rattrapage et code de progression.
 - `assets/student-passport.js` : code de progression base64url signé par CRC16, fusion des scores, export et import `.cahier`.

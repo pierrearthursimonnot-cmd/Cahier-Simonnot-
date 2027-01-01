@@ -51,6 +51,10 @@ function buildPage(core, course, chapters, titles) {
     return `      <section class="course-chapter" id="${chapterId}" aria-labelledby="${chapterId}-title">
         <h2 id="${chapterId}-title">${chapterHeading(course.id, chapterId, titles)}</h2>
         <p class="chapter-meta">${chapters[chapterId].length} questions, correction disponible dans le QCM interactif.</p>
+        <figure class="chapter-schema">
+          <img src="assets/schemas/${escape(course.id)}/${escape(chapterId)}.svg" alt="Schéma de synthèse du chapitre : ${escape(chapterHeading(course.id, chapterId, titles))}" width="800" height="540" loading="lazy">
+          <figcaption>Schéma de synthèse original du chapitre, lisible à l'impression.</figcaption>
+        </figure>
         <ol class="chapter-questions">
 ${questions}
         </ol>

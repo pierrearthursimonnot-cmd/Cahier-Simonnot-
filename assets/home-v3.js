@@ -205,7 +205,12 @@ window.addEventListener("DOMContentLoaded", () => {
       ? `<p class="answer-feedback ${selected === question.answer ? "correct" : "incorrect"}">${selected === question.answer ? "Bonne réponse." : `Réponse incorrecte. La bonne réponse est ${String.fromCharCode(65 + question.answer)}.`}</p>
          <div class="rule-box"><strong>Règle pédagogique</strong><p>${escapeHtml(question.rule)}</p></div>`
       : "";
+    const schemaUrl = `assets/schemas/${escapeHtml(state.courseId)}/${escapeHtml(state.chapterId)}.svg`;
     elements.readerContent.innerHTML = `<div class="reader-progress"><span class="question-count">Question ${state.index + 1} / ${state.questions.length}</span><progress max="${state.questions.length}" value="${state.index + 1}" aria-label="Progression dans le chapitre"></progress></div>
+      <details class="schema-block">
+        <summary>Schéma de synthèse du chapitre</summary>
+        <img src="${schemaUrl}" alt="Carte mentale de synthèse du chapitre ${escapeHtml(chapterNumber(state.chapterId))}" width="800" height="540" loading="lazy">
+      </details>
       <h3 class="reader-question" tabindex="-1">${escapeHtml(question.q)}</h3>
       <form id="answer-form">
         <fieldset class="options-list"${answered ? " disabled" : ""}><legend class="sr-only">Choisissez une réponse</legend>${options}</fieldset>

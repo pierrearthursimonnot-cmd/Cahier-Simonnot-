@@ -32,6 +32,8 @@ Le pilote a validé, le 1er janvier 2027, le contenu pédagogique du portail dan
 
 Conformément à la règle d'étape A du Document Maître, toute révision ultérieure du contenu fera l'objet d'une nouvelle validation consignée ici. Cette validation ne vaut pas autorisation de publication Wix, qui reste soumise à la recette appareil et à l'accord distinct du pilote.
 
+Le build de publication a été vérifié le même jour avec le domaine retenu (`node scripts/build-seo.mjs --base-url https://www.cahiers-simonnot.fr --output build`) : sitemap de 12 URL (accueil et onze parcours) et balises `canonical` sur toutes les pages. Les artefacts restent hors versionnement et hors mise en ligne tant que la recette appareil et l'accord de publication ne sont pas consignés.
+
 ## Prototype du nouveau site web
 
 - Socle local créé avec `index.html`, `assets/styles.css`, `assets/site-core.js` et `assets/home-v3.js`, sans modifier `assets/quiz-bts.js` lors de cette étape. Après le quinzième lot de corrections, la banque courante de 250 QCM porte le SHA-256 `4dc29f736242d7fb9b59601935cdec3d39d463c862a6c65eb187bcb70cd8e261`.

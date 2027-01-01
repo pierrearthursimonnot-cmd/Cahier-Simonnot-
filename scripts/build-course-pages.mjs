@@ -97,6 +97,7 @@ ${questions}
         <a href="index.html#parcours">Parcours</a>
         <a href="index.html#recherche">Recherche</a>
         <a href="index.html#confidentialite">Confidentialité</a>
+        <a href="cv.html">CV</a>
       </nav>
     </div>
   </header>

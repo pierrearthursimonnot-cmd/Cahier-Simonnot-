@@ -82,7 +82,7 @@ test("Le plan SEO couvre les sept pages et respecte les longueurs", () => {
     assert.equal(Number(row.longueur_description), row.description.length);
     assert.ok(row.titre.length <= 65, `Titre trop long : ${row.fichier}`);
     assert.ok(row.description.length <= 160, `Description trop longue : ${row.fichier}`);
-    assert.ok(row.canonical.startsWith("https://"), `Canonical non absolu : ${row.fichier}`);
+    assert.ok(row.canonical.startsWith("https://www.cahiers-simonnot.fr/"), `Canonical hors domaine retenu : ${row.fichier}`);
     assert.ok(!row.canonical.includes("og:url"));
   }
   for (const fiche of seo.filter((row) => row.fichier.startsWith("bts-"))) {
@@ -235,7 +235,7 @@ test("Le brief de lecture seule interdit toute écriture", () => {
 
 test("Le paquet de collage reprend les textes des pages du dépôt", () => {
   const paquet = read("docs/wix/paquet-collage-manuel.md");
-  for (const extrait of ["Réviser avec des repères clairs.", "La progression reste sur votre appareil", "Trouver une notion", "Choisir un chapitre", "Vous êtes hors ligne", "[À compléter : nom de l'éditeur]", "Mon tableau de bord", "Chapitre NN"]) {
+  for (const extrait of ["Réviser avec des repères clairs.", "La progression reste sur votre appareil", "Trouver une notion", "Choisir un chapitre", "Vous êtes hors ligne", "Pierre-Arthur SIMONNOT", "Mon tableau de bord", "Chapitre NN"]) {
     assert.ok(paquet.includes(extrait), `Texte absent du paquet : ${extrait}`);
   }
   assert.ok(paquet.includes("Aucune phrase n'est inventée"));

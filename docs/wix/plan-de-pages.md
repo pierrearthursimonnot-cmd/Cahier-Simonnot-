@@ -49,7 +49,7 @@ Cette page doit rester en `noindex, follow` : `seo.csv` porte la valeur.
 
 Sept sections, dans cet ordre, chacune avec son `h2` : éditeur, hébergement, objet du site, données personnelles, cookies et stockage local, propriété intellectuelle, accessibilité et contact.
 
-**Les champs d'identité restent entre crochets** : aucune raison sociale, adresse ou numéro n'a été inventé. À compléter par le pilote avant publication.
+**Éditeur et hébergeur renseignés le 1er janvier 2027 (X05)** ; l'adresse de contact de l'éditeur et le contact de l'hébergeur restent entre crochets : aucune adresse ou numéro n'a été inventé. À compléter par le pilote avant publication.
 
 ## `offline.html` — page de repli
 

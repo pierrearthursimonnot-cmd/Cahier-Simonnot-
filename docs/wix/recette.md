@@ -43,7 +43,8 @@ Checklist d'acceptation, à cocher en prévisualisation avant toute publication.
 
 ## Avant publication
 
-- [ ] Domaine définitif arrêté, `canonical` et `og:url` renseignés depuis `seo.csv`.
+- [ ] Domaine définitif arrêté — retenu le 1er janvier 2027 : `https://www.cahiers-simonnot.fr/` (déjà connecté au site Wix, endpoint `/_api/mcp`) ; `canonical` et `og:url` renseignés depuis `seo.csv`.
+- [ ] Build SEO de publication lancé avec le domaine retenu : `node scripts/build-seo.mjs --base-url https://www.cahiers-simonnot.fr --output build` (le drapeau reste obligatoire ; le domaine est dans `docs/wix/seo.csv` et `scripts/build-wix-kit.mjs`).
 - [ ] Accord explicite du pilote consigné, avec la date.
 - [ ] Sauvegarde des contenus existants réalisée.
 - [ ] `sitemap.xml` soumis, `robots.txt` vérifié.

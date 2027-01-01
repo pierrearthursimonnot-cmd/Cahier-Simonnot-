@@ -88,7 +88,7 @@ function seoRows() {
       page.robots,
       page.ogType,
       page.ogLocale,
-      "https://<domaine>/" + (page.chemin === "/" ? "" : page.chemin.slice(1))
+      "https://www.cahiers-simonnot.fr/" + (page.chemin === "/" ? "" : page.chemin.slice(1))
     ]);
   }
   return rows;

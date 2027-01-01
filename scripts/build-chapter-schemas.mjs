@@ -21,7 +21,12 @@ const BANK_FILES = [
   "assets/quiz-1stmg.js",
   "assets/quiz-sup.js",
   "assets/quiz-tstmg.js",
-  "assets/quiz-ses.js"
+  "assets/quiz-ses.js",
+  "assets/quiz-lot2-msgn.js",
+  "assets/quiz-lot2-nego.js",
+  "assets/quiz-lot2-wp.js",
+  "assets/quiz-lot2-sp3s.js",
+  "assets/quiz-lot2-paid.js"
 ];
 
 const BLEU_NUIT = "#0B1E3F";

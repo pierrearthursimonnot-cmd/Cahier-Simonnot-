@@ -9,14 +9,14 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 function loadSources() {
   const sandbox = { window: {} };
   vm.createContext(sandbox);
-  for (const file of ["assets/quiz-bts.js", "assets/quiz-1stmg.js", "assets/quiz-sup.js", "assets/quiz-ses.js", "assets/quiz-tstmg.js", "assets/site-core.js", "assets/chapter-titles.js"]) {
+  for (const file of ["assets/quiz-bts.js", "assets/quiz-1stmg.js", "assets/quiz-sup.js", "assets/quiz-ses.js", "assets/quiz-tstmg.js", "assets/quiz-lot2-msgn.js", "assets/quiz-lot2-nego.js", "assets/quiz-lot2-wp.js", "assets/quiz-lot2-sp3s.js", "assets/quiz-lot2-paid.js", "assets/site-core.js", "assets/chapter-titles.js"]) {
     vm.runInContext(fs.readFileSync(path.join(root, file), "utf8"), sandbox, { filename: file });
   }
   return { bank: sandbox.window.QUIZ_BANK, core: sandbox.window.CahiersCore, titles: sandbox.window.CahiersChapterTitles || {} };
 }
 
 function educationalLevel(courseId) {
-  if (["ses-seconde", "tstmg-droit", "tstmg-eco"].includes(courseId) || courseId.startsWith("1stmg")) return "Lycée";
+  if (["ses-seconde", "tstmg-droit", "tstmg-eco", "tstmg-msgn"].includes(courseId) || courseId.startsWith("1stmg")) return "Lycée";
   if (courseId.startsWith("sup-")) return "Enseignement supérieur";
   return "BTS";
 }

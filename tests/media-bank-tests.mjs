@@ -23,6 +23,11 @@ const BANK_FILES = [
   "assets/quiz-sup.js",
   "assets/quiz-ses.js",
   "assets/quiz-tstmg.js",
+  "assets/quiz-lot2-msgn.js",
+  "assets/quiz-lot2-nego.js",
+  "assets/quiz-lot2-wp.js",
+  "assets/quiz-lot2-sp3s.js",
+  "assets/quiz-lot2-paid.js"
 ];
 
 test("Le registre média couvre exactement les chapitres des banques", () => {
@@ -33,7 +38,7 @@ test("Le registre média couvre exactement les chapitres des banques", () => {
     expected[courseId] = Object.keys(chapters).sort();
     total += expected[courseId].length;
   }
-  assert.equal(total, 97);
+  assert.equal(total, 130);
   assert.deepEqual(Object.keys(MEDIA_BANK).sort(), Object.keys(expected).sort());
   for (const [courseId, chapters] of Object.entries(expected)) {
     assert.ok(MEDIA_BANK[courseId], `Parcours absent du registre : ${courseId}`);

@@ -15,13 +15,18 @@ vm.runInContext(read("assets/quiz-1stmg.js"), sandbox, { filename: "quiz-1stmg.j
 vm.runInContext(read("assets/quiz-sup.js"), sandbox, { filename: "quiz-sup.js" });
 vm.runInContext(read("assets/quiz-ses.js"), sandbox, { filename: "quiz-ses.js" });
 vm.runInContext(read("assets/quiz-tstmg.js"), sandbox, { filename: "quiz-tstmg.js" });
+vm.runInContext(read("assets/quiz-lot2-msgn.js"), sandbox, { filename: "quiz-lot2-msgn.js" });
+vm.runInContext(read("assets/quiz-lot2-nego.js"), sandbox, { filename: "quiz-lot2-nego.js" });
+vm.runInContext(read("assets/quiz-lot2-wp.js"), sandbox, { filename: "quiz-lot2-wp.js" });
+vm.runInContext(read("assets/quiz-lot2-sp3s.js"), sandbox, { filename: "quiz-lot2-sp3s.js" });
+vm.runInContext(read("assets/quiz-lot2-paid.js"), sandbox, { filename: "quiz-lot2-paid.js" });
 vm.runInContext(read("assets/site-core.js"), sandbox, { filename: "site-core.js" });
 const bank = sandbox.window.QUIZ_BANK;
 const core = sandbox.window.CahiersCore;
 const plain = (value) => JSON.parse(JSON.stringify(value));
 
-test("La banque contient 11 parcours, 97 chapitres et 970 QCM valides", () => {
-  assert.deepEqual(plain(core.countBank(bank)), { courses: 11, chapters: 97, questions: 970 });
+test("La banque contient 16 parcours, 130 chapitres et 1 300 QCM valides", () => {
+  assert.deepEqual(plain(core.countBank(bank)), { courses: 16, chapters: 130, questions: 1300 });
   for (const course of core.courses) {
     const chapters = bank[course.id];
     for (const [chapterId, questions] of Object.entries(chapters)) {
@@ -160,9 +165,9 @@ test("Le moteur couvre recherche, lecture, export, import et effacement local", 
 
 test("Le socle reste léger hors banque de QCM", () => {
   const ceilings = {
-    "index.html": 11000,
+    "index.html": 12000, // plafond relev avec le catalogue (16 parcours, liens statiques sans JS)
     "assets/styles.css": 27500,
-    "assets/site-core.js": 10500,
+    "assets/site-core.js": 12000, // plafond relev avec le catalogue (16 parcours)
     "assets/home-v3.js": 20000
   };
   let bytes = 0;
@@ -171,7 +176,7 @@ test("Le socle reste léger hors banque de QCM", () => {
     assert.ok(size < ceiling, `${file} dépasse son plafond: ${size} octets`);
     bytes += size;
   }
-  assert.ok(bytes < 68000, `Socle trop lourd: ${bytes} octets`);
+  assert.ok(bytes < 72000, `Socle trop lourd: ${bytes} octets`); // plafond relev avec le catalogue (16 parcours)
   return { bytes };
 });
 
@@ -213,7 +218,7 @@ test("Les fiches statiques sont liées depuis l’accueil avec les bons volumes"
     const questionCount = Object.values(chapters).reduce((total, questions) => total + questions.length, 0);
     const link = index.match(new RegExp(`href="${course.id}\\.html">([^<]+)<`));
     assert.ok(link, `Lien absent vers ${course.id}.html`);
-    assert.ok(link[1].includes(`${chapterCount} chapitres`), `Chapitres désynchronisés: ${link[1]}`);
+    assert.ok(link[1].includes(`${chapterCount} ch.`), `Chapitres désynchronisés: ${link[1]}`);
     assert.ok(link[1].includes(`${questionCount} QCM`), `QCM désynchronisés: ${link[1]}`);
   }
 });

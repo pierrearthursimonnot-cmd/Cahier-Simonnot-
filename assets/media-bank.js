@@ -128,5 +128,48 @@ window.MEDIA_BANK =
     ch08: { youtubeId: "", videoUrl: "", audioUrl: "", audioDuration: "" },
     ch09: { youtubeId: "", videoUrl: "", audioUrl: "", audioDuration: "" },
     ch10: { youtubeId: "", videoUrl: "", audioUrl: "", audioDuration: "" }
+  },
+  "tstmg-msgn": {
+    ch01: { youtubeId: "", videoUrl: "", audioUrl: "", audioDuration: "", title: "Organisations et business models" },
+    ch02: { youtubeId: "", videoUrl: "", audioUrl: "", audioDuration: "", title: "La création de valeur (valeur ajoutée, valeur perçue, valeur financière)" },
+    ch03: { youtubeId: "", videoUrl: "", audioUrl: "", audioDuration: "", title: "Coûts, marges et seuil de rentabilité" },
+    ch04: { youtubeId: "", videoUrl: "", audioUrl: "", audioDuration: "", title: "Bilan fonctionnel, BFR et financement" },
+    ch05: { youtubeId: "", videoUrl: "", audioUrl: "", audioDuration: "", title: "GRH, motivation et QVCT" },
+    ch06: { youtubeId: "", videoUrl: "", audioUrl: "", audioDuration: "", title: "Transformation numérique, PGI/Cloud et intelligence artificielle" },
+    ch07: { youtubeId: "", videoUrl: "", audioUrl: "", audioDuration: "", title: "Personnalisation de l'offre et marketing expérientiel" },
+    ch08: { youtubeId: "", videoUrl: "", audioUrl: "", audioDuration: "", title: "Politique de prix et distribution omnicanale" },
+    ch09: { youtubeId: "", videoUrl: "", audioUrl: "", audioDuration: "", title: "Communication commerciale et éthique" },
+    ch10: { youtubeId: "", videoUrl: "", audioUrl: "", audioDuration: "", title: "Performance globale, RSE et préparation au Grand Oral" }
+  },
+  "bts-ndrc-nego": {
+    ch01: { youtubeId: "", videoUrl: "", audioUrl: "", audioDuration: "", title: "Ciblage, profilage et qualification (BANT, CRM)" },
+    ch02: { youtubeId: "", videoUrl: "", audioUrl: "", audioDuration: "", title: "Préparation de la négociation (objectifs, marges de manœuvre, BATNA, OAV)" },
+    ch03: { youtubeId: "", videoUrl: "", audioUrl: "", audioDuration: "", title: "Prise de contact, écoute active et découverte du besoin (SPIN)" },
+    ch04: { youtubeId: "", videoUrl: "", audioUrl: "", audioDuration: "", title: "Argumentaire structuré (CAP/SONCASE) et traitement des objections (ADERA/CRAC)" },
+    ch05: { youtubeId: "", videoUrl: "", audioUrl: "", audioDuration: "", title: "Défense du prix par le ROI, concessions et verrouillage (closing)" },
+    ch06: { youtubeId: "", videoUrl: "", audioUrl: "", audioDuration: "", title: "Suivi post-vente, up-selling/cross-selling, réclamations et LTV" }
+  },
+  "bts-ndrc-wp": {
+    ch01: { youtubeId: "", videoUrl: "", audioUrl: "", audioDuration: "", title: "Architecture CMS WordPress, réglages back-office, rôles et arborescence orientée UX" },
+    ch02: { youtubeId: "", videoUrl: "", audioUrl: "", audioDuration: "", title: "Édition Gutenberg, structuration sémantique et optimisation SEO on-page" },
+    ch03: { youtubeId: "", videoUrl: "", audioUrl: "", audioDuration: "", title: "Génération de prospects (formulaires, CTA), modération et conformité légale (LCEN/RGPD)" },
+    ch04: { youtubeId: "", videoUrl: "", audioUrl: "", audioDuration: "", title: "Déploiement marchand WooCommerce et simulation d'épreuve E5B" }
+  },
+  "bts-sp3s": {
+    ch01: { youtubeId: "", videoUrl: "", audioUrl: "", audioDuration: "", title: "Premier accueil, écoute active et distinction demande explicite / besoin réel" },
+    ch02: { youtubeId: "", videoUrl: "", audioUrl: "", audioDuration: "", title: "Co-construction du diagnostic partagé, autonomie et devis transparent (loi 2002-2)" },
+    ch03: { youtubeId: "", videoUrl: "", audioUrl: "", audioDuration: "", title: "Logistique administrative, dossier usager informatisé et secret professionnel/RGPD santé" },
+    ch04: { youtubeId: "", videoUrl: "", audioUrl: "", audioDuration: "", title: "Coordination pluridisciplinaire, animation d'équipe et prévention des ruptures de parcours" },
+    ch05: { youtubeId: "", videoUrl: "", audioUrl: "", audioDuration: "", title: "Inclusion numérique (FALC, illectronisme), gestion des réclamations et veille médico-sociale" }
+  },
+  "sup-paid-media": {
+    ch01: { youtubeId: "", videoUrl: "", audioUrl: "", audioDuration: "", title: "Du besoin business à l'objectif SMART et au plan média" },
+    ch02: { youtubeId: "", videoUrl: "", audioUrl: "", audioDuration: "", title: "Protocole de lancement et contrôle technique initial (tracking, pixels, UTM, 24-72 h)" },
+    ch03: { youtubeId: "", videoUrl: "", audioUrl: "", audioDuration: "", title: "Maîtrise des KPI d'acquisition (CPM, CTR, CPC, CPL, CPA, ROAS, MER, LTV)" },
+    ch04: { youtubeId: "", videoUrl: "", audioUrl: "", audioDuration: "", title: "Pile d'outils d'analytics, attribution et tableaux de bord (Looker Studio)" },
+    ch05: { youtubeId: "", videoUrl: "", audioUrl: "", audioDuration: "", title: "Optimisation continue (A/B testing créatifs, audiences, enchères, fatigue publicitaire)" },
+    ch06: { youtubeId: "", videoUrl: "", audioUrl: "", audioDuration: "", title: "Ingénierie complète d'une campagne Meta Ads (Facebook/Instagram)" },
+    ch07: { youtubeId: "", videoUrl: "", audioUrl: "", audioDuration: "", title: "Ingénierie complète d'une campagne Google Ads (Search et Performance Max)" },
+    ch08: { youtubeId: "", videoUrl: "", audioUrl: "", audioDuration: "", title: "Campagnes TikTok Ads, conformité vie privée (Consent Mode) et étude de cas budgétaire" }
   }
 };

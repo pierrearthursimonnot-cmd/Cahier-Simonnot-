@@ -42,7 +42,7 @@ Ordre imposé, une étape validée avant la suivante :
 3. **Chapitres** : 69 lignes, libellés `Chapitre NN`, complétés de l'intitulé sourcé quand il existe (X07 : `assets/chapter-titles.js`, traçabilité dans `docs/wix/titres-chapitres.md`).
 4. **Questions** : 690 lignes, par lots de 100, énoncés et règles repris mot pour mot des banques `assets/quiz-bts.js`, `assets/quiz-1stmg.js` et `assets/quiz-sup.js`. Toujours retourner les identifiants créés.
    Données d'import versionnées : `chapitres.csv` (69 lignes) et `questions.csv` (690 lignes, mot pour mot des banques), à reprendre telles quelles ou à relire depuis la banque.
-5. **Relecture de contrôle** : compter les éléments par collection et comparer à `volumes.csv` (11 / 97 / 970). Un écart arrête la suite.
+5. **Relecture de contrôle** : compter les éléments par collection et comparer à `volumes.csv` (16 / 130 / 1 300). Un écart arrête la suite.
 
 Interdits fermes à cette étape :
 

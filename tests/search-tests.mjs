@@ -11,7 +11,7 @@ const read = (relativePath) => fs.readFileSync(path.join(root, relativePath), "u
 function modules() {
   const sandbox = { window: {} };
   vm.createContext(sandbox);
-  for (const file of ["assets/quiz-bts.js", "assets/quiz-1stmg.js", "assets/quiz-sup.js", "assets/quiz-ses.js", "assets/quiz-tstmg.js", "assets/site-core.js", "assets/search-index.js"]) {
+  for (const file of ["assets/quiz-bts.js", "assets/quiz-1stmg.js", "assets/quiz-sup.js", "assets/quiz-ses.js", "assets/quiz-tstmg.js", "assets/quiz-lot2-msgn.js", "assets/quiz-lot2-nego.js", "assets/quiz-lot2-wp.js", "assets/quiz-lot2-sp3s.js", "assets/quiz-lot2-paid.js", "assets/site-core.js", "assets/search-index.js"]) {
     vm.runInContext(read(file), sandbox, { filename: path.basename(file) });
   }
   return { core: sandbox.window.CahiersCore, search: sandbox.window.CahiersSearch, bank: sandbox.window.QUIZ_BANK };
@@ -65,11 +65,11 @@ function panel() {
   return { core, search, bank, mounted, input, status, results, opened };
 }
 
-test("L'index reprend les 97 chapitres et les 970 questions de la banque", () => {
+test("L'index reprend les 130 chapitres et les 1 300 questions de la banque", () => {
   const { search, core, bank } = modules();
   const index = search.buildIndex(bank, core);
-  assert.equal(index.chapters.length, 97);
-  assert.equal(index.questions.length, 970);
+  assert.equal(index.chapters.length, 130);
+  assert.equal(index.questions.length, 1300);
   assert.equal(index.chapters.filter((chapter) => chapter.courseId === "bts-cejm").length, 12);
   assert.equal(index.chapters.filter((chapter) => chapter.courseId === "bts-ndrc").length, 8);
   assert.equal(index.chapters.filter((chapter) => chapter.courseId === "bts-sam").length, 5);

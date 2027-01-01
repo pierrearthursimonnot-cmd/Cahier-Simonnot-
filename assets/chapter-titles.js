@@ -74,3 +74,51 @@ window.CahiersChapterTitles["tstmg-eco"] = {
   ch11: "Les sources d'une croissance économique soutenable",
   ch12: "La réduction de la pauvreté et le rôle de l'éducation"
 };
+
+window.CahiersChapterTitles["tstmg-msgn"] = {
+  ch01: "Organisations et business models",
+  ch02: "La création de valeur (valeur ajoutée, valeur perçue, valeur financière)",
+  ch03: "Coûts, marges et seuil de rentabilité",
+  ch04: "Bilan fonctionnel, BFR et financement",
+  ch05: "GRH, motivation et QVCT",
+  ch06: "Transformation numérique, PGI/Cloud et intelligence artificielle",
+  ch07: "Personnalisation de l'offre et marketing expérientiel",
+  ch08: "Politique de prix et distribution omnicanale",
+  ch09: "Communication commerciale et éthique",
+  ch10: "Performance globale, RSE et préparation au Grand Oral"
+};
+
+window.CahiersChapterTitles["bts-ndrc-nego"] = {
+  ch01: "Ciblage, profilage et qualification (BANT, CRM)",
+  ch02: "Préparation de la négociation (objectifs, marges de manœuvre, BATNA, OAV)",
+  ch03: "Prise de contact, écoute active et découverte du besoin (SPIN)",
+  ch04: "Argumentaire structuré (CAP/SONCASE) et traitement des objections (ADERA/CRAC)",
+  ch05: "Défense du prix par le ROI, concessions et verrouillage (closing)",
+  ch06: "Suivi post-vente, up-selling/cross-selling, réclamations et LTV"
+};
+
+window.CahiersChapterTitles["bts-ndrc-wp"] = {
+  ch01: "Architecture CMS WordPress, réglages back-office, rôles et arborescence orientée UX",
+  ch02: "Édition Gutenberg, structuration sémantique et optimisation SEO on-page",
+  ch03: "Génération de prospects (formulaires, CTA), modération et conformité légale (LCEN/RGPD)",
+  ch04: "Déploiement marchand WooCommerce et simulation d'épreuve E5B"
+};
+
+window.CahiersChapterTitles["bts-sp3s"] = {
+  ch01: "Premier accueil, écoute active et distinction demande explicite / besoin réel",
+  ch02: "Co-construction du diagnostic partagé, autonomie et devis transparent (loi 2002-2)",
+  ch03: "Logistique administrative, dossier usager informatisé et secret professionnel/RGPD santé",
+  ch04: "Coordination pluridisciplinaire, animation d'équipe et prévention des ruptures de parcours",
+  ch05: "Inclusion numérique (FALC, illectronisme), gestion des réclamations et veille médico-sociale"
+};
+
+window.CahiersChapterTitles["sup-paid-media"] = {
+  ch01: "Du besoin business à l'objectif SMART et au plan média",
+  ch02: "Protocole de lancement et contrôle technique initial (tracking, pixels, UTM, 24-72 h)",
+  ch03: "Maîtrise des KPI d'acquisition (CPM, CTR, CPC, CPL, CPA, ROAS, MER, LTV)",
+  ch04: "Pile d'outils d'analytics, attribution et tableaux de bord (Looker Studio)",
+  ch05: "Optimisation continue (A/B testing créatifs, audiences, enchères, fatigue publicitaire)",
+  ch06: "Ingénierie complète d'une campagne Meta Ads (Facebook/Instagram)",
+  ch07: "Ingénierie complète d'une campagne Google Ads (Search et Performance Max)",
+  ch08: "Campagnes TikTok Ads, conformité vie privée (Consent Mode) et étude de cas budgétaire"
+};

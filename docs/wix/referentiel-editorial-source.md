@@ -80,3 +80,55 @@ Copie verbatim des douze intitulés de chapitres relevés dans les sous-dossiers
 - Chapitre 10 (ch10) — Une organisation mondiale pour gérer les différends
 - Chapitre 11 (ch11) — Les sources d'une croissance économique soutenable
 - Chapitre 12 (ch12) — La réduction de la pauvreté et le rôle de l'éducation
+
+## Note de cadrage du portail (Lot 2)
+
+Copie verbatim des intitulés de chapitres de la note de cadrage du portail (Google Drive, document `1ZizPVEJIBGFh0WT3N06bYnudu4sGLOMw_TZ6RSntBOs`, section 4.1), relevée en janvier 2027.
+
+## Tle-MSGN
+
+- Chapitre 1 (ch01) — Organisations et business models
+- Chapitre 2 (ch02) — La création de valeur (valeur ajoutée, valeur perçue, valeur financière)
+- Chapitre 3 (ch03) — Coûts, marges et seuil de rentabilité
+- Chapitre 4 (ch04) — Bilan fonctionnel, BFR et financement
+- Chapitre 5 (ch05) — GRH, motivation et QVCT
+- Chapitre 6 (ch06) — Transformation numérique, PGI/Cloud et intelligence artificielle
+- Chapitre 7 (ch07) — Personnalisation de l'offre et marketing expérientiel
+- Chapitre 8 (ch08) — Politique de prix et distribution omnicanale
+- Chapitre 9 (ch09) — Communication commerciale et éthique
+- Chapitre 10 (ch10) — Performance globale, RSE et préparation au Grand Oral
+
+## NDRC-E4
+
+- Chapitre 1 (ch01) — Ciblage, profilage et qualification (BANT, CRM)
+- Chapitre 2 (ch02) — Préparation de la négociation (objectifs, marges de manœuvre, BATNA, OAV)
+- Chapitre 3 (ch03) — Prise de contact, écoute active et découverte du besoin (SPIN)
+- Chapitre 4 (ch04) — Argumentaire structuré (CAP/SONCASE) et traitement des objections (ADERA/CRAC)
+- Chapitre 5 (ch05) — Défense du prix par le ROI, concessions et verrouillage (closing)
+- Chapitre 6 (ch06) — Suivi post-vente, up-selling/cross-selling, réclamations et LTV
+
+## NDRC-E5B
+
+- Chapitre 1 (ch01) — Architecture CMS WordPress, réglages back-office, rôles et arborescence orientée UX
+- Chapitre 2 (ch02) — Édition Gutenberg, structuration sémantique et optimisation SEO on-page
+- Chapitre 3 (ch03) — Génération de prospects (formulaires, CTA), modération et conformité légale (LCEN/RGPD)
+- Chapitre 4 (ch04) — Déploiement marchand WooCommerce et simulation d'épreuve E5B
+
+## SP3S
+
+- Chapitre 1 (ch01) — Premier accueil, écoute active et distinction demande explicite / besoin réel
+- Chapitre 2 (ch02) — Co-construction du diagnostic partagé, autonomie et devis transparent (loi 2002-2)
+- Chapitre 3 (ch03) — Logistique administrative, dossier usager informatisé et secret professionnel/RGPD santé
+- Chapitre 4 (ch04) — Coordination pluridisciplinaire, animation d'équipe et prévention des ruptures de parcours
+- Chapitre 5 (ch05) — Inclusion numérique (FALC, illectronisme), gestion des réclamations et veille médico-sociale
+
+## Sup-Paid-Media
+
+- Chapitre 1 (ch01) — Du besoin business à l'objectif SMART et au plan média
+- Chapitre 2 (ch02) — Protocole de lancement et contrôle technique initial (tracking, pixels, UTM, 24-72 h)
+- Chapitre 3 (ch03) — Maîtrise des KPI d'acquisition (CPM, CTR, CPC, CPL, CPA, ROAS, MER, LTV)
+- Chapitre 4 (ch04) — Pile d'outils d'analytics, attribution et tableaux de bord (Looker Studio)
+- Chapitre 5 (ch05) — Optimisation continue (A/B testing créatifs, audiences, enchères, fatigue publicitaire)
+- Chapitre 6 (ch06) — Ingénierie complète d'une campagne Meta Ads (Facebook/Instagram)
+- Chapitre 7 (ch07) — Ingénierie complète d'une campagne Google Ads (Search et Performance Max)
+- Chapitre 8 (ch08) — Campagnes TikTok Ads, conformité vie privée (Consent Mode) et étude de cas budgétaire

@@ -47,6 +47,11 @@ test("La banque SES Seconde importée compte 60 questions en 6 chapitres", () =>
 
 test("La banque Terminale STMG compte 220 questions en 22 chapitres", () => {
   checkBank(loadBank("assets/quiz-tstmg.js"), { "tstmg-droit": 10, "tstmg-eco": 12 });
+  checkBank(loadBank("assets/quiz-lot2-msgn.js"), { "tstmg-msgn": 10 });
+  checkBank(loadBank("assets/quiz-lot2-nego.js"), { "bts-ndrc-nego": 6 });
+  checkBank(loadBank("assets/quiz-lot2-wp.js"), { "bts-ndrc-wp": 4 });
+  checkBank(loadBank("assets/quiz-lot2-sp3s.js"), { "bts-sp3s": 5 });
+  checkBank(loadBank("assets/quiz-lot2-paid.js"), { "sup-paid-media": 8 });
 });
 
 test("Les banques importées alimentent l'accueil et le tableau de bord, sans precache ni moteur dédié", () => {

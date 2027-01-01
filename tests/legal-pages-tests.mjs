@@ -23,7 +23,12 @@ const COURSE_PAGES = [
   "bts-ndrc.html",
   "bts-sam.html",
   "sup-strategie.html",
-  "sup-luxe.html"
+  "sup-luxe.html",
+  "tstmg-msgn.html",
+  "bts-ndrc-nego.html",
+  "bts-ndrc-wp.html",
+  "bts-sp3s.html",
+  "sup-paid-media.html"
 ];
 const ALL_PAGES = [
   "index.html",

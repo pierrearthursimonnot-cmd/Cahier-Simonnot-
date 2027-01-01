@@ -14,7 +14,12 @@ const BANK_FILES = [
   "assets/quiz-1stmg.js",
   "assets/quiz-sup.js",
   "assets/quiz-ses.js",
-  "assets/quiz-tstmg.js"
+  "assets/quiz-tstmg.js",
+  "assets/quiz-lot2-msgn.js",
+  "assets/quiz-lot2-nego.js",
+  "assets/quiz-lot2-wp.js",
+  "assets/quiz-lot2-sp3s.js",
+  "assets/quiz-lot2-paid.js"
 ];
 
 function loadBank() {
@@ -31,7 +36,7 @@ test("Le générateur de schémas est à jour (mode --check)", () => {
   assert.equal(result.status, 0, result.stderr || result.stdout);
 });
 
-test("Les 97 schémas SVG existent, un par chapitre de la banque", () => {
+test("Les 130 schémas SVG existent, un par chapitre de la banque", () => {
   const bank = loadBank();
   let total = 0;
   for (const [courseId, chapters] of Object.entries(bank)) {
@@ -41,7 +46,7 @@ test("Les 97 schémas SVG existent, un par chapitre de la banque", () => {
       total += 1;
     }
   }
-  assert.equal(total, 97);
+  assert.equal(total, 130);
 });
 
 test("Chaque schéma est accessible, autonome et conforme à la charte", () => {

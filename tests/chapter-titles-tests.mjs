@@ -10,7 +10,7 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 function load() {
   const sandbox = { window: {} };
   vm.createContext(sandbox);
-  for (const file of ["assets/quiz-bts.js", "assets/quiz-ses.js", "assets/quiz-tstmg.js", "assets/site-core.js", "assets/chapter-titles.js"]) {
+  for (const file of ["assets/quiz-bts.js", "assets/quiz-1stmg.js", "assets/quiz-sup.js", "assets/quiz-ses.js", "assets/quiz-tstmg.js", "assets/quiz-lot2-msgn.js", "assets/quiz-lot2-nego.js", "assets/quiz-lot2-wp.js", "assets/quiz-lot2-sp3s.js", "assets/quiz-lot2-paid.js", "assets/site-core.js", "assets/chapter-titles.js"]) {
     vm.runInContext(fs.readFileSync(path.join(root, file), "utf8"), sandbox, { filename: file });
   }
   return {
@@ -24,7 +24,7 @@ function traceabilityRows() {
   const text = fs.readFileSync(path.join(root, "docs/wix/titres-chapitres.md"), "utf8");
   const rows = [];
   for (const line of text.split("\n")) {
-    if (!/^\| (bts-\w+|ses-seconde|tstmg-\w+) /.test(line)) continue;
+    if (!/^\| (bts-[\w-]+|ses-seconde|tstmg-[\w-]+|sup-[\w-]+) /.test(line)) continue;
     const cells = line.split("|").map((cell) => cell.trim()).filter((cell, index, all) => !(index === 0 && cell === "") && !(index === all.length - 1 && cell === ""));
     if (cells.length !== 4 || cells[0] === "Chapitre banque") continue;
     rows.push({ chapter: cells[0], decision: cells[1], referentiel: cells[2], segment: cells[3] });
@@ -48,7 +48,7 @@ test("Chaque titre déclaré correspond à un chapitre réel de la banque", () =
 test("Chaque titre appliqué est un segment verbatim de l'intitulé référentiel cité", () => {
   const { bank, titles } = load();
   const rows = traceabilityRows();
-  assert.equal(rows.length, 53, "La table de traçabilité doit couvrir les 53 chapitres");
+  assert.equal(rows.length, 86, "La table de traçabilité doit couvrir les 86 chapitres");
   let applied = 0;
   for (const row of rows) {
     const [courseId, chapterId] = row.chapter.split(" ");
@@ -67,7 +67,7 @@ test("Chaque titre appliqué est un segment verbatim de l'intitulé référentie
     }
     assert.ok(Array.isArray(bank[courseId][chapterId]), `Chapitre de traçabilité absent de la banque : ${row.chapter}`);
   }
-  assert.equal(applied, 49, "Le nombre de titres appliqués doit rester celui arbitré");
+  assert.equal(applied, 82, "Le nombre de titres appliqués doit rester celui arbitré");
 });
 
 test("Les quatre chapitres sans titre fidèle restent sans titre", () => {
@@ -77,14 +77,14 @@ test("Les quatre chapitres sans titre fidèle restent sans titre", () => {
   }
 });
 
-test("Le référentiel source versionné couvre les 25 intitulés et porte les segments appliqués", () => {
+test("Le référentiel source versionné couvre les 86 intitulés et porte les segments appliqués", () => {
   const text = fs.readFileSync(path.join(root, "docs/wix/referentiel-editorial-source.md"), "utf8");
   const sections = {};
   let current = null;
   for (const line of text.split("\n")) {
-    const header = line.match(/^## (CEJM|NDRC|SAM|SES-Seconde|Tle-Droit|Tle-Eco)$/);
+    const header = line.match(/^## (CEJM|NDRC|SAM|SES-Seconde|Tle-Droit|Tle-Eco|Tle-MSGN|NDRC-E4|NDRC-E5B|SP3S|Sup-Paid-Media)$/);
     if (header) {
-      current = { CEJM: "cejm", NDRC: "ndrc", SAM: "sam", "SES-Seconde": "ses-seconde", "Tle-Droit": "tstmg-droit", "Tle-Eco": "tstmg-eco" }[header[1]];
+      current = { CEJM: "cejm", NDRC: "ndrc", SAM: "sam", "SES-Seconde": "ses-seconde", "Tle-Droit": "tstmg-droit", "Tle-Eco": "tstmg-eco", "Tle-MSGN": "tstmg-msgn", "NDRC-E4": "ndrc-nego", "NDRC-E5B": "ndrc-wp", "SP3S": "sp3s", "Sup-Paid-Media": "sup-paid-media" }[header[1]];
       sections[current] = []; continue;
     }
     const entry = line.match(/^- (?:Chapitre|Module) \d+ \((ch\d\d)\) — (.+)$/);
@@ -92,7 +92,7 @@ test("Le référentiel source versionné couvre les 25 intitulés et porte les s
   }
   assert.deepEqual(
     Object.fromEntries(Object.entries(sections).map(([key, list]) => [key, list.length])),
-    { cejm: 12, ndrc: 8, sam: 5, "ses-seconde": 6, "tstmg-droit": 10, "tstmg-eco": 12 }
+    { cejm: 12, ndrc: 8, sam: 5, "ses-seconde": 6, "tstmg-droit": 10, "tstmg-eco": 12, "tstmg-msgn": 10, "ndrc-nego": 6, "ndrc-wp": 4, sp3s: 5, "sup-paid-media": 8 }
   );
   const { titles } = load();
   for (const [courseId, chapters] of Object.entries(titles)) {

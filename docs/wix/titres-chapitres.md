@@ -89,3 +89,37 @@ Même méthode : intitulés verbatim, dossiers Drive cités dans `docs/wix/refer
 | tstmg-eco ch10 | Titre appliqué | Une organisation mondiale pour gérer les différends | Une organisation mondiale pour gérer les différends |
 | tstmg-eco ch11 | Titre appliqué | Les sources d'une croissance économique soutenable | Les sources d'une croissance économique soutenable |
 | tstmg-eco ch12 | Titre appliqué | La réduction de la pauvreté et le rôle de l'éducation | La réduction de la pauvreté et le rôle de l'éducation |
+
+| tstmg-msgn ch01 | Titre appliqué | Organisations et business models | Organisations et business models |
+| tstmg-msgn ch02 | Titre appliqué | La création de valeur (valeur ajoutée, valeur perçue, valeur financière) | La création de valeur (valeur ajoutée, valeur perçue, valeur financière) |
+| tstmg-msgn ch03 | Titre appliqué | Coûts, marges et seuil de rentabilité | Coûts, marges et seuil de rentabilité |
+| tstmg-msgn ch04 | Titre appliqué | Bilan fonctionnel, BFR et financement | Bilan fonctionnel, BFR et financement |
+| tstmg-msgn ch05 | Titre appliqué | GRH, motivation et QVCT | GRH, motivation et QVCT |
+| tstmg-msgn ch06 | Titre appliqué | Transformation numérique, PGI/Cloud et intelligence artificielle | Transformation numérique, PGI/Cloud et intelligence artificielle |
+| tstmg-msgn ch07 | Titre appliqué | Personnalisation de l'offre et marketing expérientiel | Personnalisation de l'offre et marketing expérientiel |
+| tstmg-msgn ch08 | Titre appliqué | Politique de prix et distribution omnicanale | Politique de prix et distribution omnicanale |
+| tstmg-msgn ch09 | Titre appliqué | Communication commerciale et éthique | Communication commerciale et éthique |
+| tstmg-msgn ch10 | Titre appliqué | Performance globale, RSE et préparation au Grand Oral | Performance globale, RSE et préparation au Grand Oral |
+| bts-ndrc-nego ch01 | Titre appliqué | Ciblage, profilage et qualification (BANT, CRM) | Ciblage, profilage et qualification (BANT, CRM) |
+| bts-ndrc-nego ch02 | Titre appliqué | Préparation de la négociation (objectifs, marges de manœuvre, BATNA, OAV) | Préparation de la négociation (objectifs, marges de manœuvre, BATNA, OAV) |
+| bts-ndrc-nego ch03 | Titre appliqué | Prise de contact, écoute active et découverte du besoin (SPIN) | Prise de contact, écoute active et découverte du besoin (SPIN) |
+| bts-ndrc-nego ch04 | Titre appliqué | Argumentaire structuré (CAP/SONCASE) et traitement des objections (ADERA/CRAC) | Argumentaire structuré (CAP/SONCASE) et traitement des objections (ADERA/CRAC) |
+| bts-ndrc-nego ch05 | Titre appliqué | Défense du prix par le ROI, concessions et verrouillage (closing) | Défense du prix par le ROI, concessions et verrouillage (closing) |
+| bts-ndrc-nego ch06 | Titre appliqué | Suivi post-vente, up-selling/cross-selling, réclamations et LTV | Suivi post-vente, up-selling/cross-selling, réclamations et LTV |
+| bts-ndrc-wp ch01 | Titre appliqué | Architecture CMS WordPress, réglages back-office, rôles et arborescence orientée UX | Architecture CMS WordPress, réglages back-office, rôles et arborescence orientée UX |
+| bts-ndrc-wp ch02 | Titre appliqué | Édition Gutenberg, structuration sémantique et optimisation SEO on-page | Édition Gutenberg, structuration sémantique et optimisation SEO on-page |
+| bts-ndrc-wp ch03 | Titre appliqué | Génération de prospects (formulaires, CTA), modération et conformité légale (LCEN/RGPD) | Génération de prospects (formulaires, CTA), modération et conformité légale (LCEN/RGPD) |
+| bts-ndrc-wp ch04 | Titre appliqué | Déploiement marchand WooCommerce et simulation d'épreuve E5B | Déploiement marchand WooCommerce et simulation d'épreuve E5B |
+| bts-sp3s ch01 | Titre appliqué | Premier accueil, écoute active et distinction demande explicite / besoin réel | Premier accueil, écoute active et distinction demande explicite / besoin réel |
+| bts-sp3s ch02 | Titre appliqué | Co-construction du diagnostic partagé, autonomie et devis transparent (loi 2002-2) | Co-construction du diagnostic partagé, autonomie et devis transparent (loi 2002-2) |
+| bts-sp3s ch03 | Titre appliqué | Logistique administrative, dossier usager informatisé et secret professionnel/RGPD santé | Logistique administrative, dossier usager informatisé et secret professionnel/RGPD santé |
+| bts-sp3s ch04 | Titre appliqué | Coordination pluridisciplinaire, animation d'équipe et prévention des ruptures de parcours | Coordination pluridisciplinaire, animation d'équipe et prévention des ruptures de parcours |
+| bts-sp3s ch05 | Titre appliqué | Inclusion numérique (FALC, illectronisme), gestion des réclamations et veille médico-sociale | Inclusion numérique (FALC, illectronisme), gestion des réclamations et veille médico-sociale |
+| sup-paid-media ch01 | Titre appliqué | Du besoin business à l'objectif SMART et au plan média | Du besoin business à l'objectif SMART et au plan média |
+| sup-paid-media ch02 | Titre appliqué | Protocole de lancement et contrôle technique initial (tracking, pixels, UTM, 24-72 h) | Protocole de lancement et contrôle technique initial (tracking, pixels, UTM, 24-72 h) |
+| sup-paid-media ch03 | Titre appliqué | Maîtrise des KPI d'acquisition (CPM, CTR, CPC, CPL, CPA, ROAS, MER, LTV) | Maîtrise des KPI d'acquisition (CPM, CTR, CPC, CPL, CPA, ROAS, MER, LTV) |
+| sup-paid-media ch04 | Titre appliqué | Pile d'outils d'analytics, attribution et tableaux de bord (Looker Studio) | Pile d'outils d'analytics, attribution et tableaux de bord (Looker Studio) |
+| sup-paid-media ch05 | Titre appliqué | Optimisation continue (A/B testing créatifs, audiences, enchères, fatigue publicitaire) | Optimisation continue (A/B testing créatifs, audiences, enchères, fatigue publicitaire) |
+| sup-paid-media ch06 | Titre appliqué | Ingénierie complète d'une campagne Meta Ads (Facebook/Instagram) | Ingénierie complète d'une campagne Meta Ads (Facebook/Instagram) |
+| sup-paid-media ch07 | Titre appliqué | Ingénierie complète d'une campagne Google Ads (Search et Performance Max) | Ingénierie complète d'une campagne Google Ads (Search et Performance Max) |
+| sup-paid-media ch08 | Titre appliqué | Campagnes TikTok Ads, conformité vie privée (Consent Mode) et étude de cas budgétaire | Campagnes TikTok Ads, conformité vie privée (Consent Mode) et étude de cas budgétaire |

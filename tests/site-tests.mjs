@@ -165,10 +165,10 @@ test("Le moteur couvre recherche, lecture, export, import et effacement local", 
 
 test("Le socle reste léger hors banque de QCM", () => {
   const ceilings = {
-    "index.html": 12000, // plafond relev avec le catalogue (16 parcours, liens statiques sans JS)
-    "assets/styles.css": 34000, // plafond relev avec les styles du mode TBI et des 4 temps
+    "index.html": 13500, // plafond relev avec le catalogue (16 parcours) et la modale QR de séance
+    "assets/styles.css": 36000, // plafond relev avec les styles TBI, 4 temps, QR et audio
     "assets/site-core.js": 12000, // plafond relev avec le catalogue (16 parcours)
-    "assets/home-v3.js": 28000 // plafond relev avec le lecteur 4 temps
+    "assets/home-v3.js": 30000 // plafond relev avec le lecteur 4 temps et le QR de séance
   };
   let bytes = 0;
   for (const [file, ceiling] of Object.entries(ceilings)) {
@@ -176,7 +176,7 @@ test("Le socle reste léger hors banque de QCM", () => {
     assert.ok(size < ceiling, `${file} dépasse son plafond: ${size} octets`);
     bytes += size;
   }
-  assert.ok(bytes < 84000, `Socle trop lourd: ${bytes} octets`); // socle 16 parcours + lecteur 4 temps
+  assert.ok(bytes < 90000, `Socle trop lourd: ${bytes} octets`); // socle 16 parcours + lecteur 4 temps
   return { bytes };
 });
 

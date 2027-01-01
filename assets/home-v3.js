@@ -15,6 +15,11 @@ window.addEventListener("DOMContentLoaded", () => {
     readerTitle: document.getElementById("reader-title"),
     readerContent: document.getElementById("reader-content"),
     readerClose: document.getElementById("reader-close"),
+    qrOpen: document.getElementById("qr-open"),
+    qrDialog: document.getElementById("qr-dialog"),
+    qrClose: document.getElementById("qr-close"),
+    qrCode: document.getElementById("qr-code"),
+    qrAddress: document.getElementById("qr-address"),
     progressDialog: document.getElementById("progress-dialog"),
     progressContent: document.getElementById("progress-content"),
     progressOpen: document.getElementById("progress-open"),
@@ -323,6 +328,17 @@ window.addEventListener("DOMContentLoaded", () => {
       label.textContent = `Capsule audio du chapitre ${chapterNumber(readerState.chapterId)}${media.audioDuration ? ` (${media.audioDuration})` : ""}`;
       bar.appendChild(label);
       bar.appendChild(audio);
+      const toggle = document.createElement("button");
+      toggle.type = "button";
+      toggle.className = "button button-secondary audio-bar-toggle";
+      toggle.textContent = "Réduire en pilule";
+      toggle.setAttribute("aria-expanded", "true");
+      toggle.addEventListener("click", () => {
+        const mini = bar.classList.toggle("audio-bar--mini");
+        toggle.setAttribute("aria-expanded", String(!mini));
+        toggle.textContent = mini ? "Agrandir le lecteur" : "Réduire en pilule";
+      });
+      bar.appendChild(toggle);
       audioSlot.appendChild(bar);
     }
   }
@@ -550,6 +566,28 @@ window.addEventListener("DOMContentLoaded", () => {
   elements.progressOpen.addEventListener("click", openProgress);
   elements.privacyProgress.addEventListener("click", openProgress);
   elements.progressClose.addEventListener("click", () => closeDialog(elements.progressDialog));
+  function renderQrSeance() {
+    const passport = window.StudentPassport;
+    const payload = { ...progress, exportedAt: new Date().toISOString() };
+    const code = passport && passport.encode ? passport.encode(payload) : "";
+    const hash = passport && passport.buildSyncHash ? passport.buildSyncHash(code) : (code ? `#sync=${code}` : "");
+    const url = `${window.location.origin}${window.location.pathname}${hash}`;
+    if (window.QrLocal && hash) {
+      elements.qrCode.innerHTML = window.QrLocal.renderSvg(url, { scale: 8 });
+    } else {
+      elements.qrCode.textContent = "QR indisponible hors ligne dans ce navigateur.";
+    }
+    elements.qrAddress.textContent = url.length > 60 ? `${url.slice(0, 57)}...` : url;
+  }
+
+  if (elements.qrOpen) {
+    elements.qrOpen.addEventListener("click", () => {
+      renderQrSeance();
+      openDialog(elements.qrDialog);
+    });
+  }
+  if (elements.qrClose) elements.qrClose.addEventListener("click", () => closeDialog(elements.qrDialog));
+
   elements.progressExport.addEventListener("click", exportProgress);
   elements.progressImport.addEventListener("change", importProgress);
   elements.progressClear.addEventListener("click", clearProgress);

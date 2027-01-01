@@ -261,3 +261,5 @@ Aucune licence open source n'a été ajoutée à ce stade. Ce README ne donne pa
 - `tests/chapter-content-tests.mjs` : 5 tests de la couche éditoriale et de la charte.
 - Câblage média §8.5 dans l'onglet « Essentiel » : façade YouTube `youtube-nocookie.com` montée au clic (avec mention d'information préalable RGPD) et barre audio du chapitre. Les médias transitent par `chapter-content.js` (bloc `media` embarqué depuis `assets/media-bank.js` à la génération), le registre reste hors des pages HTML ; dès que le pilote renseigne `youtubeId`/`audioUrl`, les lecteurs s'activent sans rupture.
 - Micro-interactions §8.6 : transitions 120-220 ms, anneau de focus `:focus-visible` double, respect natif de `prefers-reduced-motion`.
+- `assets/qr-local.js` : encodeur QR local zéro dépendance (mode octet, EC niveau M, versions 1-5, masque optimal), rendu SVG noir sur blanc. Modale « QR de séance » dans le lecteur : le code de synchronisation transite uniquement par le fragment `#sync=` (jamais dans les journaux serveur).
+- Mini-pilule audio repliable (`.audio-bar--mini`) pour garder le cours lisible sur mobile pendant la lecture.

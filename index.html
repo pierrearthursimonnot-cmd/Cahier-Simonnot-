@@ -27,6 +27,8 @@
     <script src="assets/quiz-lot2-paid.js" defer></script>
     <script src="assets/chapter-content.js" defer></script>
     <script src="assets/youtube-lite-rgpd.js" defer></script>
+    <script src="assets/student-passport.js" defer></script>
+    <script src="assets/qr-local.js" defer></script>
   <script src="assets/site-core.js" defer></script>
   <script src="assets/search-index.js" defer></script>
   <script src="assets/home-v3.js" defer></script>
@@ -159,6 +161,7 @@
         <p class="dialog-kicker" id="reader-course"></p>
         <h2 id="reader-title"></h2>
       </div>
+      <button class="button button-quiet" id="qr-open" type="button">QR de séance</button>
       <button class="icon-button" id="reader-close" type="button" aria-label="Fermer le lecteur">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path></svg>
       </button>
@@ -184,6 +187,23 @@
       <button class="button button-danger" id="progress-clear" type="button">Effacer mes traces locales</button>
     </div>
     <p class="progress-help" id="progress-help" aria-live="polite">Le fichier exporté contient uniquement les scores et leur date d’export.</p>
+  </dialog>
+
+  <dialog class="reader-dialog" id="qr-dialog" aria-labelledby="qr-title">
+    <div class="dialog-topbar">
+      <div>
+        <p class="dialog-kicker">Mode classe</p>
+        <h2 id="qr-title">QR code de séance</h2>
+      </div>
+      <button class="icon-button" id="qr-close" type="button" aria-label="Fermer la fenêtre QR">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path></svg>
+      </button>
+    </div>
+    <div class="qr-body">
+      <div id="qr-code" class="qr-code"></div>
+      <p class="qr-address" id="qr-address"></p>
+      <p class="media-info">Synchronisation locale : le code transite uniquement par le fragment d’URL (#sync=...), jamais dans les journaux du serveur.</p>
+    </div>
   </dialog>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>

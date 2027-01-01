@@ -97,3 +97,30 @@ test("Les micro-interactions §8.6 sont sobres et coupées si réduction d'anima
   assert.ok(css.includes("prefers-reduced-motion: reduce"), "Respect de la préférence système");
   assert.ok(css.includes(":focus-visible"), "Anneau de focus clavier visible");
 });
+
+test("La modale QR de séance est câblée (encodeur local, fragment #sync, adresse courte)", () => {
+  const home = read("assets/home-v3.js");
+  assert.ok(home.includes("renderQrSeance"), "Génération du QR de séance");
+  assert.ok(home.includes("QrLocal.renderSvg"), "Rendu QR local sans réseau");
+  assert.ok(home.includes("buildSyncHash"), "Code de synchro via fragment #sync=");
+  assert.ok(read("index.html").includes("assets/qr-local.js"), "Encodeur QR chargé");
+  assert.ok(read("index.html").includes('id="qr-dialog"'), "Modale QR présente");
+  const qr = read("assets/qr-local.js");
+  assert.ok(!/https?:\/\//.test(qr.replace('xmlns="http://www.w3.org/2000/svg"', "")), "Encodeur QR sans URL externe");
+});
+
+test("L'encodeur QR local produit une matrice valide et refuse les textes trop longs", () => {
+  const sandbox = { window: {}, TextEncoder };
+  vm.runInContext(read("assets/qr-local.js"), vm.createContext(sandbox), { filename: "qr-local.js" });
+  const Q = sandbox.window.QrLocal;
+  const { size, version } = Q.encode("HELLO WORLD");
+  assert.equal(version, 1);
+  assert.equal(size, 21);
+  assert.throws(() => Q.encode("x".repeat(200)), /trop long/);
+});
+
+test("La mini-pilule audio est repliable", () => {
+  const home = read("assets/home-v3.js");
+  assert.ok(home.includes("audio-bar--mini"), "Bascule mini-pilule présente");
+  assert.ok(read("assets/styles.css").includes(".audio-bar--mini"), "Styles mini-pilule présents");
+});

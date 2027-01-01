@@ -2,6 +2,12 @@
 
 Date du contrôle : 31 décembre 2026 (dernier ajout : 1er janvier 2027).
 
+## Version définitive du 1er janvier 2027
+
+- Le portail est passé en **version définitive** : plus aucune mention « prototype » dans les pages (titre, méta description, encart de statut, pied de page) ni dans la documentation de collage Wix.
+- **Catalogue complet intégré dans le code** : 16 parcours, 130 chapitres, 1 300 QCM (vérifié par `tests/site-tests.mjs`, `tests/home-render-tests.mjs` et `scripts/audit-qcm-balance.mjs`), couche éditoriale des 130 chapitres dans `assets/chapter-content.js`, 130 schémas SVG, registre vidéo rempli (130 liens YouTube validés).
+- Correctif majeur : fonction `focusSearch` manquante qui empêchait l'affichage des cours à l'ouverture de la page ; test de rendu réel ajouté pour bloquer cette régression.
+
 ## Parcours manquants livrés le 1er janvier 2027
 
 Le périmètre cible du Document Maître (11 parcours, 97 chapitres, 970 QCM) est atteint dans le dépôt.

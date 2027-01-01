@@ -1,10 +1,10 @@
 # Cahiers Simonnot
 
-Dépôt public contenant les fichiers du portail pédagogique validés techniquement, les fiches de révision statiques et le prototype local du nouveau site, documentés dans `VALIDATION.md`.
+Dépôt public contenant la version définitive du portail pédagogique (16 parcours, 130 chapitres, 1 300 QCM), les fiches de révision statiques et la documentation de déploiement, consignée dans `VALIDATION.md`.
 
 ## Contenu
 
-- `index.html` : accueil responsive du prototype, recherche, gestion de la progression et liens vers les fiches de révision.
+- `index.html` : accueil responsive de la version définitive, recherche, gestion de la progression et liens vers les fiches de révision.
 - `bts-cejm.html`, `bts-ndrc.html`, `bts-sam.html`, `1stmg-droit.html`, `1stmg-eco.html`, `1stmg-mgmt.html`, `sup-strategie.html`, `sup-luxe.html`, `ses-seconde.html`, `tstmg-droit.html`, `tstmg-eco.html`, `tstmg-msgn.html`, `bts-ndrc-nego.html`, `bts-ndrc-wp.html`, `bts-sp3s.html` et `sup-paid-media.html` : les seize fiches de révision statiques générées depuis les banques de QCM, sans script et sans publication des règles pédagogiques.
 - `assets/styles.css` : thème Bleu et Or avec une couleur d'accent par cours (or, bleu, marine), polices système, thème clair, sombre et automatique, mise en page mobile, styles des fiches et feuille d'impression A4.
 - `assets/site-core.js` : noyau pur du portail, contrat de progression version 2, validation des scores, recherche et comptage.
@@ -190,11 +190,11 @@ Le connecteur Wix de la session expose une surface visiteur, sans authentificati
 
 ## Périmètre important
 
-Ce dépôt contient un prototype technique et une consolidation locale, pas le site final. Les documents encore marqués comme brouillons en attente de validation, les notebooks non validés, les doublons d'archives et le code miroir contenant des URLs fictives ont été exclus.
+Ce dépôt contient la version définitive du portail et sa consolidation locale. Les documents encore marqués comme brouillons en attente de validation, les notebooks non validés, les doublons d'archives et le code miroir contenant des URLs fictives ont été exclus.
 
 La validation effectuée est technique. Elle ne remplace ni une revue pédagogique, ni une recette dans Wix, ni des tests sur iPhone, iPad et TBI. Les 24 corrections récentes et le signalement de la ligne 162 restent à arbitrer avant usage élève ou publication Wix. Les 24 signalements `qcm-length-bias` de l'audit anti-IA restent également ouverts.
 
-## Lancer le prototype en local
+## Lancer le site en local
 
 Depuis la racine du dépôt :
 
@@ -202,7 +202,7 @@ Depuis la racine du dépôt :
 python3 -m http.server 8000 --bind 127.0.0.1
 ```
 
-Ouvrir ensuite `http://127.0.0.1:8000/`. Ce serveur de test est limité à la machine locale. Le prototype fonctionne sans compte, sans service tiers et sans transmission des scores.
+Ouvrir ensuite `http://127.0.0.1:8000/`. Ce serveur de test est limité à la machine locale. Le portail fonctionne sans compte, sans service tiers et sans transmission des scores.
 
 Commandes de contrôle :
 

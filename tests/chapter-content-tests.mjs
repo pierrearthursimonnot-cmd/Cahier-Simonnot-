@@ -1,0 +1,78 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import fs from "node:fs";
+import path from "node:path";
+import vm from "node:vm";
+import { spawnSync } from "node:child_process";
+import { fileURLToPath } from "node:url";
+
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+const read = (rel) => fs.readFileSync(path.join(root, rel), "utf8");
+
+const BANK_FILES = [
+  "assets/quiz-bts.js", "assets/quiz-1stmg.js", "assets/quiz-sup.js", "assets/quiz-ses.js", "assets/quiz-tstmg.js",
+  "assets/quiz-lot2-msgn.js", "assets/quiz-lot2-nego.js", "assets/quiz-lot2-wp.js", "assets/quiz-lot2-sp3s.js", "assets/quiz-lot2-paid.js"
+];
+
+function load() {
+  const sandbox = { window: {} };
+  vm.createContext(sandbox);
+  for (const file of [...BANK_FILES, "assets/site-core.js", "assets/chapter-titles.js", "assets/chapter-content.js"]) {
+    vm.runInContext(read(file), sandbox, { filename: file });
+  }
+  return sandbox.window;
+}
+
+test("Le générateur de contenus éditoriaux est à jour (--check)", () => {
+  const result = spawnSync(process.execPath, ["scripts/build-chapter-content.mjs", "--check"], { cwd: root, encoding: "utf8" });
+  assert.equal(result.status, 0, result.stderr || result.stdout);
+});
+
+test("Les 130 chapitres ont leurs blocs éditoriaux (flashcards, V/F, encadrés, synthèse, matrice)", () => {
+  const win = load();
+  const content = win.CHAPTER_CONTENT;
+  const bank = win.QUIZ_BANK;
+  let total = 0;
+  for (const [courseId, chapters] of Object.entries(bank)) {
+    for (const chapterId of Object.keys(chapters)) {
+      const bloc = content[courseId] && content[courseId][chapterId];
+      assert.ok(bloc, `Bloc éditorial absent : ${courseId}/${chapterId}`);
+      assert.ok(bloc.flashcards.length >= 5 && bloc.flashcards.length <= 8, `Flashcards hors cible (5-8) : ${courseId}/${chapterId}`);
+      assert.equal(bloc.vraiFaux.length, 3, `3 Vrai/Faux attendus : ${courseId}/${chapterId}`);
+      assert.equal(bloc.encadres.length, 4, `4 encadrés attendus : ${courseId}/${chapterId}`);
+      assert.equal(bloc.synthese.length, 5, `Synthèse en 5 points : ${courseId}/${chapterId}`);
+      assert.ok(["syllogisme", "aei", "diagnostic", "situation"].includes(bloc.methode.id), `Matrice inconnue : ${bloc.methode.id}`);
+      assert.equal(bloc.methode.etapes.length, 4, `4 étapes méthodologiques : ${courseId}/${chapterId}`);
+      total += 1;
+    }
+  }
+  assert.equal(total, 130);
+});
+
+test("La matrice méthodologique suit la discipline du parcours", () => {
+  const win = load();
+  const content = win.CHAPTER_CONTENT;
+  assert.equal(content["tstmg-droit"].ch01.methode.id, "syllogisme");
+  assert.equal(content["ses-seconde"].ch01.methode.id, "aei");
+  assert.equal(content["1stmg-mgmt"].ch01.methode.id, "diagnostic");
+  assert.equal(content["bts-ndrc-nego"].ch01.methode.id, "situation");
+});
+
+test("Le lecteur affiche le sélecteur des 4 temps et charge le contenu généré", () => {
+  const home = read("assets/home-v3.js");
+  for (const id of ["essentiel", "cours", "methode", "quiz"]) {
+    assert.ok(home.includes(`"${id}"`), `Onglet manquant : ${id}`);
+  }
+  assert.ok(home.includes("CHAPTER_CONTENT"), "Le lecteur consomme assets/chapter-content.js");
+  assert.ok(read("index.html").includes("assets/chapter-content.js"), "chapter-content.js chargé par l'accueil");
+});
+
+test("La charte §8.2 est appliquée (jetons jour/nuit de la note)", () => {
+  const css = read("assets/styles.css");
+  for (const token of ["#fafbfd", "#0f172a", "#0b1e3f", "#1d4ed8", "#8a620a", "#ae8112"]) {
+    assert.ok(css.includes(token), `Jeton clair absent : ${token}`);
+  }
+  for (const token of ["#0a101d", "#121c2e", "#e5c158", "#d4af37", "#22324c"]) {
+    assert.ok(css.includes(token), `Jeton sombre absent : ${token}`);
+  }
+});

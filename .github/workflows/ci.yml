@@ -39,6 +39,11 @@ jobs:
           [ -f scripts/build-chapter-schemas.mjs ] || exit 0
           node scripts/build-chapter-schemas.mjs --check
 
+      - name: Vérifier les contenus éditoriaux des chapitres (4 temps)
+        run: |
+          [ -f scripts/build-chapter-content.mjs ] || exit 0
+          node scripts/build-chapter-content.mjs --check
+
       - name: Tester le scanner anti-IA
         run: node tests/run-tests.mjs
 

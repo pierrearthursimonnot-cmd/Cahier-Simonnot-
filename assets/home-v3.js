@@ -173,23 +173,154 @@ window.addEventListener("DOMContentLoaded", () => {
       index: safeIndex,
       answers: Array(questions.length).fill(null),
       finished: false,
-      score: null
+      score: null,
+      tab: "quiz"
     };
     renderReader();
     openDialog(elements.readerDialog);
+  }
+
+  const TEMPS = [
+    { id: "essentiel", label: "Essentiel & Médias" },
+    { id: "cours", label: "Cours structuré" },
+    { id: "methode", label: "Méthode & Cas" },
+    { id: "quiz", label: "Quiz 10" }
+  ];
+
+  function chapterContent() {
+    const content = window.CHAPTER_CONTENT || {};
+    return (content[readerState.courseId] && content[readerState.courseId][readerState.chapterId]) || null;
   }
 
   function renderReader() {
     if (!readerState) return;
     const course = courseById(readerState.courseId);
     elements.readerCourse.textContent = course.name;
-    elements.readerTitle.textContent = `Chapitre ${chapterNumber(readerState.chapterId)}`;
+    const content = chapterContent();
+    elements.readerTitle.textContent = content ? content.titre : `Chapitre ${chapterNumber(readerState.chapterId)}`;
+    renderTempsTabs();
     if (readerState.finished) renderReaderResult();
-    else renderQuestion();
+    else renderTempsPanel();
+  }
+
+  function renderTempsTabs() {
+    const tabs = TEMPS.map((temps, index) => {
+      const selected = readerState.tab === temps.id ? "true" : "false";
+      return `<button type="button" role="tab" id="temps-tab-${temps.id}" aria-controls="temps-panel" aria-selected="${selected}" data-temps="${temps.id}" ${index === 0 ? 'tabindex="0"' : 'tabindex="-1"'}><span class="temps-num">${index + 1}</span>${escapeHtml(temps.label)}</button>`;
+    }).join("");
+    const bar = `<div class="temps-tabs" role="tablist" aria-label="Les 4 temps du chapitre">${tabs}</div>`;
+    const current = elements.readerContent.querySelector(".temps-tabs");
+    if (current) current.remove();
+    if (readerState.finished) return;
+    elements.readerContent.insertAdjacentHTML("afterbegin", bar);
+    for (const button of elements.readerContent.querySelectorAll(".temps-tabs button")) {
+      button.addEventListener("click", () => {
+        readerState.tab = button.dataset.temps;
+        renderReader();
+      });
+    }
+  }
+
+  function renderTempsPanel() {
+    const existing = elements.readerContent.querySelector("#temps-panel");
+    if (existing) existing.remove();
+    const content = chapterContent();
+    let html = "";
+    if (readerState.tab === "essentiel") html = renderEssentiel(content);
+    else if (readerState.tab === "cours") html = renderCours(content);
+    else if (readerState.tab === "methode") html = renderMethode(content);
+    else html = renderQuizPanel();
+    const panel = document.createElement("div");
+    panel.id = "temps-panel";
+    panel.setAttribute("role", "tabpanel");
+    panel.setAttribute("aria-labelledby", `temps-tab-${readerState.tab}`);
+    panel.innerHTML = html;
+    elements.readerContent.appendChild(panel);
+    bindTempsPanel(panel);
+  }
+
+  function renderEssentiel(content) {
+    if (!content) return "<p>Contenus du chapitre indisponibles.</p>";
+    const schemaUrl = `assets/schemas/${escapeHtml(readerState.courseId)}/${escapeHtml(readerState.chapterId)}.svg`;
+    const flashcards = content.flashcards.map((card) => `
+      <details class="flashcard">
+        <summary>Carte ${String(card.id).padStart(2, "0")} : ${escapeHtml(card.recto)}</summary>
+        <p class="flashcard-verso"><strong>${escapeHtml(card.verso)}</strong><br>${escapeHtml(card.regle)}</p>
+      </details>`).join("");
+    return `
+      <p class="hero-intro">${escapeHtml(content.accroche)}</p>
+      <img src="${schemaUrl}" alt="Schéma de synthèse du chapitre" width="800" height="540" style="max-width:100%;height:auto;border:1px solid var(--border);border-radius:12px">
+      <h3>Flashcards « Par Cœur »</h3>
+      <div class="flashcard-list">${flashcards}</div>`;
+  }
+
+  function renderCours(content) {
+    if (!content) return "<p>Contenus du chapitre indisponibles.</p>";
+    const encadreClass = { definition: "encadre", reference: "encadre encadre--reference", illustration: "encadre encadre--illustration", vigilance: "encadre encadre--vigilance" };
+    const encadres = content.encadres.map((enc) => `
+      <div class="${encadreClass[enc.type] || "encadre"}">
+        <p class="encadre-type">${escapeHtml(enc.titre)}</p>
+        <p class="encadre-texte">${escapeHtml(enc.texte)}</p>
+        ${enc.detail ? `<p class="encadre-detail">${escapeHtml(enc.detail)}</p>` : ""}
+      </div>`).join("");
+    const synthese = content.synthese.map((point) => `<li>${escapeHtml(point)}</li>`).join("");
+    return `
+      <h3>Les 4 encadrés sémantiques</h3>
+      ${encadres}
+      <h3>L'essentiel pour l'épreuve : 5 points clés</h3>
+      <ol>${synthese}</ol>`;
+  }
+
+  function renderMethode(content) {
+    if (!content) return "<p>Contenus du chapitre indisponibles.</p>";
+    const etapes = content.methode.etapes.map((etape, index) => `<li data-num="${index + 1}">${escapeHtml(etape)}</li>`).join("");
+    const vraiFaux = content.vraiFaux.map((item, index) => `
+      <div class="vrai-faux-item" data-index="${index}">
+        <p>${escapeHtml(item.affirmation)}</p>
+        <div class="vf-actions">
+          <button class="button button-secondary" type="button" data-vf="true">Vrai</button>
+          <button class="button button-secondary" type="button" data-vf="false">Faux</button>
+        </div>
+        <p class="vf-correction" hidden><strong>${item.reponse ? "Vrai." : "Faux."}</strong> ${escapeHtml(item.correction)}</p>
+      </div>`).join("");
+    return `
+      <h3>Échauffement : 3 affirmations Vrai / Faux</h3>
+      ${vraiFaux}
+      <h3>Atelier méthodologique : ${escapeHtml(content.methode.label)}</h3>
+      <ol class="methode-etapes">${etapes}</ol>`;
+  }
+
+  function renderQuizPanel() {
+    return "";
+  }
+
+  function bindTempsPanel(panel) {
+    for (const item of panel.querySelectorAll(".vrai-faux-item")) {
+      const index = Number(item.dataset.index);
+      const content = chapterContent();
+      for (const button of item.querySelectorAll("button[data-vf]")) {
+        button.addEventListener("click", () => {
+          const expected = content.vraiFaux[index].reponse;
+          const given = button.dataset.vf === "true";
+          item.dataset.repondu = "true";
+          const correction = item.querySelector(".vf-correction");
+          correction.hidden = false;
+          correction.innerHTML = `<strong>${given === expected ? "Exact." : "À revoir."}</strong> ${escapeHtml(content.vraiFaux[index].correction)}`;
+        });
+      }
+    }
+    if (readerState.tab === "quiz") {
+      const holder = document.createElement("div");
+      holder.id = "quiz-holder";
+      panel.appendChild(holder);
+      renderQuestion();
+    }
   }
 
   function renderQuestion() {
     const state = readerState;
+    if (state.tab !== "quiz") return;
+    const target = elements.readerContent.querySelector("#quiz-holder") || elements.readerContent;
     const question = state.questions[state.index];
     const selected = state.answers[state.index];
     const answered = selected !== null;
@@ -206,7 +337,7 @@ window.addEventListener("DOMContentLoaded", () => {
          <div class="rule-box"><strong>Règle pédagogique</strong><p>${escapeHtml(question.rule)}</p></div>`
       : "";
     const schemaUrl = `assets/schemas/${escapeHtml(state.courseId)}/${escapeHtml(state.chapterId)}.svg`;
-    elements.readerContent.innerHTML = `<div class="reader-progress"><span class="question-count">Question ${state.index + 1} / ${state.questions.length}</span><progress max="${state.questions.length}" value="${state.index + 1}" aria-label="Progression dans le chapitre"></progress></div>
+    target.innerHTML = `<div class="reader-progress"><span class="question-count">Question ${state.index + 1} / ${state.questions.length}</span><progress max="${state.questions.length}" value="${state.index + 1}" aria-label="Progression dans le chapitre"></progress></div>
       <details class="schema-block">
         <summary>Schéma de synthèse du chapitre</summary>
         <img src="${schemaUrl}" alt="Carte mentale de synthèse du chapitre ${escapeHtml(chapterNumber(state.chapterId))}" width="800" height="540" loading="lazy">

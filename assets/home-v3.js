@@ -51,6 +51,12 @@ window.addEventListener("DOMContentLoaded", () => {
     }, 3400);
   }
 
+  function focusSearch() {
+    if (!elements.searchInput) return;
+    elements.searchInput.scrollIntoView({ block: "center" });
+    elements.searchInput.focus();
+  }
+
   function openDialog(dialog) {
     if (typeof dialog.showModal === "function") dialog.showModal();
     else dialog.setAttribute("open", "");

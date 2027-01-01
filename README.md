@@ -40,6 +40,7 @@ Dépôt public contenant les fichiers du portail pédagogique validés technique
 - `scripts/audit-anti-ia.mjs` : analyse statique des tics, typographie, commentaires et biais possibles des QCM.
 - `tests/run-tests.mjs` : 8 tests automatisés du scanner, avec fixtures propres et déclencheurs.
 - `tests/site-tests.mjs` : 14 tests du socle, du contrat de progression, de la recherche, des scores, des fiches statiques et du plan de site.
+- `tests/home-render-tests.mjs` : 2 tests de rendu réel de l'accueil (DOM minimal) : 16 parcours et 130 chapitres affichés sans erreur, et le clic sur un chapitre ouvre le lecteur avec le quiz.
 - `tests/pwa-tests.mjs` : 8 tests du précache, du repli hors ligne, du manifeste, de l'enregistrement et du bandeau réseau.
 - `tests/search-tests.mjs` : 10 tests de l'index de recherche, du classement, du regroupement et du pilotage clavier.
 - `tests/rgpd-tests.mjs` : 6 tests de la façade vidéo et du coupe-circuit d'analytique.

@@ -13,7 +13,7 @@ chapitres,nb_questions,Nombre,oui,Dérivé de la banque
 questions,id_question,Texte,oui,"parcours-chapitre-index, par exemple bts-cejm-ch01-01"
 questions,parcours,Référence parcours,oui,Parcours parent
 questions,chapitre,Référence chapitres,oui,Chapitre parent
-questions,enonce,Texte,oui,"Énoncé repris mot pour mot des banques quiz-bts.js, quiz-1stmg.js et quiz-sup.js"
+questions,enonce,Texte,oui,"Énoncé repris mot pour mot des banques quiz-bts.js, quiz-1stmg.js, quiz-sup.js, quiz-ses.js et quiz-tstmg.js"
 questions,option_a,Texte,oui,Première proposition
 questions,option_b,Texte,oui,Deuxième proposition
 questions,option_c,Texte,oui,Troisième proposition

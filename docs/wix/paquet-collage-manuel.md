@@ -23,14 +23,14 @@ Navigation de l'accueil (quatre entrées, ancres obligatoires) : `Parcours` → 
 - Introduction : `Retrouvez les chapitres, recherchez une notion et entraînez-vous avec les QCM, dans une interface légère et lisible.`
 - Boutons : `Choisir un parcours` (vers `#parcours`) et `Rechercher` avec l'indice clavier `Ctrl / Cmd + K`.
 
-**Chiffres du hero** (`hero-stats`, alimentés par `docs/wix/volumes.csv`) : `8` parcours · `69` chapitres · `690` QCM locaux.
+**Chiffres du hero** (`hero-stats`, alimentés par `docs/wix/volumes.csv`) : `11` parcours · `97` chapitres · `970` QCM locaux.
 
 **Note de statut** (encart d'avertissement, mot pour mot) : `Prototype technique. Validation pédagogique requise avant tout usage élève ou publication Wix. Les 18 corrections récentes et le signalement de la ligne 162 restent à arbitrer.`
 
 **Recherche** (`#recherche`) — fonction à recoder (Velo ou Headless), aucun champ natif ne couvre la recherche locale :
 - Surtitre : `Recherche locale` — Titre : `Trouver une notion`
 - Précision : `Aucune requête réseau, la recherche porte sur les questions, les options et les règles.`
-- Étiquette du champ : `Rechercher dans les 690 QCM`
+- Étiquette du champ : `Rechercher dans les 970 QCM`
 - Texte indicatif du champ : `Par exemple : PESTEL, contingences, communication`
 - Message d'état initial : `Saisissez au moins deux caractères pour lancer la recherche.`
 
@@ -52,7 +52,7 @@ Navigation de l'accueil (quatre entrées, ancres obligatoires) : `Parcours` → 
 Pages générées depuis la banque : ne jamais les ressaisir à la main. Deux voies :
 
 - **Voie API** (étape 3 du runbook) : les collections `parcours`, `chapitres` et `questions` alimentent les pages.
-- **Voie collage** : importer `docs/wix/chapitres.csv` (69 lignes) et `docs/wix/questions.csv` (690 lignes) dans les collections, en associant chaque colonne du CSV au champ correspondant de `docs/wix/collections.csv`.
+- **Voie collage** : importer `docs/wix/chapitres.csv` (97 lignes) et `docs/wix/questions.csv` (970 lignes) dans les collections, en associant chaque colonne du CSV au champ correspondant de `docs/wix/collections.csv`.
 
 Structure de chaque fiche (source `scripts/build-course-pages.mjs`) :
 - Surtitre : `Fiche de révision` — `h1` unique : le nom du parcours (`BTS CEJM`, `BTS NDRC`, `BTS SAM`).

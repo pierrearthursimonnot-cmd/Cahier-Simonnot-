@@ -7,7 +7,7 @@ Chaque bloc ci-dessous correspond à un élément réel du dépôt. Les identifi
 Trois natures de contenu, à traiter différemment dans Wix :
 
 1. **Contenu statique** (titres, textes, listes, mentions légales) : à saisir dans l'éditeur ou à importer depuis les collections CMS.
-2. **Contenu piloté par les données** (69 chapitres, 690 questions) : collections CMS décrites dans `collections.csv`, jamais recopiées à la main dans les pages.
+2. **Contenu piloté par les données** (97 chapitres, 970 questions) : collections CMS décrites dans `collections.csv`, jamais recopiées à la main dans les pages.
 3. **Fonctions interactives** (recherche, lecteur de QCM, progression, thème, hors ligne) : **impossibles à reproduire en éditeur classique**. Elles exigent du code Velo ou une architecture Headless. La documentation Wix embarquée dans le connecteur désigne `wix-headless-kit` comme le chemin prévu pour un site qui a besoin de fonctionnalités métier ; c'est celui à retenir pour ces quatre fonctions.
 
 ## `index.html` — accueil

@@ -7,6 +7,6 @@ bts-sam,BTS SAM,SAM,3,5,50,Chapitre 01,Chapitre 05
 1stmg-mgmt,1re STMG Management,Management,6,8,80,Chapitre 01,Chapitre 08
 sup-strategie,Stratégie-Sourcing,Stratégie,7,8,80,Chapitre 01,Chapitre 08
 sup-luxe,Univers du Luxe,Luxe,8,10,100,Chapitre 01,Chapitre 10
-ses-seconde,SES Seconde,SES,9,0,0,,
-tstmg-droit,Tle STMG Droit,Droit,10,0,0,,
-tstmg-eco,Tle STMG Éco,Éco,11,0,0,,
+ses-seconde,SES Seconde,SES,9,6,60,Chapitre 01,Chapitre 06
+tstmg-droit,Tle STMG Droit,Droit,10,10,100,Chapitre 01,Chapitre 10
+tstmg-eco,Tle STMG Éco,Éco,11,12,120,Chapitre 01,Chapitre 12

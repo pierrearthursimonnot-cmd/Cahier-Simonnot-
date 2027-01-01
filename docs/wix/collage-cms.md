@@ -2,7 +2,7 @@
 
 Date : 1er janvier 2027. Rôle : le pilote exécute dans Wix Studio (mode CMS) ; la session ne peut ni écrire ni relire via l'API (connecteur visiteur, 403 prouvé — `VALIDATION.md`) et reprend après pour la recette.
 
-Sources, à reprendre telles quelles : `docs/wix/collections.csv` (définition des collections), `docs/wix/chapitres.csv` (69 lignes), `docs/wix/questions.csv` (690 lignes), `docs/wix/volumes.csv` (8 parcours). Données déjà équilibrées (X06) et intitulés sourcés (X07).
+Sources, à reprendre telles quelles : `docs/wix/collections.csv` (définition des collections), `docs/wix/chapitres.csv` (97 lignes), `docs/wix/questions.csv` (970 lignes), `docs/wix/volumes.csv` (11 parcours). Données déjà équilibrées (X06) et intitulés sourcés (X07).
 
 ## 1. Créer les trois collections (dans cet ordre)
 
@@ -22,17 +22,17 @@ Créer d'abord `parcours`, puis `chapitres`, puis `questions` — le champ « R�
 
 `bts-cejm` / « BTS CEJM » / `CEJM` / ordre 1 / 12 chapitres / 120 questions · `bts-ndrc` / « BTS NDRC » / `NDRC` / ordre 2 / 8 chapitres / 80 questions · `bts-sam` / « BTS SAM » / `SAM` / ordre 3 / 5 chapitres / 50 questions.
 
-## 3. Remplir `chapitres` — 69 lignes (`chapitres.csv`)
+## 3. Remplir `chapitres` — 97 lignes (`chapitres.csv`)
 
 Libellés complets (« Chapitre NN — Intitulé sourcé »). 48 chapitres restent « Chapitre NN » : les 4 chapitres BTS sans intitulé sourcé (cejm ch05, cejm ch11, ndrc ch07, sam ch04 — traceabilité dans `docs/wix/titres-chapitres.md`) et les 44 chapitres des banques 1re STMG et supérieur (1stmg-droit ch01–ch09, 1stmg-eco ch01–ch09, 1stmg-mgmt ch01–ch08, sup-strategie ch01–ch08, sup-luxe ch01–ch10), en attente d'intitulés sourcés. Aucun titre inventé.
 
-## 4. Remplir `questions` — 690 lignes (`questions.csv`)
+## 4. Remplir `questions` — 970 lignes (`questions.csv`)
 
 Énoncés, options A→D dans l'ordre du CSV, `index_correct` (0 à 3) et `regle` repris mot pour mot. En cas d'import CSV plutôt que de collage ligne à ligne : mêmes colonnes, mêmes ordres.
 
 ## 5. Vérifications du pilote à l'écran (la session ne peut pas relire : 403 visiteur prouvé)
 
-- Comptages affichés par l'écran CMS : `parcours` = 8, `chapitres` = 69, `questions` = 690 (attendus de `docs/wix/volumes.csv`).
+- Comptages affichés par l'écran CMS : `parcours` = 11, `chapitres` = 97, `questions` = 970 (attendus de `docs/wix/volumes.csv`).
 - Échantillon : la question ch01-01 de CEJM porte « Finalités de l'entreprise, parties prenantes et logiques entrepreneuriale / managériale » comme intitulé de chapitre et sa bonne réponse est l'option « Créer et satisfaire une clientèle par l'offre de valeur » (position D, `index_correct` = 3 après X06 — le CSV fait foi).
 - Tout écart arrête la publication.
 

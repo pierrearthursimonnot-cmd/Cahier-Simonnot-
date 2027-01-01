@@ -1,6 +1,6 @@
 /*
  * assets/quiz-ses.js : banque SES Seconde.
- * Source : « Banque de Quiz Expert — SES Seconde générale V3 » (Archives Drive),
+ * Source : « Banque de Quiz Expert SES Seconde générale V3 » (Archives Drive),
  * relevée le 1er janvier 2027. 10 questions retenues par chapitre sur 12,
  * règles condensées à partir des corrigés, réponses rééquilibrées par
  * scripts/equilibre-qcm.mjs (permutation mécanique des options).

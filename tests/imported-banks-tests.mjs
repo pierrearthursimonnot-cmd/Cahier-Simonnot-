@@ -41,16 +41,24 @@ test("La banque Supérieur importée compte 180 questions en 18 chapitres", () =
   checkBank(loadBank("assets/quiz-sup.js"), { "sup-strategie": 8, "sup-luxe": 10 });
 });
 
+test("La banque SES Seconde importée compte 60 questions en 6 chapitres", () => {
+  checkBank(loadBank("assets/quiz-ses.js"), { "ses-seconde": 6 });
+});
+
+test("La banque Terminale STMG compte 220 questions en 22 chapitres", () => {
+  checkBank(loadBank("assets/quiz-tstmg.js"), { "tstmg-droit": 10, "tstmg-eco": 12 });
+});
+
 test("Les banques importées alimentent l'accueil et le tableau de bord, sans precache ni moteur dédié", () => {
   for (const page of ["index.html", "tableau-de-bord.html"]) {
     const source = read(page);
-    for (const file of ["quiz-1stmg.js", "quiz-sup.js"]) {
+    for (const file of ["quiz-1stmg.js", "quiz-sup.js", "quiz-ses.js", "quiz-tstmg.js"]) {
       assert.ok(source.includes(file), `${page} doit charger ${file}`);
     }
   }
-  for (const page of ["bts-cejm.html", "bts-ndrc.html", "bts-sam.html", "mentions-legales.html", "offline.html", "sw.js", "manifest.webmanifest"]) {
+  for (const page of ["bts-cejm.html", "bts-ndrc.html", "bts-sam.html", "ses-seconde.html", "tstmg-droit.html", "tstmg-eco.html", "mentions-legales.html", "offline.html", "sw.js", "manifest.webmanifest"]) {
     const source = read(page);
-    for (const file of ["quiz-1stmg.js", "quiz-sup.js", "course-reader.js"]) {
+    for (const file of ["quiz-1stmg.js", "quiz-sup.js", "quiz-ses.js", "quiz-tstmg.js", "course-reader.js"]) {
       assert.ok(!source.includes(file), `${page} ne doit pas référencer ${file}`);
     }
   }

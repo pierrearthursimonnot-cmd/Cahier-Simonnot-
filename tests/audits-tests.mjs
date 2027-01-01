@@ -61,13 +61,13 @@ test("Les données structurées restent anonymes et conformes", () => {
   assert.equal(data.problemes, 0);
 });
 
-test("L’audit QCM confirme le déséquilibre et rejoint le scanner", () => {
+test("L’audit QCM confirme l’équilibre et rejoint le scanner", () => {
   const { status, data } = audit("audit-qcm-balance.mjs");
   assert.equal(status, 0);
   assert.equal(data.questions, 250);
-  assert.deepEqual(data.repartition, { A: 71, B: 98, C: 63, D: 18 });
-  assert.equal(data.ecartMaximal, 80);
-  assert.equal(data.equilibre, false, "Le déséquilibre doit être signalé, pas masqué");
+  assert.deepEqual(data.repartition, { A: 63, B: 63, C: 62, D: 62 });
+  assert.equal(data.ecartMaximal, 1);
+  assert.equal(data.equilibre, true, "L’équilibre obtenu par permutation doit rester mesuré, pas déclaré");
   const scanner = spawnSync(process.execPath, ["scripts/audit-anti-ia.mjs", "--no-fail", "--format", "json", "assets/quiz-bts.js"], { cwd: root, encoding: "utf8" });
   const rapport = JSON.parse(scanner.stdout);
   assert.equal(data.biaisLongueur, rapport.summary.findingsCount, "Les deux audits doivent compter le même biais");

@@ -88,3 +88,55 @@ test("Le registre reste hors precache et hors pages sans moteur, sans placeholde
   }
   assert.ok(!/placeholder|todo|tbd|mock|example\.com/i.test(read("assets/media-bank.js")), "aucun placeholder dans le registre");
 });
+
+function parseCsv(text) {
+  const rows = [];
+  let row = [], field = "", inQuotes = false;
+  for (let i = 0; i < text.length; i++) {
+    const c = text[i];
+    if (inQuotes) {
+      if (c === '"') {
+        if (text[i + 1] === '"') { field += '"'; i++; } else inQuotes = false;
+      } else field += c;
+    } else if (c === '"') inQuotes = true;
+    else if (c === ",") { row.push(field); field = ""; }
+    else if (c === "\n" || c === "\r") {
+      if (c === "\r" && text[i + 1] === "\n") i++;
+      row.push(field); field = "";
+      if (row.length > 1 || row[0] !== "") rows.push(row);
+      row = [];
+    } else field += c;
+  }
+  if (field !== "" || row.length) { row.push(field); rows.push(row); }
+  return rows;
+}
+
+test("Le CSV des cibles médias couvre exactement les 130 chapitres du registre", () => {
+  const { MEDIA_BANK } = load([...BANK_FILES, "assets/media-bank.js"]);
+  const rows = parseCsv(read("docs/wix/cibles-medias.csv"));
+  const header = rows[0];
+  assert.deepEqual(header, ["lot", "parcours", "chapitre", "chapitre_libelle", "video_cible", "video_requete", "podcast_cible", "podcast_requete"]);
+  const data = rows.slice(1);
+  assert.equal(data.length, 130);
+  const targets = new Set(data.map((r) => `${r[1]}::${r[2]}`));
+  assert.equal(targets.size, 130);
+  for (const [courseId, chapters] of Object.entries(MEDIA_BANK)) {
+    for (const chapterId of Object.keys(chapters)) {
+      assert.ok(targets.has(`${courseId}::${chapterId}`), `cible manquante ${courseId}.${chapterId}`);
+    }
+  }
+});
+
+test("Le CSV des cibles ne contient que des requêtes de recherche, aucun ID inventé", () => {
+  const rows = parseCsv(read("docs/wix/cibles-medias.csv"));
+  const youtubeId = /^[A-Za-z0-9_-]{11}$/;
+  for (const r of rows.slice(1)) {
+    const [, , , , , videoRequete, , podcastRequete] = r;
+    for (const url of [videoRequete, podcastRequete]) {
+      assert.ok(/^https:\/\//.test(url), `URL non https : ${url}`);
+      assert.ok(!/watch\?v=/.test(url) && !/youtu\.be/.test(url), `URL directe youtube présente : ${url}`);
+      assert.ok(!youtubeId.test(url), `ID youtube inventé : ${url}`);
+      assert.ok(/[?&](search_query|q|term)=/.test(url), `requête de recherche attendue : ${url}`);
+    }
+  }
+});

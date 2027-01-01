@@ -25,7 +25,7 @@ Navigation de l'accueil (quatre entrées, ancres obligatoires) : `Parcours` → 
 
 **Chiffres du hero** (`hero-stats`, alimentés par `docs/wix/volumes.csv`) : `11` parcours · `97` chapitres · `970` QCM locaux.
 
-**Note de statut** (encart d'avertissement, mot pour mot) : `Prototype technique. Validation pédagogique requise avant tout usage élève ou publication Wix. Les 18 corrections récentes et le signalement de la ligne 162 restent à arbitrer.`
+**Note de statut** (encart d'avertissement, mot pour mot) : `Prototype technique. Contenu pédagogique validé par le pilote le 1er janvier 2027 (quinze lots de corrections, banques SES Seconde et Terminale STMG, signalements des lignes 162, 213 et 244 en l'état). Toute révision ultérieure fera l'objet d'une nouvelle validation.`
 
 **Recherche** (`#recherche`) — fonction à recoder (Velo ou Headless), aucun champ natif ne couvre la recherche locale :
 - Surtitre : `Recherche locale` — Titre : `Trouver une notion`

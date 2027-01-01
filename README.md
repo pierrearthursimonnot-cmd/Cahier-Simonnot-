@@ -27,6 +27,7 @@ Dépôt public contenant les fichiers du portail pédagogique validés technique
 - `scripts/bump-cache.mjs` : incrémentation contrôlée de `CACHE_VERSION`, qui refuse une version inférieure ou égale et accepte `--dry-run`.
 - `scripts/migrate-progress.mjs` : conversion d'un export version 1 ou d'un code de progression vers le contrat version 2.
 - `assets/sample-progress.cahier` : exemple de fichier `.cahier` importable, sans données d'élève.
+- `assets/media-bank.js` : registre multimédia au contrat normatif (fenêtre MEDIA_BANK) couvrant les 97 chapitres, champs vidéo et audio vides tant que le pilote n'a pas validé d'identifiants, lecteurs masqués sans rupture tant qu'ils sont vides.
 - `scripts/audit-media-bank.mjs` : audit du registre `assets/media-bank.js`.
 - `scripts/export-media-bank-csv.mjs` : export du registre vers un CSV de suivi des médias Wix.
 - `scripts/import-media-bank-csv.mjs` : réinjection des URLs Wix validées dans le registre média.
@@ -44,6 +45,7 @@ Dépôt public contenant les fichiers du portail pédagogique validés technique
 - `tests/theme-tests.mjs` : 12 tests du sélecteur de thème, de la cohérence des jetons sombres et du pilotage clavier du lecteur.
 - `tests/publication-tests.mjs` : 10 tests de la publication, de l'idempotence des sorties et de l'audit des adresses externes.
 - `tests/wix-kit-tests.mjs` : 11 tests du kit Wix, de la cohérence SEO et des volumes, du modèle CMS et de l'absence de secret.
+- `tests/media-bank-tests.mjs` : 4 tests du registre multimédia : couverture exacte des 97 chapitres, contrat des champs, titres sourcés, absence de precache et de placeholder.
 - `robots.txt` : règles de crawling, ouvertes aux moteurs légitimes.
 - `.github/workflows/ci.yml` : un workflow unique, syntaxe, suites, audits et scan de production à chaque poussée.
 

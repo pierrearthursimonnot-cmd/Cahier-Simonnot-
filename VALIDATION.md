@@ -15,6 +15,13 @@ Le périmètre cible du Document Maître (11 parcours, 97 chapitres, 970 QCM) es
 - Contrôles exécutés : syntaxe de tous les fichiers, 123 tests du portail verts, 8 tests du scanner, six audits (contraste, ARIA, CSP, JSON-LD, équilibre QCM, liens externes) sans échec, contrôle de dérive des fiches, kit Wix `--check`, plan de site et publication avec adresse de base.
 - Limites inchangées : contenu Terminale à valider pédagogiquement, recette appareil non réalisée, publication Wix non lancée.
 
+## Registre multimédia livré le 1er janvier 2027
+
+- `assets/media-bank.js` créé au contrat normatif du Document Maître (`window.MEDIA_BANK`, course → chapitre) : couverture exacte des 97 chapitres des banques, titres identiques aux intitulés sourcés, champs `youtubeId`, `videoUrl`, `audioUrl`, `audioDuration` volontairement vides. Les lecteurs correspondants restent masqués sans rupture de mise en page tant que les champs sont vides.
+- Aucun identifiant vidéo ni URL audio valide n'existe dans le Drive : la matrice archivée « Media Bank — Parcours & Chapitres » porte des requêtes de recherche YouTube, pas des identifiants, et ses slugs appartiennent à l'ancienne génération du projet (12 parcours). Aucune URL fictive n'est versionnée ; le registre reste vide de médias, conforme à la règle de résilience.
+- La chaîne du rail médias est désormais exécutable : `scripts/audit-media-bank.mjs` (97 clés, 0 doublon, 0 placeholder, branché dans la CI), `scripts/export-media-bank-csv.mjs` (export du suivi `reports/media-bank-wix-audit.csv, 97 lignes, non versionné) et `scripts/import-media-bank-csv.mjs` pour la réinjection des URLs Wix validées. Le pilote n'a plus qu'à coller ses identifiants validés.
+- `tests/media-bank-tests.mjs` : 4 tests (couverture exacte, contrat des champs, titres sourcés, hors precache et hors pages sans moteur). Suite complète : 127 tests verts.
+
 ## Prototype du nouveau site web
 
 - Socle local créé avec `index.html`, `assets/styles.css`, `assets/site-core.js` et `assets/home-v3.js`, sans modifier `assets/quiz-bts.js` lors de cette étape. Après le quinzième lot de corrections, la banque courante de 250 QCM porte le SHA-256 `4dc29f736242d7fb9b59601935cdec3d39d463c862a6c65eb187bcb70cd8e261`.

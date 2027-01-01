@@ -1,0 +1,870 @@
+/* Moteur unifié Zéro-Serveur — Portail de Cours, QCM & Atelier Écrit */
+(function () {
+  "use strict";
+
+  var STORAGE_KEY = "portail_cours_v2_state";
+  var TEACHER_PIN = "2027";
+
+  var state = {
+    catalog: window.PORTAL_CATALOG_EMBEDDED || null,
+    chapterCache: Object.assign({}, window.CHAPTER_REGISTRY_EMBEDDED || {}),
+    levelFilter: "ALL",
+    searchQuery: "",
+    boardMode: false,
+    teacherUnlocked: false,
+    activeTab: "cours",
+    userProgress: loadProgress()
+  };
+
+  function loadProgress() {
+    try {
+      var raw = localStorage.getItem(STORAGE_KEY);
+      if (raw) {
+        var parsed = JSON.parse(raw);
+        return {
+          studentName: parsed.studentName || "",
+          studentClass: parsed.studentClass || "",
+          qcmScores: parsed.qcmScores || {},
+          qcmAnswers: parsed.qcmAnswers || {},
+          writtenDrafts: parsed.writtenDrafts || {},
+          updatedAt: parsed.updatedAt || null
+        };
+      }
+    } catch (e) {}
+    return {
+      studentName: "",
+      studentClass: "",
+      qcmScores: {},
+      qcmAnswers: {},
+      writtenDrafts: {},
+      updatedAt: null
+    };
+  }
+
+  function saveProgress() {
+    try {
+      state.userProgress.updatedAt = new Date().toISOString();
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state.userProgress));
+    } catch (e) {}
+  }
+
+  function escapeHtml(str) {
+    return String(str == null ? "" : str)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  function showToast(msg) {
+    var el = document.getElementById("toast");
+    if (!el) return;
+    el.textContent = msg;
+    el.classList.remove("hidden");
+    clearTimeout(showToast._timer);
+    showToast._timer = setTimeout(function () {
+      el.classList.add("hidden");
+    }, 2600);
+  }
+
+  function fetchJsonWithFallback(url, fallbackValue) {
+    return fetch(url, { cache: "no-store" })
+      .then(function (res) {
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        return res.json();
+      })
+      .catch(function () {
+        if (fallbackValue) return fallbackValue;
+        throw new Error("Ressource indisponible : " + url);
+      });
+  }
+
+  function ensureCatalog() {
+    if (state.catalog) return Promise.resolve(state.catalog);
+    return fetchJsonWithFallback("./data/catalog.json", window.PORTAL_CATALOG_EMBEDDED).then(function (cat) {
+      state.catalog = cat;
+      return cat;
+    });
+  }
+
+  function loadChapterData(chapterId) {
+    if (state.chapterCache[chapterId]) {
+      return Promise.resolve(state.chapterCache[chapterId]);
+    }
+    return fetchJsonWithFallback("./data/" + chapterId + ".json", null).then(function (data) {
+      state.chapterCache[chapterId] = data;
+      return data;
+    });
+  }
+
+  function updateHeaderButtons() {
+    var boardBtn = document.getElementById("btn-board-mode");
+    var profBtn = document.getElementById("btn-teacher-mode");
+    if (boardBtn) {
+      boardBtn.classList.toggle("active", state.boardMode);
+      boardBtn.textContent = state.boardMode ? "Mode Tableau : ON" : "Mode Tableau";
+    }
+    if (profBtn) {
+      profBtn.classList.toggle("active", state.teacherUnlocked);
+      profBtn.textContent = state.teacherUnlocked ? "Corrigés Prof : ON" : "Espace Prof";
+    }
+    document.documentElement.classList.toggle("board-mode", state.boardMode);
+  }
+
+  function countStats(catalog) {
+    var readyCount = 0;
+    var totalChapters = 0;
+    (catalog.tracks || []).forEach(function (t) {
+      (t.themes || []).forEach(function (th) {
+        (th.chapters || []).forEach(function (ch) {
+          totalChapters += 1;
+          if (ch.status === "ready") readyCount += 1;
+        });
+      });
+    });
+    var qcmDone = Object.keys(state.userProgress.qcmScores || {}).length;
+    var draftsCount = Object.keys(state.userProgress.writtenDrafts || {}).filter(function (k) {
+      var obj = state.userProgress.writtenDrafts[k] || {};
+      return Object.keys(obj).some(function (fk) {
+        return String(obj[fk] || "").trim().length > 0;
+      });
+    }).length;
+    return {
+      readyCount: readyCount,
+      totalChapters: totalChapters,
+      qcmDone: qcmDone,
+      draftsCount: draftsCount
+    };
+  }
+
+  function renderHome() {
+    var app = document.getElementById("app");
+    var cat = state.catalog;
+    var stats = countStats(cat);
+    var levels = ["ALL", "Seconde", "1ère STMG", "Terminale STMG", "BTS"];
+    var q = state.searchQuery.trim().toLowerCase();
+
+    var html = "";
+    html += '<section class="hero-card hide-on-board">';
+    html += "<h1>" + escapeHtml(cat.portalTitle) + "</h1>";
+    html += "<p>" + escapeHtml(cat.portalSubtitle) + "</p>";
+    html += '<div class="passport-strip">';
+    html += '<div class="passport-stats">';
+    html += '<span class="stat-pill"><strong>' + stats.readyCount + "</strong> chapitres interactifs actifs</span>";
+    html += '<span class="stat-pill"><strong>' + stats.qcmDone + "</strong> QCM validés sur cet appareil</span>";
+    html += '<span class="stat-pill"><strong>' + stats.draftsCount + "</strong> brouillons écrits sauvegardés</span>";
+    html += "</div>";
+    html += '<button type="button" class="btn btn-header" id="btn-reset-device">Effacer les traces locales</button>';
+    html += "</div></section>";
+
+    html += '<div class="toolbar-bar">';
+    html += '<div class="filter-pills">';
+    levels.forEach(function (lvl) {
+      var label = lvl === "ALL" ? "Toutes les filières" : lvl;
+      var active = state.levelFilter === lvl ? " active" : "";
+      html += '<button type="button" class="pill' + active + '" data-level="' + escapeHtml(lvl) + '">' + escapeHtml(label) + "</button>";
+    });
+    html += "</div>";
+    html += '<input type="search" id="search-box" class="search-input" placeholder="Rechercher un chapitre ou une notion (ex : dol, clause pénale)..." value="' + escapeHtml(state.searchQuery) + '">';
+    html += "</div>";
+
+    if (q.length > 0) {
+      var matches = [];
+      cat.tracks.forEach(function (track) {
+        if (state.levelFilter !== "ALL" && track.level !== state.levelFilter) return;
+        track.themes.forEach(function (th) {
+          th.chapters.forEach(function (ch) {
+            var hay = (ch.number + " " + ch.title + " " + ch.subtitle + " " + (ch.keywords || []).join(" ")).toLowerCase();
+            if (hay.indexOf(q) !== -1) {
+              matches.push({ track: track, theme: th, chapter: ch });
+            }
+          });
+        });
+      });
+      html += '<div class="card" style="margin-bottom:1.2rem;">';
+      html += '<h3 style="margin-top:0;">Résultats de recherche (' + matches.length + ")</h3>";
+      if (matches.length === 0) {
+        html += '<p style="color:var(--text-muted);margin:0;">Aucun chapitre ne correspond à votre recherche.</p>';
+      } else {
+        matches.forEach(function (m) {
+          var isReady = m.chapter.status === "ready";
+          html += '<div class="chapter-row ' + (isReady ? "clickable" : "disabled") + '" ' + (isReady ? 'data-open-chapter="' + escapeHtml(m.chapter.id) + '"' : "") + ">";
+          html += "<div>";
+          html += '<div style="font-size:0.78rem;color:var(--navy-700);font-weight:700;">' + escapeHtml(m.track.title + " • " + m.theme.title) + "</div>";
+          html += "<strong>" + escapeHtml(m.chapter.number + " — " + m.chapter.title) + "</strong>";
+          html += '<div style="font-size:0.86rem;color:var(--text-muted);">' + escapeHtml(m.chapter.subtitle) + "</div>";
+          html += "</div>";
+          html += '<span class="badge ' + (isReady ? "badge-ready" : "badge-upcoming") + '">' + (isReady ? "Ouvrir" : "Prochain lot") + "</span>";
+          html += "</div>";
+        });
+      }
+      html += "</div>";
+    }
+
+    html += '<div class="tracks-grid">';
+    cat.tracks.forEach(function (track) {
+      if (state.levelFilter !== "ALL" && track.level !== state.levelFilter) return;
+      var chTotal = 0;
+      var chReady = 0;
+      track.themes.forEach(function (th) {
+        th.chapters.forEach(function (c) {
+          chTotal += 1;
+          if (c.status === "ready") chReady += 1;
+        });
+      });
+      html += '<article class="card track-card" data-open-track="' + escapeHtml(track.id) + '">';
+      html += "<div>";
+      html += '<div class="badge-row">';
+      html += '<span class="badge badge-navy">' + escapeHtml(track.shortLevel) + "</span>";
+      if (chReady > 0) {
+        html += '<span class="badge badge-gold">' + chReady + " chap. actif" + (chReady > 1 ? "s" : "") + "</span>";
+      } else {
+        html += '<span class="badge badge-upcoming">Catalogue prêt</span>';
+      }
+      html += "</div>";
+      html += "<h2>" + escapeHtml(track.title) + "</h2>";
+      html += "<p>" + escapeHtml(track.description) + "</p>";
+      html += "</div>";
+      html += '<div class="track-meta">';
+      html += "<span>Méthode : " + escapeHtml(track.methodology) + "</span>";
+      html += "<span>Ouvrir &rarr;</span>";
+      html += "</div></article>";
+    });
+    html += "</div>";
+
+    app.innerHTML = html;
+
+    app.querySelectorAll("[data-level]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        state.levelFilter = btn.getAttribute("data-level");
+        renderHome();
+      });
+    });
+
+    var searchInput = document.getElementById("search-box");
+    if (searchInput) {
+      searchInput.addEventListener("input", function (e) {
+        state.searchQuery = e.target.value;
+        var pos = e.target.selectionStart;
+        renderHome();
+        var nextBox = document.getElementById("search-box");
+        if (nextBox) {
+          nextBox.focus();
+          try { nextBox.setSelectionRange(pos, pos); } catch (err) {}
+        }
+      });
+    }
+
+    app.querySelectorAll("[data-open-track]").forEach(function (card) {
+      card.addEventListener("click", function () {
+        window.location.hash = "#track/" + card.getAttribute("data-open-track");
+      });
+    });
+
+    app.querySelectorAll("[data-open-chapter]").forEach(function (row) {
+      row.addEventListener("click", function () {
+        state.activeTab = "cours";
+        window.location.hash = "#chapter/" + row.getAttribute("data-open-chapter");
+      });
+    });
+
+    var resetBtn = document.getElementById("btn-reset-device");
+    if (resetBtn) {
+      resetBtn.addEventListener("click", function () {
+        if (window.confirm("Effacer tous les scores QCM et brouillons écrits enregistrés sur ce navigateur ?")) {
+          localStorage.removeItem(STORAGE_KEY);
+          state.userProgress = loadProgress();
+          renderHome();
+          showToast("Données locales effacées.");
+        }
+      });
+    }
+  }
+
+  function renderTrack(trackId) {
+    var app = document.getElementById("app");
+    var track = (state.catalog.tracks || []).find(function (t) { return t.id === trackId; });
+    if (!track) {
+      window.location.hash = "#home";
+      return;
+    }
+
+    var html = '<nav class="breadcrumb"><button type="button" data-go-home>Accueil</button> <span>&rsaquo;</span> <span>' + escapeHtml(track.title) + "</span></nav>";
+    html += '<section class="chapter-header">';
+    html += '<div class="eyebrow">' + escapeHtml(track.level + " • " + track.subject) + "</div>";
+    html += "<h1>" + escapeHtml(track.title) + "</h1>";
+    html += '<p class="sub">' + escapeHtml(track.description) + "</p>";
+    html += "</section>";
+
+    track.themes.forEach(function (th) {
+      html += '<div class="theme-block">';
+      html += '<div class="theme-heading">' + escapeHtml(th.title) + "</div>";
+      th.chapters.forEach(function (ch) {
+        var isReady = ch.status === "ready";
+        var bestScore = state.userProgress.qcmScores[ch.id];
+        var draftObj = state.userProgress.writtenDrafts[ch.id] || {};
+        var hasDraft = Object.keys(draftObj).some(function (k) { return String(draftObj[k] || "").trim().length > 0; });
+
+        html += '<div class="chapter-row ' + (isReady ? "clickable" : "disabled") + '" ' + (isReady ? 'data-open-chapter="' + escapeHtml(ch.id) + '"' : "") + ">";
+        html += '<div style="flex:1 1 320px;">';
+        html += '<div style="font-weight:700;color:var(--navy-900);font-size:1.02rem;">' + escapeHtml(ch.number + " : " + ch.title) + "</div>";
+        html += '<div style="font-size:0.88rem;color:var(--text-muted);">' + escapeHtml(ch.subtitle) + "</div>";
+        html += "</div>";
+        html += '<div style="display:flex;align-items:center;gap:0.45rem;flex-wrap:wrap;">';
+        if (bestScore != null) {
+          html += '<span class="badge badge-gold">QCM : ' + bestScore + "/" + ch.qcmCount + "</span>";
+        }
+        if (hasDraft) {
+          html += '<span class="badge badge-navy">Écrit en cours</span>';
+        }
+        if (isReady) {
+          html += '<span class="badge badge-ready">Cours + QCM + Écrit &rarr;</span>';
+        } else {
+          html += '<span class="badge badge-upcoming">À paraître</span>';
+        }
+        html += "</div></div>";
+      });
+      html += "</div>";
+    });
+
+    app.innerHTML = html;
+
+    var homeBtn = app.querySelector("[data-go-home]");
+    if (homeBtn) {
+      homeBtn.addEventListener("click", function () {
+        window.location.hash = "#home";
+      });
+    }
+
+    app.querySelectorAll("[data-open-chapter]").forEach(function (row) {
+      row.addEventListener("click", function () {
+        state.activeTab = "cours";
+        window.location.hash = "#chapter/" + row.getAttribute("data-open-chapter");
+      });
+    });
+  }
+
+  function renderProfAnswerBlock(text) {
+    if (!state.teacherUnlocked || !text) return "";
+    return '<div class="prof-answer"><span class="prof-tag">Corrigé Enseignant</span><div>' + escapeHtml(text) + "</div></div>";
+  }
+
+  function renderCourseTab(ch) {
+    var html = "";
+    html += '<div style="display:flex;justify-content:flex-end;gap:0.5rem;margin-bottom:0.8rem;" class="no-print">';
+    html += '<button type="button" class="btn btn-outline" id="btn-expand-all">Tout déplier</button>';
+    html += '<button type="button" class="btn btn-outline" id="btn-collapse-all">Tout replier</button>';
+    html += "</div>";
+
+    // BO
+    html += '<section class="section-card hide-on-board">';
+    html += '<button type="button" class="section-toggle" data-acc-toggle><span>0. Repères du programme officiel (BO)</span><span>&#9662;</span></button>';
+    html += '<div class="section-body">';
+    html += "<strong>Notions obligatoires :</strong>";
+    html += '<div class="chip-list">';
+    (ch.bo.notions || []).forEach(function (n) {
+      html += '<span class="chip">' + escapeHtml(n) + "</span>";
+    });
+    html += "</div>";
+    html += "<strong>Capacités attendues :</strong><ul>";
+    (ch.bo.capacites || []).forEach(function (c) {
+      html += "<li>" + escapeHtml(c) + "</li>";
+    });
+    html += "</ul></div></section>";
+
+    // Accroche
+    html += '<section class="section-card">';
+    html += '<button type="button" class="section-toggle" data-acc-toggle><span>1. Diagnostic flash & Situation d'accroche : ' + escapeHtml(ch.hook.title) + "</span><span>&#9662;</span></button>";
+    html += '<div class="section-body">';
+    if (ch.diagnostic && ch.diagnostic.length) {
+      html += '<div class="course-block"><h4>Questions diagnostiques (5 min à l'oral)</h4><ul>';
+      ch.diagnostic.forEach(function (d) {
+        html += "<li>" + escapeHtml(d) + "</li>";
+      });
+      html += "</ul></div>";
+    }
+    html += '<div class="course-block"><h4>Mise en situation</h4><p>' + escapeHtml(ch.hook.scenario) + "</p>";
+    if (ch.hook.video) {
+      html += '<p><a class="btn btn-gold no-print" href="' + escapeHtml(ch.hook.video.url) + '" target="_blank" rel="noopener noreferrer">&#9654; ' + escapeHtml(ch.hook.video.label) + "</a></p>";
+      html += '<p style="font-size:0.9rem;color:var(--text-muted);"><strong>Consigne d'observation :</strong> ' + escapeHtml(ch.hook.video.instruction) + "</p>";
+    }
+    (ch.hook.questions || []).forEach(function (hq) {
+      html += '<div class="app-box"><strong>' + escapeHtml(hq.label) + " :</strong> " + escapeHtml(hq.prompt);
+      html += renderProfAnswerBlock(hq.answer);
+      html += "</div>";
+    });
+    html += "</div></div></section>";
+
+    // Séquences
+    (ch.sequences || []).forEach(function (seq) {
+      html += '<section class="section-card">';
+      html += '<button type="button" class="section-toggle" data-acc-toggle><span>' + escapeHtml(seq.badge + " — " + seq.title) + "</span><span>&#9662;</span></button>";
+      html += '<div class="section-body">';
+      (seq.blocks || []).forEach(function (b) {
+        html += '<div class="course-block">';
+        html += "<h4>" + escapeHtml(b.heading) + "</h4>";
+        (b.paragraphs || []).forEach(function (p) {
+          html += "<p>" + escapeHtml(p) + "</p>";
+        });
+        if (b.bullets && b.bullets.length) {
+          html += "<ul>";
+          b.bullets.forEach(function (li) {
+            html += "<li>" + escapeHtml(li) + "</li>";
+          });
+          html += "</ul>";
+        }
+        html += "</div>";
+      });
+      if (seq.alert) {
+        html += '<div class="vigilance-box"><strong>Point de vigilance anti-confusion :</strong> ' + escapeHtml(seq.alert) + "</div>";
+      }
+      if (seq.applications && seq.applications.length) {
+        html += '<div class="course-block"><h4>Vérification & Application immédiate</h4>';
+        seq.applications.forEach(function (ap) {
+          html += '<div class="app-box"><div>' + escapeHtml(ap.question) + "</div>";
+          html += renderProfAnswerBlock(ap.answer);
+          html += "</div>";
+        });
+        html += "</div>";
+      }
+      html += "</div></section>";
+    });
+
+    // Synthèse
+    if (ch.synthesis) {
+      html += '<section class="section-card">';
+      html += '<button type="button" class="section-toggle" data-acc-toggle><span>Synthèse Bac, Pièges à éviter & Lexique officiel</span><span>&#9662;</span></button>';
+      html += '<div class="section-body">';
+      (ch.synthesis.tables || []).forEach(function (tbl) {
+        html += '<h4 style="margin-top:0;color:var(--navy-900);">' + escapeHtml(tbl.title) + "</h4>";
+        html += '<div class="table-wrap"><table class="synth-table"><thead><tr>';
+        tbl.headers.forEach(function (h) {
+          html += "<th>" + escapeHtml(h) + "</th>";
+        });
+        html += "</tr></thead><tbody>";
+        tbl.rows.forEach(function (r) {
+          html += "<tr>";
+          r.forEach(function (cell) {
+            html += "<td>" + escapeHtml(cell) + "</td>";
+          });
+          html += "</tr>";
+        });
+        html += "</tbody></table></div>";
+      });
+
+      if (ch.synthesis.pitfalls && ch.synthesis.pitfalls.length) {
+        html += '<div class="vigilance-box"><strong>Pièges fréquents à éviter à l'écrit du Bac :</strong><ul style="margin:0.4rem 0 0;padding-left:1.2rem;">';
+        ch.synthesis.pitfalls.forEach(function (pf) {
+          html += "<li>" + escapeHtml(pf) + "</li>";
+        });
+        html += "</ul></div>";
+      }
+
+      if (ch.synthesis.plan && ch.synthesis.plan.length) {
+        html += '<div class="course-block"><h4>Plan structuré du chapitre</h4><ul>';
+        ch.synthesis.plan.forEach(function (pl) {
+          html += "<li>" + escapeHtml(pl) + "</li>";
+        });
+        html += "</ul></div>";
+      }
+
+      if (ch.synthesis.lexicon && ch.synthesis.lexicon.length) {
+        html += '<div class="course-block"><h4>Lexique juridique à maîtriser</h4><div class="lexicon-grid">';
+        ch.synthesis.lexicon.forEach(function (lx) {
+          html += '<div class="lexicon-item"><strong>' + escapeHtml(lx.term) + " :</strong> " + escapeHtml(lx.definition) + "</div>";
+        });
+        html += "</div></div>";
+      }
+      html += "</div></section>";
+    }
+
+    return html;
+  }
+
+  function renderQcmTab(ch) {
+    var answers = state.userProgress.qcmAnswers[ch.id] || {};
+    var total = (ch.qcm || []).length;
+    var answeredCount = Object.keys(answers).length;
+    var score = 0;
+    (ch.qcm || []).forEach(function (q) {
+      if (answers[q.id] === q.correctIndex) score += 1;
+    });
+
+    if (answeredCount === total && total > 0) {
+      var prevBest = state.userProgress.qcmScores[ch.id] || 0;
+      if (score >= prevBest) {
+        state.userProgress.qcmScores[ch.id] = score;
+        saveProgress();
+      }
+    }
+
+    var html = '<div class="qcm-score-banner">';
+    html += "<div><strong>QCM d'ancrage — " + escapeHtml(ch.chapterNumber) + "</strong>";
+    html += '<div style="font-size:0.88rem;color:#CBD5E1;">Progression : ' + answeredCount + " / " + total + " questions traitées • Score actuel : <strong>" + score + " / " + total + "</strong></div></div>";
+    html += '<button type="button" class="btn btn-gold" id="btn-reset-qcm">Recommencer le QCM</button>';
+    html += "</div>";
+
+    (ch.qcm || []).forEach(function (q, idx) {
+      var chosen = answers[q.id];
+      var isAnswered = chosen !== undefined;
+      html += '<div class="qcm-card">';
+      html += '<div style="font-weight:700;color:var(--navy-900);">Question ' + (idx + 1) + " / " + total + " — " + escapeHtml(q.question) + "</div>";
+      q.options.forEach(function (opt, oIdx) {
+        var cls = "qcm-option";
+        if (isAnswered) {
+          if (oIdx === q.correctIndex) cls += " correct";
+          else if (oIdx === chosen) cls += " wrong";
+        }
+        html += '<button type="button" class="' + cls + '" data-qcm-q="' + escapeHtml(q.id) + '" data-qcm-idx="' + oIdx + '" ' + (isAnswered ? "disabled" : "") + ">";
+        html += escapeHtml(String.fromCharCode(65 + oIdx) + ". " + opt);
+        html += "</button>";
+      });
+      if (isAnswered) {
+        var ok = chosen === q.correctIndex;
+        html += '<div class="qcm-feedback"><strong>' + (ok ? "Exact." : "À corriger.") + "</strong> " + escapeHtml(q.explanation) + "</div>";
+      }
+      html += "</div>";
+    });
+
+    return html;
+  }
+
+  function buildPlainTextExport(ch) {
+    var drafts = state.userProgress.writtenDrafts[ch.id] || {};
+    var lines = [];
+    lines.push(ch.level + " — " + ch.subject + " | " + ch.chapterNumber + " : " + ch.title);
+    if (state.userProgress.studentName || state.userProgress.studentClass) {
+      lines.push("Élève : " + (state.userProgress.studentName || "Non renseigné") + " | Classe : " + (state.userProgress.studentClass || "Non renseignée"));
+    }
+    lines.push("==================================================");
+    (ch.writtenExercises || []).forEach(function (ex) {
+      lines.push("");
+      lines.push("[" + ex.title + "]");
+      (ex.questions || []).forEach(function (q) {
+        lines.push("");
+        lines.push(q.title);
+        (q.fields || []).forEach(function (f) {
+          var key = ex.id + "__" + q.id + "__" + f.id;
+          var val = (drafts[key] || "").trim() || "(Non complété)";
+          lines.push("- " + f.label + " :");
+          lines.push("  " + val);
+        });
+      });
+    });
+    return lines.join("\n");
+  }
+
+  function renderWrittenTab(ch) {
+    var drafts = state.userProgress.writtenDrafts[ch.id] || {};
+    var html = "";
+
+    html += '<div class="print-only">';
+    html += "<strong>" + escapeHtml(ch.level + " — " + ch.subject + " | " + ch.chapterNumber + " : " + ch.title) + "</strong><br>";
+    html += "<span>Prénom / Nom : " + escapeHtml(state.userProgress.studentName || "........................................") + " &nbsp;|&nbsp; Classe : " + escapeHtml(state.userProgress.studentClass || "....................") + "</span>";
+    html += "</div>";
+
+    html += '<div class="workshop-toolbar no-print">';
+    html += '<div><strong>Atelier Écrit Zéro-Serveur</strong><div id="autosave-status" style="font-size:0.82rem;color:var(--ok-text);">Sauvegarde locale automatique active sur cet appareil</div></div>';
+    html += '<div style="display:flex;flex-wrap:wrap;gap:0.5rem;">';
+    html += '<button type="button" class="btn btn-primary" id="btn-copy-ent">Copier pour ENT / Pronote</button>';
+    html += '<button type="button" class="btn btn-gold" id="btn-print-pdf">Exporter / Imprimer PDF</button>';
+    html += '<button type="button" class="btn btn-danger-outline" id="btn-clear-draft">Effacer brouillon</button>';
+    html += "</div></div>";
+
+    html += '<div class="student-id-row no-print">';
+    html += '<input type="text" id="inp-student-name" placeholder="Prénom & Nom (facultatif, uniquement pour l'en-tête PDF local)" value="' + escapeHtml(state.userProgress.studentName) + '">';
+    html += '<input type="text" id="inp-student-class" placeholder="Classe (ex : TSTMG)" value="' + escapeHtml(state.userProgress.studentClass) + '">';
+    html += "</div>";
+
+    (ch.writtenExercises || []).forEach(function (ex) {
+      html += '<section class="card" style="margin-bottom:1.2rem;">';
+      html += '<span class="badge badge-navy" style="margin-bottom:0.5rem;">' + escapeHtml(ex.badge) + "</span>";
+      html += '<h3 style="margin:0.2rem 0 0.5rem;color:var(--navy-900);">' + escapeHtml(ex.title) + "</h3>";
+      html += '<div class="app-box" style="margin-top:0;margin-bottom:0.85rem;white-space:pre-line;"><strong>Mise en situation :</strong><br>' + escapeHtml(ex.scenario) + "</div>";
+      if (ex.methodologyHint) {
+        html += '<div class="vigilance-box">' + escapeHtml(ex.methodologyHint) + "</div>";
+      }
+
+      (ex.questions || []).forEach(function (q) {
+        html += '<div style="border-top:1px solid var(--border-light);padding-top:0.9rem;margin-top:0.9rem;">';
+        html += '<h4 style="margin:0 0 0.35rem;color:var(--navy-900);">' + escapeHtml(q.title) + "</h4>";
+        html += '<p style="margin:0 0 0.75rem;color:var(--text-muted);font-size:0.93rem;">' + escapeHtml(q.prompt) + "</p>";
+        (q.fields || []).forEach(function (f) {
+          var key = ex.id + "__" + q.id + "__" + f.id;
+          var val = drafts[key] || "";
+          html += '<div class="field-group">';
+          html += "<label>" + escapeHtml(f.label) + "</label>";
+          html += '<textarea data-draft-key="' + escapeHtml(key) + '" placeholder="' + escapeHtml(f.placeholder) + '">' + escapeHtml(val) + "</textarea>";
+          html += "</div>";
+        });
+        html += renderProfAnswerBlock(q.correction);
+        html += "</div>";
+      });
+      html += "</section>";
+    });
+
+    return html;
+  }
+
+  function renderChapter(chapterId) {
+    var app = document.getElementById("app");
+    app.innerHTML = '<div class="card"><p>Chargement du chapitre...</p></div>';
+
+    loadChapterData(chapterId)
+      .then(function (ch) {
+        var track = (state.catalog.tracks || []).find(function (t) { return t.id === ch.trackId; });
+        var html = '<nav class="breadcrumb">';
+        html += '<button type="button" data-go-home>Accueil</button> <span>&rsaquo;</span> ';
+        if (track) {
+          html += '<button type="button" data-go-track="' + escapeHtml(track.id) + '">' + escapeHtml(track.title) + "</button> <span>&rsaquo;</span> ";
+        }
+        html += "<span>" + escapeHtml(ch.chapterNumber) + "</span></nav>";
+
+        html += '<header class="chapter-header">';
+        html += '<div class="eyebrow">' + escapeHtml(ch.level + " • " + ch.subject + " | " + ch.theme) + "</div>";
+        html += "<h1>" + escapeHtml(ch.chapterNumber + " : " + ch.title) + "</h1>";
+        html += '<p class="sub">' + escapeHtml(ch.subtitle) + "</p>";
+        html += "</header>";
+
+        html += '<div class="tabs-nav">';
+        html += '<button type="button" class="tab-btn ' + (state.activeTab === "cours" ? "active" : "") + '" data-tab="cours">1. Cours & Synthèse</button>';
+        html += '<button type="button" class="tab-btn ' + (state.activeTab === "qcm" ? "active" : "") + '" data-tab="qcm">2. QCM (' + (ch.qcm || []).length + " questions)</button>";
+        html += '<button type="button" class="tab-btn ' + (state.activeTab === "ecrit" ? "active" : "") + '" data-tab="ecrit">3. Atelier Écrit (' + (ch.writtenExercises || []).length + " cas)</button>";
+        html += "</div>";
+
+        html += '<div id="tab-panel">';
+        if (state.activeTab === "cours") html += renderCourseTab(ch);
+        else if (state.activeTab === "qcm") html += renderQcmTab(ch);
+        else html += renderWrittenTab(ch);
+        html += "</div>";
+
+        app.innerHTML = html;
+        bindChapterEvents(ch);
+      })
+      .catch(function (err) {
+        app.innerHTML = '<div class="card"><h3>Chapitre non disponible</h3><p>' + escapeHtml(err.message) + '</p><button type="button" class="btn btn-primary" id="err-back">Retour à l'accueil</button></div>';
+        var b = document.getElementById("err-back");
+        if (b) b.addEventListener("click", function () { window.location.hash = "#home"; });
+      });
+  }
+
+  function bindChapterEvents(ch) {
+    var app = document.getElementById("app");
+    var homeBtn = app.querySelector("[data-go-home]");
+    if (homeBtn) homeBtn.addEventListener("click", function () { window.location.hash = "#home"; });
+
+    var trackBtn = app.querySelector("[data-go-track]");
+    if (trackBtn) {
+      trackBtn.addEventListener("click", function () {
+        window.location.hash = "#track/" + trackBtn.getAttribute("data-go-track");
+      });
+    }
+
+    app.querySelectorAll("[data-tab]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        state.activeTab = btn.getAttribute("data-tab");
+        renderChapter(ch.id);
+      });
+    });
+
+    // Accordions
+    app.querySelectorAll("[data-acc-toggle]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var body = btn.nextElementSibling;
+        if (body) body.classList.toggle("collapsed");
+      });
+    });
+
+    var expBtn = document.getElementById("btn-expand-all");
+    if (expBtn) {
+      expBtn.addEventListener("click", function () {
+        app.querySelectorAll(".section-body").forEach(function (b) { b.classList.remove("collapsed"); });
+      });
+    }
+    var colBtn = document.getElementById("btn-collapse-all");
+    if (colBtn) {
+      colBtn.addEventListener("click", function () {
+        app.querySelectorAll(".section-body").forEach(function (b) { b.classList.add("collapsed"); });
+      });
+    }
+
+    // QCM
+    app.querySelectorAll("[data-qcm-q]").forEach(function (optBtn) {
+      optBtn.addEventListener("click", function () {
+        var qId = optBtn.getAttribute("data-qcm-q");
+        var idx = parseInt(optBtn.getAttribute("data-qcm-idx"), 10);
+        if (!state.userProgress.qcmAnswers[ch.id]) state.userProgress.qcmAnswers[ch.id] = {};
+        state.userProgress.qcmAnswers[ch.id][qId] = idx;
+        saveProgress();
+        renderChapter(ch.id);
+      });
+    });
+
+    var resetQcm = document.getElementById("btn-reset-qcm");
+    if (resetQcm) {
+      resetQcm.addEventListener("click", function () {
+        delete state.userProgress.qcmAnswers[ch.id];
+        saveProgress();
+        renderChapter(ch.id);
+        showToast("QCM réinitialisé.");
+      });
+    }
+
+    // Written Workshop
+    var nameInp = document.getElementById("inp-student-name");
+    var classInp = document.getElementById("inp-student-class");
+    if (nameInp) {
+      nameInp.addEventListener("input", function (e) {
+        state.userProgress.studentName = e.target.value;
+        saveProgress();
+      });
+    }
+    if (classInp) {
+      classInp.addEventListener("input", function (e) {
+        state.userProgress.studentClass = e.target.value;
+        saveProgress();
+      });
+    }
+
+    app.querySelectorAll("[data-draft-key]").forEach(function (ta) {
+      ta.addEventListener("input", function () {
+        var key = ta.getAttribute("data-draft-key");
+        if (!state.userProgress.writtenDrafts[ch.id]) state.userProgress.writtenDrafts[ch.id] = {};
+        state.userProgress.writtenDrafts[ch.id][key] = ta.value;
+        saveProgress();
+        var st = document.getElementById("autosave-status");
+        if (st) {
+          var now = new Date();
+          var hh = String(now.getHours()).padStart(2, "0");
+          var mm = String(now.getMinutes()).padStart(2, "0");
+          var ss = String(now.getSeconds()).padStart(2, "0");
+          st.textContent = "Brouillon sauvegardé localement à " + hh + ":" + mm + ":" + ss;
+        }
+      });
+    });
+
+    var copyBtn = document.getElementById("btn-copy-ent");
+    if (copyBtn) {
+      copyBtn.addEventListener("click", function () {
+        var text = buildPlainTextExport(ch);
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(function () {
+            showToast("Copié dans le presse-papiers pour ENT / Pronote.");
+          });
+        } else {
+          var temp = document.createElement("textarea");
+          temp.value = text;
+          document.body.appendChild(temp);
+          temp.select();
+          document.execCommand("copy");
+          document.body.removeChild(temp);
+          showToast("Copié dans le presse-papiers.");
+        }
+      });
+    }
+
+    var printBtn = document.getElementById("btn-print-pdf");
+    if (printBtn) {
+      printBtn.addEventListener("click", function () {
+        window.print();
+      });
+    }
+
+    var clearDraftBtn = document.getElementById("btn-clear-draft");
+    if (clearDraftBtn) {
+      clearDraftBtn.addEventListener("click", function () {
+        if (window.confirm("Effacer vos réponses écrites pour ce chapitre ?")) {
+          delete state.userProgress.writtenDrafts[ch.id];
+          saveProgress();
+          renderChapter(ch.id);
+          showToast("Brouillon du chapitre effacé.");
+        }
+      });
+    }
+  }
+
+  function route() {
+    ensureCatalog().then(function () {
+      updateHeaderButtons();
+      var hash = window.location.hash || "#home";
+      if (hash.indexOf("#track/") === 0) {
+        renderTrack(decodeURIComponent(hash.slice(7)));
+      } else if (hash.indexOf("#chapter/") === 0) {
+        renderChapter(decodeURIComponent(hash.slice(9)));
+      } else {
+        renderHome();
+      }
+      window.scrollTo(0, 0);
+    });
+  }
+
+  function initGlobalEvents() {
+    var homeBrand = document.getElementById("brand-home");
+    if (homeBrand) {
+      homeBrand.addEventListener("click", function () {
+        window.location.hash = "#home";
+      });
+    }
+
+    var boardBtn = document.getElementById("btn-board-mode");
+    if (boardBtn) {
+      boardBtn.addEventListener("click", function () {
+        state.boardMode = !state.boardMode;
+        updateHeaderButtons();
+        showToast(state.boardMode ? "Mode Tableau activé (+28 %)" : "Mode standard rétabli");
+      });
+    }
+
+    var profBtn = document.getElementById("btn-teacher-mode");
+    var modal = document.getElementById("teacher-modal");
+    var pinInput = document.getElementById("teacher-pin-input");
+    var pinForm = document.getElementById("teacher-pin-form");
+    var cancelModal = document.getElementById("btn-cancel-modal");
+    var pinErr = document.getElementById("teacher-pin-error");
+
+    if (profBtn) {
+      profBtn.addEventListener("click", function () {
+        if (state.teacherUnlocked) {
+          state.teacherUnlocked = false;
+          updateHeaderButtons();
+          route();
+          showToast("Corrigés enseignant verrouillés.");
+        } else if (modal) {
+          if (pinErr) pinErr.textContent = "";
+          if (pinInput) pinInput.value = "";
+          modal.classList.remove("hidden");
+          setTimeout(function () { if (pinInput) pinInput.focus(); }, 60);
+        }
+      });
+    }
+
+    if (cancelModal && modal) {
+      cancelModal.addEventListener("click", function () {
+        modal.classList.add("hidden");
+      });
+    }
+
+    if (pinForm) {
+      pinForm.addEventListener("submit", function (e) {
+        e.preventDefault();
+        var entered = (pinInput ? pinInput.value : "").trim();
+        if (entered === TEACHER_PIN) {
+          state.teacherUnlocked = true;
+          if (modal) modal.classList.add("hidden");
+          updateHeaderButtons();
+          route();
+          showToast("Corrigés enseignant déverrouillés.");
+        } else if (pinErr) {
+          pinErr.textContent = "Code incorrect.";
+        }
+      });
+    }
+
+    window.addEventListener("hashchange", route);
+  }
+
+  document.addEventListener("DOMContentLoaded", function () {
+    initGlobalEvents();
+    route();
+  });
+})();

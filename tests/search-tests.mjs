@@ -11,7 +11,7 @@ const read = (relativePath) => fs.readFileSync(path.join(root, relativePath), "u
 function modules() {
   const sandbox = { window: {} };
   vm.createContext(sandbox);
-  for (const file of ["assets/quiz-bts.js", "assets/site-core.js", "assets/search-index.js"]) {
+  for (const file of ["assets/quiz-bts.js", "assets/quiz-1stmg.js", "assets/quiz-sup.js", "assets/site-core.js", "assets/search-index.js"]) {
     vm.runInContext(read(file), sandbox, { filename: path.basename(file) });
   }
   return { core: sandbox.window.CahiersCore, search: sandbox.window.CahiersSearch, bank: sandbox.window.QUIZ_BANK };
@@ -65,11 +65,11 @@ function panel() {
   return { core, search, bank, mounted, input, status, results, opened };
 }
 
-test("L'index reprend les 25 chapitres et les 250 questions de la banque", () => {
+test("L'index reprend les 69 chapitres et les 690 questions de la banque", () => {
   const { search, core, bank } = modules();
   const index = search.buildIndex(bank, core);
-  assert.equal(index.chapters.length, 25);
-  assert.equal(index.questions.length, 250);
+  assert.equal(index.chapters.length, 69);
+  assert.equal(index.questions.length, 690);
   assert.equal(index.chapters.filter((chapter) => chapter.courseId === "bts-cejm").length, 12);
   assert.equal(index.chapters.filter((chapter) => chapter.courseId === "bts-ndrc").length, 8);
   assert.equal(index.chapters.filter((chapter) => chapter.courseId === "bts-sam").length, 5);
@@ -92,10 +92,11 @@ test("Une requête de type chapitre place le chapitre avant les questions", () =
   const results = Array.from(search.rank(index, "chapitre 7", core));
   const chapters = results.filter((result) => result.kind === "chapter");
   assert.equal(results[0].kind, "chapter", "Le chapitre doit précéder les questions");
-  assert.equal(chapters.length, 2, "Seuls BTS CEJM et BTS NDRC portent un chapitre 7");
-  assert.deepEqual(chapters.map((result) => result.chapterId), ["ch07", "ch07"]);
-  assert.deepEqual(chapters.map((result) => result.courseId), ["bts-cejm", "bts-ndrc"]);
-  assert.deepEqual(chapters.map((result) => result.score), [3, 3]);
+  const porteurs = Array.from(core.courses).filter((course) => bank[course.id] && bank[course.id].ch07).map((course) => course.id).sort();
+  assert.equal(chapters.length, porteurs.length, "Tous les parcours portant un chapitre 7 répondent");
+  assert.ok(chapters.every((result) => result.chapterId === "ch07"), "Chapitre 07 uniquement");
+  assert.deepEqual([...chapters.map((result) => result.courseId)].sort(), porteurs);
+  assert.equal(new Set(chapters.map((result) => result.score)).size, 1);
 });
 
 test("Une requête de notion renvoie les questions les plus denses d'abord", () => {
@@ -104,7 +105,8 @@ test("Une requête de notion renvoie les questions les plus denses d'abord", () 
   const results = Array.from(search.rank(index, "PESTEL", core));
   assert.ok(results.length > 1);
   assert.equal(results[0].kind, "chapter", "Le chapitre qui contient la notion passe devant");
-  assert.equal(results[0].chapterId, "ch01");
+  const chapitres = results.filter((r) => r.kind === "chapter");
+  assert.equal(results[0].score, Math.max(...chapitres.map((r) => r.score)), "Le chapitre le plus dense passe en tête");
   const questions = results.filter((result) => result.kind === "question");
   assert.ok(questions.length > 0);
   for (let position = 1; position < questions.length; position += 1) {
@@ -138,7 +140,8 @@ test("Le regroupement suit l'ordre des parcours et conserve tous les résultats"
   const groups = Array.from(search.group(results, core));
   assert.ok(groups.length > 1);
   const order = groups.map((group) => group.course.id);
-  assert.equal(JSON.stringify(order), JSON.stringify(order.slice().sort()), "Ordre des parcours attendu");
+  const attendu = core.courses.map((course) => course.id).filter((id) => order.includes(id));
+  assert.equal(JSON.stringify(order), JSON.stringify(attendu), "Ordre des parcours suit l'ordre des parcours du socle");
   const total = groups.reduce((sum, group) => sum + group.items.length, 0);
   assert.equal(total, results.length);
   assert.ok(groups.every((group) => group.items.every((item) => item.courseId === group.course.id)));

@@ -35,7 +35,7 @@ test("La feuille prépare une impression A4 sans coupure des options", () => {
 });
 
 test("Chaque page expose ses métadonnées OpenGraph sans URL absolue", () => {
-  const pages = ["index.html", "tableau-de-bord.html", "mentions-legales.html", "offline.html", "bts-cejm.html", "bts-ndrc.html", "bts-sam.html"];
+  const pages = ["index.html", "tableau-de-bord.html", "mentions-legales.html", "offline.html", "bts-cejm.html", "bts-ndrc.html", "bts-sam.html", "1stmg-droit.html", "1stmg-eco.html", "1stmg-mgmt.html", "sup-strategie.html", "sup-luxe.html"];
   for (const page of pages) {
     const html = read(page);
     assert.ok(html.includes('property="og:title"'), `og:title absent de ${page}`);

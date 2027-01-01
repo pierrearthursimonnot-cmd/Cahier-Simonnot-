@@ -3,7 +3,15 @@
 const CAHIERS_COURSES = Object.freeze([
   { id: "bts-cejm", name: "BTS CEJM", short: "CEJM" },
   { id: "bts-ndrc", name: "BTS NDRC", short: "NDRC" },
-  { id: "bts-sam", name: "BTS SAM", short: "SAM" }
+  { id: "bts-sam", name: "BTS SAM", short: "SAM" },
+  { id: "1stmg-droit", name: "1re STMG Droit", short: "Droit" },
+  { id: "1stmg-eco", name: "1re STMG Éco", short: "Éco" },
+  { id: "1stmg-mgmt", name: "1re STMG Management", short: "Management",
+    resume: "1re STMG Management : 8 chapitres et 80 QCM corrigés avec règle pédagogique. Recherche locale, scores conservés sur l'appareil, sans compte ni traceur." },
+  { id: "sup-strategie", name: "Stratégie-Sourcing", short: "Stratégie",
+    resume: "Stratégie-Sourcing : 8 chapitres et 80 QCM corrigés avec règle pédagogique. Recherche locale, scores conservés sur l'appareil, sans compte ni traceur." },
+  { id: "sup-luxe", name: "Univers du Luxe", short: "Luxe",
+    resume: "Univers du Luxe : 10 chapitres et 100 QCM corrigés avec règle pédagogique. Recherche locale, scores conservés localement, sans compte ni traceur. Aucun réseau." }
 ]);
 
 const CAHIERS_VERSION = 2;

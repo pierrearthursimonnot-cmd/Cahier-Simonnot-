@@ -41,18 +41,20 @@ test("La banque Supérieur importée compte 180 questions en 18 chapitres", () =
   checkBank(loadBank("assets/quiz-sup.js"), { "sup-strategie": 8, "sup-luxe": 10 });
 });
 
-test("Les fichiers importés restent inertes : aucune page du socle ne les charge", () => {
-  const pages = ["index.html", "bts-cejm.html", "bts-ndrc.html", "bts-sam.html", "tableau-de-bord.html", "mentions-legales.html", "offline.html", "sw.js"];
-  for (const page of pages) {
+test("Les banques importées alimentent l'accueil et le tableau de bord, sans precache ni moteur dédié", () => {
+  for (const page of ["index.html", "tableau-de-bord.html"]) {
     const source = read(page);
-    for (const file of ["quiz-1stmg.js", "quiz-sup.js", "course-reader.js"]) {
-      assert.ok(!source.includes(file), `${page} référence ${file} : les fichiers importés doivent rester non chargés`);
+    for (const file of ["quiz-1stmg.js", "quiz-sup.js"]) {
+      assert.ok(source.includes(file), `${page} doit charger ${file}`);
     }
   }
-  const manifest = read("manifest.webmanifest");
-  const kit = ["quiz-1stmg.js", "quiz-sup.js", "course-reader.js"].every((file) => {
-    assert.ok(!read("docs/wix/paquet-collage-manuel.md").includes(`chargement de ${file}`));
-    return true;
-  });
-  assert.ok(kit && !manifest.includes("quiz-1stmg") && !manifest.includes("quiz-sup") && !manifest.includes("course-reader"));
+  for (const page of ["bts-cejm.html", "bts-ndrc.html", "bts-sam.html", "mentions-legales.html", "offline.html", "sw.js", "manifest.webmanifest"]) {
+    const source = read(page);
+    for (const file of ["quiz-1stmg.js", "quiz-sup.js", "course-reader.js"]) {
+      assert.ok(!source.includes(file), `${page} ne doit pas référencer ${file}`);
+    }
+  }
+  assert.ok(!read("index.html").includes("course-reader.js"), "course-reader.js reste réservé au moteur Wix");
+  assert.ok(!read("sw.js").includes("quiz-bts.js"), "La banque reste mise en cache à l'usage, pas en precache");
+  assert.ok(!read("docs/wix/paquet-collage-manuel.md").includes("chargement de quiz-1stmg.js"));
 });

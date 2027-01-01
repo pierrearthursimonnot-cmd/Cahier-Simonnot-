@@ -9,16 +9,16 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 function loadSources() {
   const sandbox = { window: {} };
   vm.createContext(sandbox);
-  vm.runInContext(fs.readFileSync(path.join(root, "assets/quiz-bts.js"), "utf8"), sandbox, {
-    filename: "quiz-bts.js"
-  });
-  vm.runInContext(fs.readFileSync(path.join(root, "assets/site-core.js"), "utf8"), sandbox, {
-    filename: "site-core.js"
-  });
-  vm.runInContext(fs.readFileSync(path.join(root, "assets/chapter-titles.js"), "utf8"), sandbox, {
-    filename: "chapter-titles.js"
-  });
+  for (const file of ["assets/quiz-bts.js", "assets/quiz-1stmg.js", "assets/quiz-sup.js", "assets/site-core.js", "assets/chapter-titles.js"]) {
+    vm.runInContext(fs.readFileSync(path.join(root, file), "utf8"), sandbox, { filename: file });
+  }
   return { bank: sandbox.window.QUIZ_BANK, core: sandbox.window.CahiersCore, titles: sandbox.window.CahiersChapterTitles || {} };
+}
+
+function educationalLevel(courseId) {
+  if (courseId.startsWith("1stmg")) return "Lycée";
+  if (courseId.startsWith("sup-")) return "Enseignement supérieur";
+  return "BTS";
 }
 
 function chapterHeading(courseId, chapterId, titles) {
@@ -33,7 +33,7 @@ function buildPage(core, course, chapters, titles) {
   const questionCount = chapterIds.reduce((total, chapterId) => total + chapters[chapterId].length, 0);
   const chapterCount = chapterIds.length;
   const title = `${course.name} : réviser les ${chapterCount} chapitres et ${questionCount} QCM corrigés`;
-  const description = `${course.name} : ${chapterCount} chapitres et ${questionCount} QCM corrigés avec règle pédagogique. Recherche locale, scores conservés sur l'appareil, sans compte ni traceur. Aucun réseau.`;
+  const description = course.resume || `${course.name} : ${chapterCount} chapitres et ${questionCount} QCM corrigés avec règle pédagogique. Recherche locale, scores conservés sur l'appareil, sans compte ni traceur. Aucun réseau.`;
   if (title.length < 50 || title.length > 65) {
     throw new Error(`Titre hors cible pour ${course.id}: ${title.length} caractères`);
   }
@@ -64,7 +64,7 @@ ${questions}
     description,
     inLanguage: "fr",
     isAccessibleForFree: true,
-    educationalLevel: "BTS",
+    educationalLevel: educationalLevel(course.id),
     provider: {
       "@type": "Organization",
       name: "Cahiers Simonnot"

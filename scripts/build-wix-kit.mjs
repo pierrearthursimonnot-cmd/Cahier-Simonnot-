@@ -12,6 +12,11 @@ const PAGES = [
   "bts-cejm.html",
   "bts-ndrc.html",
   "bts-sam.html",
+  "1stmg-droit.html",
+  "1stmg-eco.html",
+  "1stmg-mgmt.html",
+  "sup-strategie.html",
+  "sup-luxe.html",
   "tableau-de-bord.html",
   "mentions-legales.html",
   "offline.html"
@@ -50,7 +55,7 @@ function readPage(file) {
 function loadBank() {
   const sandbox = { window: {} };
   vm.createContext(sandbox);
-  for (const file of ["assets/quiz-bts.js", "assets/site-core.js", "assets/chapter-titles.js"]) {
+  for (const file of ["assets/quiz-bts.js", "assets/quiz-1stmg.js", "assets/quiz-sup.js", "assets/site-core.js", "assets/chapter-titles.js"]) {
     vm.runInContext(fs.readFileSync(path.join(root, file), "utf8"), sandbox, { filename: file });
   }
   return {
@@ -113,7 +118,7 @@ function collectionRows() {
   };
 
   add("parcours", [
-    ["id_parcours", "Texte", "oui", "Identifiant stable : bts-cejm, bts-ndrc, bts-sam"],
+    ["id_parcours", "Texte", "oui", "Identifiant stable : bts-cejm, bts-ndrc, bts-sam, 1stmg-droit, 1stmg-eco, 1stmg-mgmt, sup-strategie, sup-luxe"],
     ["nom", "Texte", "oui", "Nom affiché du parcours, repris de site-core.js"],
     ["code_court", "Texte", "oui", "Badge de trois à quatre lettres"],
     ["ordre", "Nombre", "oui", "Ordre d'affichage, 1 à 3"],
@@ -133,7 +138,7 @@ function collectionRows() {
     ["id_question", "Texte", "oui", "parcours-chapitre-index, par exemple bts-cejm-ch01-01"],
     ["parcours", "Référence parcours", "oui", "Parcours parent"],
     ["chapitre", "Référence chapitres", "oui", "Chapitre parent"],
-    ["enonce", "Texte", "oui", "Énoncé repris mot pour mot de quiz-bts.js"],
+    ["enonce", "Texte", "oui", "Énoncé repris mot pour mot des banques quiz-bts.js, quiz-1stmg.js et quiz-sup.js"],
     ["option_a", "Texte", "oui", "Première proposition"],
     ["option_b", "Texte", "oui", "Deuxième proposition"],
     ["option_c", "Texte", "oui", "Troisième proposition"],

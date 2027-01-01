@@ -13,7 +13,11 @@ Dépôt public contenant les fichiers du portail pédagogique validés technique
 - `assets/quiz-bts.js`, `assets/quiz-1stmg.js`, `assets/quiz-sup.js`, `assets/quiz-ses.js` et `assets/quiz-tstmg.js` : banques de 970 QCM pour 11 parcours (BTS CEJM, NDRC et SAM ; 1re STMG droit, éco et management ; SES Seconde ; Terminale STMG droit et éco ; supérieur Stratégie & Sourcing et Univers du Luxe).
 - `sw.js`, `manifest.webmanifest`, `offline.html`, `assets/pwa-register.js`, `assets/icon.svg` : app-shell hors ligne, installation sur écran d'accueil et page de repli.
 - `assets/youtube-lite-rgpd.js`, `assets/consent-analytics.js` : façade vidéo sans cookie et coupe-circuit de mesure d'audience.
-- `assets/docs-links.js`, `assets/icons-sprite.svg`, `mentions-legales.html` : liens vers les supports Google Docs, sprite d'icônes et modèle de mentions légales.
+- `assets/docs-links.js`, `assets/icons-sprite.svg`, `mentions-legales.html` : liens vers les supports Google Docs, sprite d'icônes et mentions légales conformes au modèle LCEN art. 6-III-2 (édition à titre strictement non professionnel, anonymat public préservé, aucune donnée nominative publiée).
+- `confidentialite.html`, `accessibilite.html` : politique RGPD « zéro collecte serveur » (stockage local inventorié, façade YouTube sans cookie, purge locale) et engagement d'accessibilité RGAA 4.1 / WCAG 2.1 AA, toutes deux en `noindex, follow` pour la première et indexées pour la seconde.
+- `plan-du-site.html`, `glossaire.html`, `methodologie.html` : pôles transversaux obligatoires du référentiel — arborescence indexable, glossaire unifié filtrable par matière (`assets/glossaire.js`) et portail méthodologique des 7 fiches d'épreuves (M1 à M7).
+- `sitemap.xml` : plan de site racine (accueil, 11 parcours, pages éditoriales transversales), référencé par `robots.txt` via la directive `Sitemap:`.
+- `scripts/audit-anonymity.mjs` : gatekeeper n°02 du référentiel, bloque la publication en cas de fuite d'identité (courriel personnel, téléphone FR, SIREN/SIRET, plus la liste d'exclusion locale non versionnée `scripts/anonymity-denylist.local.json`).
 - `scripts/audit-css.mjs` : détection et purge des règles CSS mortes, avec constat sur la feuille courante.
 - `tableau-de-bord.html` : suivi de progression local, en `noindex`, avec panier de rattrapage et code de progression.
 - `assets/student-passport.js` : code de progression base64url signé par CRC16, fusion des scores, export et import `.cahier`.
@@ -46,7 +50,8 @@ Dépôt public contenant les fichiers du portail pédagogique validés technique
 - `tests/publication-tests.mjs` : 10 tests de la publication, de l'idempotence des sorties et de l'audit des adresses externes.
 - `tests/wix-kit-tests.mjs` : 11 tests du kit Wix, de la cohérence SEO et des volumes, du modèle CMS et de l'absence de secret.
 - `tests/media-bank-tests.mjs` : 4 tests du registre multimédia : couverture exacte des 97 chapitres, contrat des champs, titres sourcés, absence de precache et de placeholder.
-- `robots.txt` : règles de crawling, ouvertes aux moteurs légitimes.
+- `robots.txt` : règles de crawling ouvertes aux moteurs légitimes et directive `Sitemap:` vers `sitemap.xml`.
+- `tests/legal-pages-tests.mjs` : 9 tests des pages légales et transversales, du pied de page légal commun, du sitemap, du précache et de l'audit d'anonymat.
 - `.github/workflows/ci.yml` : un workflow unique, syntaxe, suites, audits et scan de production à chaque poussée.
 
 ## Contrat de progression version 2
@@ -165,7 +170,7 @@ Le service worker accepte un message `SKIP_WAITING`, ce qui permet d'activer une
 
 Le thème suit le réglage du système par défaut. Le bouton d'en-tête parcourt `automatique`, `clair` puis `sombre` et conserve le choix dans la clé `portail_acad_theme`. En mode automatique, la page retire l'attribut `data-theme` pour laisser parler `prefers-color-scheme` ; un choix explicite écrit `data-theme="light"` ou `data-theme="dark"`, servi par un jeu de jetons dédié. L'impression neutralise ces jetons, quel que soit le thème choisi. Les fiches statiques, la page de mentions légales et la page hors ligne restent sans script, par choix de politique de sécurité, et suivent donc le réglage du système.
 
-`assets/icons-sprite.svg` fournit 12 symboles vectoriels sous 4 Ko. `assets/docs-links.js` normalise un lien Google Docs vers `/preview` et masque totalement la zone quand aucun lien n'est renseigné : le registre est vide par défaut, aucune URL fictive n'est versionnée. `mentions-legales.html` est un modèle dont les champs d'identité restent entre crochets, à compléter avant publication.
+`assets/icons-sprite.svg` fournit 12 symboles vectoriels sous 4 Ko. `assets/docs-links.js` normalise un lien Google Docs vers `/preview` et masque totalement la zone quand aucun lien n'est renseigné : le registre est vide par défaut, aucune URL fictive n'est versionnée. `mentions-legales.html` applique le modèle prêt à publier du référentiel maître : édition à titre non professionnel (art. 6-III-2 LCEN), contact par courriel fonctionnel neutre, coordonnées de l'hébergeur entre crochets à compléter à la souscription, clauses d'indépendance institutionnelle, de propriété intellectuelle et de marques tierces. Aucune identité nominative n'y figure, conformément au pare-feu d'anonymat contrôlé par `scripts/audit-anonymity.mjs`.
 
 ## Kit d'import Wix
 

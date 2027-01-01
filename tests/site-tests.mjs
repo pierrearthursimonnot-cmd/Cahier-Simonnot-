@@ -224,7 +224,8 @@ test("Les pages de cours générées sont à jour et le plan de site se construi
   const sitemap = spawnSync(process.execPath, ["scripts/build-sitemap.mjs", "--base-url", "https://exemple.fr"], { cwd: root, encoding: "utf8" });
   assert.equal(sitemap.status, 0, sitemap.stderr);
   assert.ok(sitemap.stdout.includes("https://exemple.fr/bts-cejm.html"));
-  assert.equal((sitemap.stdout.match(/<loc>/g) || []).length, core.courses.length + 1);
+  // Accueil + un URL par parcours + les 4 pages éditoriales transversales (glossaire, méthodologie, plan du site, accessibilité).
+  assert.equal((sitemap.stdout.match(/<loc>/g) || []).length, core.courses.length + 5);
   const missing = spawnSync(process.execPath, ["scripts/build-sitemap.mjs"], { cwd: root, encoding: "utf8" });
   assert.notEqual(missing.status, 0);
 });

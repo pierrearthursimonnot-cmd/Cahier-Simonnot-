@@ -90,7 +90,7 @@ test("Le plan SEO couvre les douze pages et respecte les longueurs", () => {
     assert.ok(fiche.description.length >= 150, `Description trop courte : ${fiche.fichier}`);
   }
   const noindex = seo.filter((row) => row.robots.includes("noindex")).map((row) => row.fichier).sort();
-  assert.deepEqual(noindex, ["offline.html", "tableau-de-bord.html"]);
+  assert.deepEqual(noindex, ["mentions-legales.html", "offline.html", "tableau-de-bord.html"]);
 });
 
 test("Les volumes du kit correspondent à la banque de QCM", () => {

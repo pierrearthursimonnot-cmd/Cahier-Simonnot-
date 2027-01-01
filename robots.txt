@@ -1,5 +1,8 @@
 User-agent: *
 Allow: /
 
-# Les fiches de revision et l'accueil sont ouvertes a l'indexation.
-# Le futur tableau-de-bord.html portera une directive noindex dans sa balise meta.
+# Les pages éditoriales (accueil, parcours, glossaire, méthodologie, plan du site,
+# accessibilité) sont ouvertes à l'indexation via sitemap.xml.
+# Les pages non indexées portent une directive noindex dans leur balise meta :
+# mentions-legales.html, confidentialite.html, tableau-de-bord.html, offline.html.
+Sitemap: https://pierrearthursimonnot-cmd.github.io/Cahier-Simonnot-/sitemap.xml

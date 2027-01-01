@@ -72,7 +72,7 @@ function matricePour(courseId) {
 function loadBank() {
   const sandbox = { window: {} };
   vm.createContext(sandbox);
-  for (const file of [...BANK_FILES, "assets/site-core.js", "assets/chapter-titles.js"]) {
+  for (const file of [...BANK_FILES, "assets/site-core.js", "assets/chapter-titles.js", "assets/media-bank.js"]) {
     vm.runInContext(fs.readFileSync(path.join(root, file), "utf8"), sandbox, { filename: file });
   }
   return sandbox.window;
@@ -156,6 +156,7 @@ function main() {
   const bank = win.QUIZ_BANK;
   const core = win.CahiersCore;
   const titles = win.CahiersChapterTitles || {};
+  const mediaBank = win.MEDIA_BANK || {};
 
   const data = {};
   for (const course of core.courses) {
@@ -163,13 +164,11 @@ function main() {
     if (!chapters) continue;
     data[course.id] = {};
     for (const chapterId of Object.keys(chapters).sort()) {
-      data[course.id][chapterId] = buildChapterContent(
-        course.id,
-        course.name,
-        chapterId,
-        chapters[chapterId],
-        titles[course.id] && titles[course.id][chapterId]
-      );
+      const media = (mediaBank[course.id] && mediaBank[course.id][chapterId]) || {};
+      data[course.id][chapterId] = {
+        ...buildChapterContent(course.id, course.name, chapterId, chapters[chapterId], titles[course.id] && titles[course.id][chapterId]),
+        media: { youtubeId: media.youtubeId || "", audioUrl: media.audioUrl || "", audioDuration: media.audioDuration || "" }
+      };
     }
   }
 

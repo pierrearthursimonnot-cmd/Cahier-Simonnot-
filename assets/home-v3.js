@@ -250,6 +250,8 @@ window.addEventListener("DOMContentLoaded", () => {
     return `
       <p class="hero-intro">${escapeHtml(content.accroche)}</p>
       <img src="${schemaUrl}" alt="Schéma de synthèse du chapitre" width="800" height="540" style="max-width:100%;height:auto;border:1px solid var(--border);border-radius:12px">
+      <div id="media-video" class="media-video"></div>
+      <div id="media-audio" class="media-audio"></div>
       <h3>Flashcards « Par Cœur »</h3>
       <div class="flashcard-list">${flashcards}</div>`;
   }
@@ -294,7 +296,39 @@ window.addEventListener("DOMContentLoaded", () => {
     return "";
   }
 
+  function mountMedia(panel) {
+    const content = chapterContent();
+    const media = (content && content.media) || {};
+    const videoSlot = panel.querySelector("#media-video");
+    if (videoSlot && media.youtubeId && window.YoutubeLite) {
+      const label = `la capsule vidéo du chapitre ${chapterNumber(readerState.chapterId)}`;
+      window.YoutubeLite.mount(videoSlot, { videoId: media.youtubeId, label, document });
+      const info = document.createElement("p");
+      info.className = "media-info";
+      info.textContent = "Lecture externe YouTube (mode sans cookie publicitaire, youtube-nocookie.com). En cliquant sur Lire, votre navigateur établira une connexion directe avec les serveurs de YouTube (Google Ireland Ltd).";
+      videoSlot.appendChild(info);
+    }
+    const audioSlot = panel.querySelector("#media-audio");
+    if (audioSlot && media.audioUrl) {
+      const bar = document.createElement("div");
+      bar.className = "audio-bar";
+      bar.setAttribute("role", "region");
+      bar.setAttribute("aria-label", "Lecteur audio de synthèse du chapitre");
+      const audio = document.createElement("audio");
+      audio.controls = true;
+      audio.preload = "none";
+      audio.src = media.audioUrl;
+      const label = document.createElement("span");
+      label.className = "audio-bar-label";
+      label.textContent = `Capsule audio du chapitre ${chapterNumber(readerState.chapterId)}${media.audioDuration ? ` (${media.audioDuration})` : ""}`;
+      bar.appendChild(label);
+      bar.appendChild(audio);
+      audioSlot.appendChild(bar);
+    }
+  }
+
   function bindTempsPanel(panel) {
+    if (readerState.tab === "essentiel") mountMedia(panel);
     for (const item of panel.querySelectorAll(".vrai-faux-item")) {
       const index = Number(item.dataset.index);
       const content = chapterContent();

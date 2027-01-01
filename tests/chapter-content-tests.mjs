@@ -76,3 +76,24 @@ test("La charte §8.2 est appliquée (jetons jour/nuit de la note)", () => {
     assert.ok(css.includes(token), `Jeton sombre absent : ${token}`);
   }
 });
+
+test("Le câblage média est prêt (façade nocookie + barre audio) dans l'onglet Essentiel", () => {
+  const home = read("assets/home-v3.js");
+  assert.ok(home.includes("mountMedia"), "mountMedia présent");
+  assert.ok(home.includes("content.media"), "Médias lus depuis le contenu généré (registre hors page)");
+  assert.ok(home.includes("YoutubeLite.mount"), "Façade vidéo RGPD montée au clic");
+  assert.ok(read("assets/youtube-lite-rgpd.js").includes("youtube-nocookie.com"), "Domaine sans cookie");
+  assert.ok(read("assets/styles.css").includes(".audio-bar"), "Barre audio stylée");
+  const index = read("index.html");
+  assert.ok(index.includes("assets/youtube-lite-rgpd.js"), "Façade vidéo chargée par l'accueil");
+  assert.ok(!index.includes("media-bank.js"), "Le registre média reste hors des pages (donnée embarquée dans chapter-content.js)");
+  const generated = read("assets/chapter-content.js");
+  assert.ok(generated.includes('"media"'), "Bloc média présent dans le contenu généré");
+});
+
+test("Les micro-interactions §8.6 sont sobres et coupées si réduction d'animations", () => {
+  const css = read("assets/styles.css");
+  assert.ok(css.includes("transition: transform 120ms"), "Retour tactile 120 ms");
+  assert.ok(css.includes("prefers-reduced-motion: reduce"), "Respect de la préférence système");
+  assert.ok(css.includes(":focus-visible"), "Anneau de focus clavier visible");
+});

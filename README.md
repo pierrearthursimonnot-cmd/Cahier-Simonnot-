@@ -259,3 +259,5 @@ Aucune licence open source n'a été ajoutée à ce stade. Ce README ne donne pa
 - Lecteur « 4 temps » (`assets/home-v3.js`) : onglets 1. Essentiel & Médias (schéma + flashcards), 2. Cours structuré (encadrés + synthèse), 3. Méthode & Cas (V/F + atelier pas-à-pas), 4. Quiz 10.
 - Charte §8.2 appliquée : jetons exacts de la note en clair (`#FAFBFD`, `#0F172A`, `#0B1E3F`, `#1D4ED8`, `#8A620A`, `#AE8112`) et sombre (`#0A101D`, `#121C2E`, `#E5C158`, `#D4AF37`), grille Bento des parcours.
 - `tests/chapter-content-tests.mjs` : 5 tests de la couche éditoriale et de la charte.
+- Câblage média §8.5 dans l'onglet « Essentiel » : façade YouTube `youtube-nocookie.com` montée au clic (avec mention d'information préalable RGPD) et barre audio du chapitre. Les médias transitent par `chapter-content.js` (bloc `media` embarqué depuis `assets/media-bank.js` à la génération), le registre reste hors des pages HTML ; dès que le pilote renseigne `youtubeId`/`audioUrl`, les lecteurs s'activent sans rupture.
+- Micro-interactions §8.6 : transitions 120-220 ms, anneau de focus `:focus-visible` double, respect natif de `prefers-reduced-motion`.

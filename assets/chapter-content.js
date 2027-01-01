@@ -108,6 +108,11 @@ window.CHAPTER_CONTENT = {
      "Mineure : application de la règle aux faits",
      "Solution juridique (conclusion motivée)"
     ]
+   },
+   "media": {
+    "youtubeId": "",
+    "audioUrl": "",
+    "audioDuration": ""
    }
   },
   "ch02": {
@@ -210,6 +215,11 @@ window.CHAPTER_CONTENT = {
      "Mineure : application de la règle aux faits",
      "Solution juridique (conclusion motivée)"
     ]
+   },
+   "media": {
+    "youtubeId": "",
+    "audioUrl": "",
+    "audioDuration": ""
    }
   },
   "ch03": {
@@ -312,6 +322,11 @@ window.CHAPTER_CONTENT = {
      "Mineure : application de la règle aux faits",
      "Solution juridique (conclusion motivée)"
     ]
+   },
+   "media": {
+    "youtubeId": "",
+    "audioUrl": "",
+    "audioDuration": ""
    }
   },
   "ch04": {
@@ -414,6 +429,11 @@ window.CHAPTER_CONTENT = {
      "Mineure : application de la règle aux faits",
      "Solution juridique (conclusion motivée)"
     ]
+   },
+   "media": {
+    "youtubeId": "",
+    "audioUrl": "",
+    "audioDuration": ""
    }
   },
   "ch05": {
@@ -516,6 +536,11 @@ window.CHAPTER_CONTENT = {
      "Mineure : application de la règle aux faits",
      "Solution juridique (conclusion motivée)"
     ]
+   },
+   "media": {
+    "youtubeId": "",
+    "audioUrl": "",
+    "audioDuration": ""
    }
   },
   "ch06": {
@@ -618,6 +643,11 @@ window.CHAPTER_CONTENT = {
      "Mineure : application de la règle aux faits",
      "Solution juridique (conclusion motivée)"
     ]
+   },
+   "media": {
+    "youtubeId": "",
+    "audioUrl": "",
+    "audioDuration": ""
    }
   },
   "ch07": {
@@ -720,6 +750,11 @@ window.CHAPTER_CONTENT = {
      "Mineure : application de la règle aux faits",
      "Solution juridique (conclusion motivée)"
     ]
+   },
+   "media": {
+    "youtubeId": "",
+    "audioUrl": "",
+    "audioDuration": ""
    }
   },
   "ch08": {
@@ -822,6 +857,11 @@ window.CHAPTER_CONTENT = {
      "Mineure : application de la règle aux faits",
      "Solution juridique (conclusion motivée)"
     ]
+   },
+   "media": {
+    "youtubeId": "",
+    "audioUrl": "",
+    "audioDuration": ""
    }
   },
   "ch09": {
@@ -924,6 +964,11 @@ window.CHAPTER_CONTENT = {
      "Mineure : application de la règle aux faits",
      "Solution juridique (conclusion motivée)"
     ]
+   },
+   "media": {
+    "youtubeId": "",
+    "audioUrl": "",
+    "audioDuration": ""
    }
   },
   "ch10": {
@@ -1026,6 +1071,11 @@ window.CHAPTER_CONTENT = {
      "Mineure : application de la règle aux faits",
      "Solution juridique (conclusion motivée)"
     ]
+   },
+   "media": {
+    "youtubeId": "",
+    "audioUrl": "",
+    "audioDuration": ""
    }
   },
   "ch11": {
@@ -1128,6 +1178,11 @@ window.CHAPTER_CONTENT = {
      "Mineure : application de la règle aux faits",
      "Solution juridique (conclusion motivée)"
     ]
+   },
+   "media": {
+    "youtubeId": "",
+    "audioUrl": "",
+    "audioDuration": ""
    }
   },
   "ch12": {
@@ -1230,6 +1285,11 @@ window.CHAPTER_CONTENT = {
      "Mineure : application de la règle aux faits",
      "Solution juridique (conclusion motivée)"
     ]
+   },
+   "media": {
+    "youtubeId": "",
+    "audioUrl": "",
+    "audioDuration": ""
    }
   }
  },
@@ -1334,6 +1394,11 @@ window.CHAPTER_CONTENT = {
      "Interprétation opérationnelle",
      "Décision et préconisation"
     ]
+   },
+   "media": {
+    "youtubeId": "",
+    "audioUrl": "",
+    "audioDuration": ""
    }
   },
   "ch02": {
@@ -1436,6 +1501,11 @@ window.CHAPTER_CONTENT = {
      "Interprétation opérationnelle",
      "Décision et préconisation"
     ]
+   },
+   "media": {
+    "youtubeId": "",
+    "audioUrl": "",
+    "audioDuration": ""
    }
   },
   "ch03": {
@@ -1538,6 +1608,11 @@ window.CHAPTER_CONTENT = {
      "Interprétation opérationnelle",
      "Décision et préconisation"
     ]
+   },
+   "media": {
+    "youtubeId": "",
+    "audioUrl": "",
+    "audioDuration": ""
    }
   },
   "ch04": {
@@ -1640,6 +1715,11 @@ window.CHAPTER_CONTENT = {
      "Interprétation opérationnelle",
      "Décision et préconisation"
     ]
+   },
+   "media": {
+    "youtubeId": "",
+    "audioUrl": "",
+    "audioDuration": ""
    }
   },
   "ch05": {
@@ -1742,6 +1822,11 @@ window.CHAPTER_CONTENT = {
      "Interprétation opérationnelle",
      "Décision et préconisation"
     ]
+   },
+   "media": {
+    "youtubeId": "",
+    "audioUrl": "",
+    "audioDuration": ""
    }
   },
   "ch06": {
@@ -1844,6 +1929,11 @@ window.CHAPTER_CONTENT = {
      "Interprétation opérationnelle",
      "Décision et préconisation"
     ]
+   },
+   "media": {
+    "youtubeId": "",
+    "audioUrl": "",
+    "audioDuration": ""
    }
   },
   "ch07": {
@@ -1946,6 +2036,11 @@ window.CHAPTER_CONTENT = {
      "Interprétation opérationnelle",
      "Décision et préconisation"
     ]
+   },
+   "media": {
+    "youtubeId": "",
+    "audioUrl": "",
+    "audioDuration": ""
    }
   },
   "ch08": {
@@ -2048,6 +2143,11 @@ window.CHAPTER_CONTENT = {
      "Interprétation opérationnelle",
      "Décision et préconisation"
     ]
+   },
+   "media": {
+    "youtubeId": "",
+    "audioUrl": "",
+    "audioDuration": ""
    }
   }
  },
@@ -2152,6 +2252,11 @@ window.CHAPTER_CONTENT = {
      "Préconisation stratégique justifiée",
      "Limites et conditions de mise en œuvre"
     ]
+   },
+   "media": {
+    "youtubeId": "",
+    "audioUrl": "",
+    "audioDuration": ""
    }
   },
   "ch02": {
@@ -2254,6 +2359,11 @@ window.CHAPTER_CONTENT = {
      "Préconisation stratégique justifiée",
      "Limites et conditions de mise en œuvre"
     ]
+   },
+   "media": {
+    "youtubeId": "",
+    "audioUrl": "",
+    "audioDuration": ""
    }
   },
   "ch03": {
@@ -2356,6 +2466,11 @@ window.CHAPTER_CONTENT = {
      "Préconisation stratégique justifiée",
      "Limites et conditions de mise en œuvre"
     ]
+   },
+   "media": {
+    "youtubeId": "",
+    "audioUrl": "",
+    "audioDuration": ""
    }
   },
   "ch04": {
@@ -2458,6 +2573,11 @@ window.CHAPTER_CONTENT = {
      "Préconisation stratégique justifiée",
      "Limites et conditions de mise en œuvre"
     ]
+   },
+   "media": {
+    "youtubeId": "",
+    "audioUrl": "",
+    "audioDuration": ""
    }
   },
   "ch05": {
@@ -2560,6 +2680,11 @@ window.CHAPTER_CONTENT = {
      "Préconisation stratégique justifiée",
      "Limites et conditions de mise en œuvre"
     ]
+   },
+   "media": {
+    "youtubeId": "",
+    "audioUrl": "",
+    "audioDuration": ""
    }
   }
  },
@@ -2664,6 +2789,11 @@ window.CHAPTER_CONTENT = {
      "Mineure : application de la règle aux faits",
      "Solution juridique (conclusion motivée)"
     ]
+   },
+   "media": {
+    "youtubeId": "",
+    "audioUrl": "",
+    "audioDuration": ""
    }
   },
   "ch02": {
@@ -2766,6 +2896,11 @@ window.CHAPTER_CONTENT = {
      "Mineure : application de la règle aux faits",
      "Solution juridique (conclusion motivée)"
     ]
+   },
+   "media": {
+    "youtubeId": "",
+    "audioUrl": "",
+    "audioDuration": ""
    }
   },
   "ch03": {
@@ -2868,6 +3003,11 @@ window.CHAPTER_CONTENT = {
      "Mineure : application de la règle aux faits",
      "Solution juridique (conclusion motivée)"
     ]
+   },
+   "media": {
+    "youtubeId": "",
+    "audioUrl": "",
+    "audioDuration": ""
    }
   },
   "ch04": {
@@ -2970,6 +3110,11 @@ window.CHAPTER_CONTENT = {
      "Mineure : application de la règle aux faits",
      "Solution juridique (conclusion motivée)"
     ]
+   },
+   "media": {
+    "youtubeId": "",
+    "audioUrl": "",
+    "audioDuration": ""
    }
   },
   "ch05": {
@@ -3072,6 +3217,11 @@ window.CHAPTER_CONTENT = {
      "Mineure : application de la règle aux faits",
      "Solution juridique (conclusion motivée)"
     ]
+   },
+   "media": {
+    "youtubeId": "",
+    "audioUrl": "",
+    "audioDuration": ""
    }
   },
   "ch06": {
@@ -3174,6 +3324,11 @@ window.CHAPTER_CONTENT = {
      "Mineure : application de la règle aux faits",
      "Solution juridique (conclusion motivée)"
     ]
+   },
+   "media": {
+    "youtubeId": "",
+    "audioUrl": "",
+    "audioDuration": ""
    }
   },
   "ch07": {
@@ -3276,6 +3431,11 @@ window.CHAPTER_CONTENT = {
      "Mineure : application de la règle aux faits",
      "Solution juridique (conclusion motivée)"
     ]
+   },
+   "media": {
+    "youtubeId": "",
+    "audioUrl": "",
+    "audioDuration": ""
    }
   },
   "ch08": {
@@ -3378,6 +3538,11 @@ window.CHAPTER_CONTENT = {
      "Mineure : application de la règle aux faits",
      "Solution juridique (conclusion motivée)"
     ]
+   },
+   "media": {
+    "youtubeId": "",
+    "audioUrl": "",
+    "audioDuration": ""
    }
   },
   "ch09": {
@@ -3480,6 +3645,11 @@ window.CHAPTER_CONTENT = {
      "Mineure : application de la règle aux faits",
      "Solution juridique (conclusion motivée)"
     ]
+   },
+   "media": {
+    "youtubeId": "",
+    "audioUrl": "",
+    "audioDuration": ""
    }
   }
  },
@@ -3584,6 +3754,11 @@ window.CHAPTER_CONTENT = {
      "Illustration : fait, statistique sourcée et datée",
      "Lecture d'indicateur : indice, taux d'évolution, part en %"
     ]
+   },
+   "media": {
+    "youtubeId": "",
+    "audioUrl": "",
+    "audioDuration": ""
    }
   },
   "ch02": {
@@ -3686,6 +3861,11 @@ window.CHAPTER_CONTENT = {
      "Illustration : fait, statistique sourcée et datée",
      "Lecture d'indicateur : indice, taux d'évolution, part en %"
     ]
+   },
+   "media": {
+    "youtubeId": "",
+    "audioUrl": "",
+    "audioDuration": ""
    }
   },
   "ch03": {
@@ -3788,6 +3968,11 @@ window.CHAPTER_CONTENT = {
      "Illustration : fait, statistique sourcée et datée",
      "Lecture d'indicateur : indice, taux d'évolution, part en %"
     ]
+   },
+   "media": {
+    "youtubeId": "",
+    "audioUrl": "",
+    "audioDuration": ""
    }
   },
   "ch04": {
@@ -3890,6 +4075,11 @@ window.CHAPTER_CONTENT = {
      "Illustration : fait, statistique sourcée et datée",
      "Lecture d'indicateur : indice, taux d'évolution, part en %"
     ]
+   },
+   "media": {
+    "youtubeId": "",
+    "audioUrl": "",
+    "audioDuration": ""
    }
   },
   "ch05": {
@@ -3992,6 +4182,11 @@ window.CHAPTER_CONTENT = {
      "Illustration : fait, statistique sourcée et datée",
      "Lecture d'indicateur : indice, taux d'évolution, part en %"
     ]
+   },
+   "media": {
+    "youtubeId": "",
+    "audioUrl": "",
+    "audioDuration": ""
    }
   },
   "ch06": {
@@ -4094,6 +4289,11 @@ window.CHAPTER_CONTENT = {
      "Illustration : fait, statistique sourcée et datée",
      "Lecture d'indicateur : indice, taux d'évolution, part en %"
     ]
+   },
+   "media": {
+    "youtubeId": "",
+    "audioUrl": "",
+    "audioDuration": ""
    }
   },
   "ch07": {
@@ -4196,6 +4396,11 @@ window.CHAPTER_CONTENT = {
      "Illustration : fait, statistique sourcée et datée",
      "Lecture d'indicateur : indice, taux d'évolution, part en %"
     ]
+   },
+   "media": {
+    "youtubeId": "",
+    "audioUrl": "",
+    "audioDuration": ""
    }
   },
   "ch08": {
@@ -4298,6 +4503,11 @@ window.CHAPTER_CONTENT = {
      "Illustration : fait, statistique sourcée et datée",
      "Lecture d'indicateur : indice, taux d'évolution, part en %"
     ]
+   },
+   "media": {
+    "youtubeId": "",
+    "audioUrl": "",
+    "audioDuration": ""
    }
   },
   "ch09": {
@@ -4400,6 +4610,11 @@ window.CHAPTER_CONTENT = {
      "Illustration : fait, statistique sourcée et datée",
      "Lecture d'indicateur : indice, taux d'évolution, part en %"
     ]
+   },
+   "media": {
+    "youtubeId": "",
+    "audioUrl": "",
+    "audioDuration": ""
    }
   }
  },
@@ -4504,6 +4719,11 @@ window.CHAPTER_CONTENT = {
      "Préconisation stratégique justifiée",
      "Limites et conditions de mise en œuvre"
     ]
+   },
+   "media": {
+    "youtubeId": "",
+    "audioUrl": "",
+    "audioDuration": ""
    }
   },
   "ch02": {
@@ -4606,6 +4826,11 @@ window.CHAPTER_CONTENT = {
      "Préconisation stratégique justifiée",
      "Limites et conditions de mise en œuvre"
     ]
+   },
+   "media": {
+    "youtubeId": "",
+    "audioUrl": "",
+    "audioDuration": ""
    }
   },
   "ch03": {
@@ -4708,6 +4933,11 @@ window.CHAPTER_CONTENT = {
      "Préconisation stratégique justifiée",
      "Limites et conditions de mise en œuvre"
     ]
+   },
+   "media": {
+    "youtubeId": "",
+    "audioUrl": "",
+    "audioDuration": ""
    }
   },
   "ch04": {
@@ -4810,6 +5040,11 @@ window.CHAPTER_CONTENT = {
      "Préconisation stratégique justifiée",
      "Limites et conditions de mise en œuvre"
     ]
+   },
+   "media": {
+    "youtubeId": "",
+    "audioUrl": "",
+    "audioDuration": ""
    }
   },
   "ch05": {
@@ -4912,6 +5147,11 @@ window.CHAPTER_CONTENT = {
      "Préconisation stratégique justifiée",
      "Limites et conditions de mise en œuvre"
     ]
+   },
+   "media": {
+    "youtubeId": "",
+    "audioUrl": "",
+    "audioDuration": ""
    }
   },
   "ch06": {
@@ -5014,6 +5254,11 @@ window.CHAPTER_CONTENT = {
      "Préconisation stratégique justifiée",
      "Limites et conditions de mise en œuvre"
     ]
+   },
+   "media": {
+    "youtubeId": "",
+    "audioUrl": "",
+    "audioDuration": ""
    }
   },
   "ch07": {
@@ -5116,6 +5361,11 @@ window.CHAPTER_CONTENT = {
      "Préconisation stratégique justifiée",
      "Limites et conditions de mise en œuvre"
     ]
+   },
+   "media": {
+    "youtubeId": "",
+    "audioUrl": "",
+    "audioDuration": ""
    }
   },
   "ch08": {
@@ -5218,6 +5468,11 @@ window.CHAPTER_CONTENT = {
      "Préconisation stratégique justifiée",
      "Limites et conditions de mise en œuvre"
     ]
+   },
+   "media": {
+    "youtubeId": "",
+    "audioUrl": "",
+    "audioDuration": ""
    }
   }
  },
@@ -5322,6 +5577,11 @@ window.CHAPTER_CONTENT = {
      "Préconisation stratégique justifiée",
      "Limites et conditions de mise en œuvre"
     ]
+   },
+   "media": {
+    "youtubeId": "",
+    "audioUrl": "",
+    "audioDuration": ""
    }
   },
   "ch02": {
@@ -5424,6 +5684,11 @@ window.CHAPTER_CONTENT = {
      "Préconisation stratégique justifiée",
      "Limites et conditions de mise en œuvre"
     ]
+   },
+   "media": {
+    "youtubeId": "",
+    "audioUrl": "",
+    "audioDuration": ""
    }
   },
   "ch03": {
@@ -5526,6 +5791,11 @@ window.CHAPTER_CONTENT = {
      "Préconisation stratégique justifiée",
      "Limites et conditions de mise en œuvre"
     ]
+   },
+   "media": {
+    "youtubeId": "",
+    "audioUrl": "",
+    "audioDuration": ""
    }
   },
   "ch04": {
@@ -5628,6 +5898,11 @@ window.CHAPTER_CONTENT = {
      "Préconisation stratégique justifiée",
      "Limites et conditions de mise en œuvre"
     ]
+   },
+   "media": {
+    "youtubeId": "",
+    "audioUrl": "",
+    "audioDuration": ""
    }
   },
   "ch05": {
@@ -5730,6 +6005,11 @@ window.CHAPTER_CONTENT = {
      "Préconisation stratégique justifiée",
      "Limites et conditions de mise en œuvre"
     ]
+   },
+   "media": {
+    "youtubeId": "",
+    "audioUrl": "",
+    "audioDuration": ""
    }
   },
   "ch06": {
@@ -5832,6 +6112,11 @@ window.CHAPTER_CONTENT = {
      "Préconisation stratégique justifiée",
      "Limites et conditions de mise en œuvre"
     ]
+   },
+   "media": {
+    "youtubeId": "",
+    "audioUrl": "",
+    "audioDuration": ""
    }
   },
   "ch07": {
@@ -5934,6 +6219,11 @@ window.CHAPTER_CONTENT = {
      "Préconisation stratégique justifiée",
      "Limites et conditions de mise en œuvre"
     ]
+   },
+   "media": {
+    "youtubeId": "",
+    "audioUrl": "",
+    "audioDuration": ""
    }
   },
   "ch08": {
@@ -6036,6 +6326,11 @@ window.CHAPTER_CONTENT = {
      "Préconisation stratégique justifiée",
      "Limites et conditions de mise en œuvre"
     ]
+   },
+   "media": {
+    "youtubeId": "",
+    "audioUrl": "",
+    "audioDuration": ""
    }
   }
  },
@@ -6140,6 +6435,11 @@ window.CHAPTER_CONTENT = {
      "Préconisation stratégique justifiée",
      "Limites et conditions de mise en œuvre"
     ]
+   },
+   "media": {
+    "youtubeId": "",
+    "audioUrl": "",
+    "audioDuration": ""
    }
   },
   "ch02": {
@@ -6242,6 +6542,11 @@ window.CHAPTER_CONTENT = {
      "Préconisation stratégique justifiée",
      "Limites et conditions de mise en œuvre"
     ]
+   },
+   "media": {
+    "youtubeId": "",
+    "audioUrl": "",
+    "audioDuration": ""
    }
   },
   "ch03": {
@@ -6344,6 +6649,11 @@ window.CHAPTER_CONTENT = {
      "Préconisation stratégique justifiée",
      "Limites et conditions de mise en œuvre"
     ]
+   },
+   "media": {
+    "youtubeId": "",
+    "audioUrl": "",
+    "audioDuration": ""
    }
   },
   "ch04": {
@@ -6446,6 +6756,11 @@ window.CHAPTER_CONTENT = {
      "Préconisation stratégique justifiée",
      "Limites et conditions de mise en œuvre"
     ]
+   },
+   "media": {
+    "youtubeId": "",
+    "audioUrl": "",
+    "audioDuration": ""
    }
   },
   "ch05": {
@@ -6548,6 +6863,11 @@ window.CHAPTER_CONTENT = {
      "Préconisation stratégique justifiée",
      "Limites et conditions de mise en œuvre"
     ]
+   },
+   "media": {
+    "youtubeId": "",
+    "audioUrl": "",
+    "audioDuration": ""
    }
   },
   "ch06": {
@@ -6650,6 +6970,11 @@ window.CHAPTER_CONTENT = {
      "Préconisation stratégique justifiée",
      "Limites et conditions de mise en œuvre"
     ]
+   },
+   "media": {
+    "youtubeId": "",
+    "audioUrl": "",
+    "audioDuration": ""
    }
   },
   "ch07": {
@@ -6752,6 +7077,11 @@ window.CHAPTER_CONTENT = {
      "Préconisation stratégique justifiée",
      "Limites et conditions de mise en œuvre"
     ]
+   },
+   "media": {
+    "youtubeId": "",
+    "audioUrl": "",
+    "audioDuration": ""
    }
   },
   "ch08": {
@@ -6854,6 +7184,11 @@ window.CHAPTER_CONTENT = {
      "Préconisation stratégique justifiée",
      "Limites et conditions de mise en œuvre"
     ]
+   },
+   "media": {
+    "youtubeId": "",
+    "audioUrl": "",
+    "audioDuration": ""
    }
   },
   "ch09": {
@@ -6956,6 +7291,11 @@ window.CHAPTER_CONTENT = {
      "Préconisation stratégique justifiée",
      "Limites et conditions de mise en œuvre"
     ]
+   },
+   "media": {
+    "youtubeId": "",
+    "audioUrl": "",
+    "audioDuration": ""
    }
   },
   "ch10": {
@@ -7058,6 +7398,11 @@ window.CHAPTER_CONTENT = {
      "Préconisation stratégique justifiée",
      "Limites et conditions de mise en œuvre"
     ]
+   },
+   "media": {
+    "youtubeId": "",
+    "audioUrl": "",
+    "audioDuration": ""
    }
   }
  },
@@ -7162,6 +7507,11 @@ window.CHAPTER_CONTENT = {
      "Illustration : fait, statistique sourcée et datée",
      "Lecture d'indicateur : indice, taux d'évolution, part en %"
     ]
+   },
+   "media": {
+    "youtubeId": "",
+    "audioUrl": "",
+    "audioDuration": ""
    }
   },
   "ch02": {
@@ -7264,6 +7614,11 @@ window.CHAPTER_CONTENT = {
      "Illustration : fait, statistique sourcée et datée",
      "Lecture d'indicateur : indice, taux d'évolution, part en %"
     ]
+   },
+   "media": {
+    "youtubeId": "",
+    "audioUrl": "",
+    "audioDuration": ""
    }
   },
   "ch03": {
@@ -7366,6 +7721,11 @@ window.CHAPTER_CONTENT = {
      "Illustration : fait, statistique sourcée et datée",
      "Lecture d'indicateur : indice, taux d'évolution, part en %"
     ]
+   },
+   "media": {
+    "youtubeId": "",
+    "audioUrl": "",
+    "audioDuration": ""
    }
   },
   "ch04": {
@@ -7468,6 +7828,11 @@ window.CHAPTER_CONTENT = {
      "Illustration : fait, statistique sourcée et datée",
      "Lecture d'indicateur : indice, taux d'évolution, part en %"
     ]
+   },
+   "media": {
+    "youtubeId": "",
+    "audioUrl": "",
+    "audioDuration": ""
    }
   },
   "ch05": {
@@ -7570,6 +7935,11 @@ window.CHAPTER_CONTENT = {
      "Illustration : fait, statistique sourcée et datée",
      "Lecture d'indicateur : indice, taux d'évolution, part en %"
     ]
+   },
+   "media": {
+    "youtubeId": "",
+    "audioUrl": "",
+    "audioDuration": ""
    }
   },
   "ch06": {
@@ -7672,6 +8042,11 @@ window.CHAPTER_CONTENT = {
      "Illustration : fait, statistique sourcée et datée",
      "Lecture d'indicateur : indice, taux d'évolution, part en %"
     ]
+   },
+   "media": {
+    "youtubeId": "",
+    "audioUrl": "",
+    "audioDuration": ""
    }
   }
  },
@@ -7776,6 +8151,11 @@ window.CHAPTER_CONTENT = {
      "Mineure : application de la règle aux faits",
      "Solution juridique (conclusion motivée)"
     ]
+   },
+   "media": {
+    "youtubeId": "",
+    "audioUrl": "",
+    "audioDuration": ""
    }
   },
   "ch02": {
@@ -7878,6 +8258,11 @@ window.CHAPTER_CONTENT = {
      "Mineure : application de la règle aux faits",
      "Solution juridique (conclusion motivée)"
     ]
+   },
+   "media": {
+    "youtubeId": "",
+    "audioUrl": "",
+    "audioDuration": ""
    }
   },
   "ch03": {
@@ -7980,6 +8365,11 @@ window.CHAPTER_CONTENT = {
      "Mineure : application de la règle aux faits",
      "Solution juridique (conclusion motivée)"
     ]
+   },
+   "media": {
+    "youtubeId": "",
+    "audioUrl": "",
+    "audioDuration": ""
    }
   },
   "ch04": {
@@ -8082,6 +8472,11 @@ window.CHAPTER_CONTENT = {
      "Mineure : application de la règle aux faits",
      "Solution juridique (conclusion motivée)"
     ]
+   },
+   "media": {
+    "youtubeId": "",
+    "audioUrl": "",
+    "audioDuration": ""
    }
   },
   "ch05": {
@@ -8184,6 +8579,11 @@ window.CHAPTER_CONTENT = {
      "Mineure : application de la règle aux faits",
      "Solution juridique (conclusion motivée)"
     ]
+   },
+   "media": {
+    "youtubeId": "",
+    "audioUrl": "",
+    "audioDuration": ""
    }
   },
   "ch06": {
@@ -8286,6 +8686,11 @@ window.CHAPTER_CONTENT = {
      "Mineure : application de la règle aux faits",
      "Solution juridique (conclusion motivée)"
     ]
+   },
+   "media": {
+    "youtubeId": "",
+    "audioUrl": "",
+    "audioDuration": ""
    }
   },
   "ch07": {
@@ -8388,6 +8793,11 @@ window.CHAPTER_CONTENT = {
      "Mineure : application de la règle aux faits",
      "Solution juridique (conclusion motivée)"
     ]
+   },
+   "media": {
+    "youtubeId": "",
+    "audioUrl": "",
+    "audioDuration": ""
    }
   },
   "ch08": {
@@ -8490,6 +8900,11 @@ window.CHAPTER_CONTENT = {
      "Mineure : application de la règle aux faits",
      "Solution juridique (conclusion motivée)"
     ]
+   },
+   "media": {
+    "youtubeId": "",
+    "audioUrl": "",
+    "audioDuration": ""
    }
   },
   "ch09": {
@@ -8592,6 +9007,11 @@ window.CHAPTER_CONTENT = {
      "Mineure : application de la règle aux faits",
      "Solution juridique (conclusion motivée)"
     ]
+   },
+   "media": {
+    "youtubeId": "",
+    "audioUrl": "",
+    "audioDuration": ""
    }
   },
   "ch10": {
@@ -8694,6 +9114,11 @@ window.CHAPTER_CONTENT = {
      "Mineure : application de la règle aux faits",
      "Solution juridique (conclusion motivée)"
     ]
+   },
+   "media": {
+    "youtubeId": "",
+    "audioUrl": "",
+    "audioDuration": ""
    }
   }
  },
@@ -8798,6 +9223,11 @@ window.CHAPTER_CONTENT = {
      "Illustration : fait, statistique sourcée et datée",
      "Lecture d'indicateur : indice, taux d'évolution, part en %"
     ]
+   },
+   "media": {
+    "youtubeId": "",
+    "audioUrl": "",
+    "audioDuration": ""
    }
   },
   "ch02": {
@@ -8900,6 +9330,11 @@ window.CHAPTER_CONTENT = {
      "Illustration : fait, statistique sourcée et datée",
      "Lecture d'indicateur : indice, taux d'évolution, part en %"
     ]
+   },
+   "media": {
+    "youtubeId": "",
+    "audioUrl": "",
+    "audioDuration": ""
    }
   },
   "ch03": {
@@ -9002,6 +9437,11 @@ window.CHAPTER_CONTENT = {
      "Illustration : fait, statistique sourcée et datée",
      "Lecture d'indicateur : indice, taux d'évolution, part en %"
     ]
+   },
+   "media": {
+    "youtubeId": "",
+    "audioUrl": "",
+    "audioDuration": ""
    }
   },
   "ch04": {
@@ -9104,6 +9544,11 @@ window.CHAPTER_CONTENT = {
      "Illustration : fait, statistique sourcée et datée",
      "Lecture d'indicateur : indice, taux d'évolution, part en %"
     ]
+   },
+   "media": {
+    "youtubeId": "",
+    "audioUrl": "",
+    "audioDuration": ""
    }
   },
   "ch05": {
@@ -9206,6 +9651,11 @@ window.CHAPTER_CONTENT = {
      "Illustration : fait, statistique sourcée et datée",
      "Lecture d'indicateur : indice, taux d'évolution, part en %"
     ]
+   },
+   "media": {
+    "youtubeId": "",
+    "audioUrl": "",
+    "audioDuration": ""
    }
   },
   "ch06": {
@@ -9308,6 +9758,11 @@ window.CHAPTER_CONTENT = {
      "Illustration : fait, statistique sourcée et datée",
      "Lecture d'indicateur : indice, taux d'évolution, part en %"
     ]
+   },
+   "media": {
+    "youtubeId": "",
+    "audioUrl": "",
+    "audioDuration": ""
    }
   },
   "ch07": {
@@ -9410,6 +9865,11 @@ window.CHAPTER_CONTENT = {
      "Illustration : fait, statistique sourcée et datée",
      "Lecture d'indicateur : indice, taux d'évolution, part en %"
     ]
+   },
+   "media": {
+    "youtubeId": "",
+    "audioUrl": "",
+    "audioDuration": ""
    }
   },
   "ch08": {
@@ -9512,6 +9972,11 @@ window.CHAPTER_CONTENT = {
      "Illustration : fait, statistique sourcée et datée",
      "Lecture d'indicateur : indice, taux d'évolution, part en %"
     ]
+   },
+   "media": {
+    "youtubeId": "",
+    "audioUrl": "",
+    "audioDuration": ""
    }
   },
   "ch09": {
@@ -9614,6 +10079,11 @@ window.CHAPTER_CONTENT = {
      "Illustration : fait, statistique sourcée et datée",
      "Lecture d'indicateur : indice, taux d'évolution, part en %"
     ]
+   },
+   "media": {
+    "youtubeId": "",
+    "audioUrl": "",
+    "audioDuration": ""
    }
   },
   "ch10": {
@@ -9716,6 +10186,11 @@ window.CHAPTER_CONTENT = {
      "Illustration : fait, statistique sourcée et datée",
      "Lecture d'indicateur : indice, taux d'évolution, part en %"
     ]
+   },
+   "media": {
+    "youtubeId": "",
+    "audioUrl": "",
+    "audioDuration": ""
    }
   },
   "ch11": {
@@ -9818,6 +10293,11 @@ window.CHAPTER_CONTENT = {
      "Illustration : fait, statistique sourcée et datée",
      "Lecture d'indicateur : indice, taux d'évolution, part en %"
     ]
+   },
+   "media": {
+    "youtubeId": "",
+    "audioUrl": "",
+    "audioDuration": ""
    }
   },
   "ch12": {
@@ -9920,6 +10400,11 @@ window.CHAPTER_CONTENT = {
      "Illustration : fait, statistique sourcée et datée",
      "Lecture d'indicateur : indice, taux d'évolution, part en %"
     ]
+   },
+   "media": {
+    "youtubeId": "",
+    "audioUrl": "",
+    "audioDuration": ""
    }
   }
  },
@@ -10024,6 +10509,11 @@ window.CHAPTER_CONTENT = {
      "Préconisation stratégique justifiée",
      "Limites et conditions de mise en œuvre"
     ]
+   },
+   "media": {
+    "youtubeId": "",
+    "audioUrl": "",
+    "audioDuration": ""
    }
   },
   "ch02": {
@@ -10126,6 +10616,11 @@ window.CHAPTER_CONTENT = {
      "Préconisation stratégique justifiée",
      "Limites et conditions de mise en œuvre"
     ]
+   },
+   "media": {
+    "youtubeId": "",
+    "audioUrl": "",
+    "audioDuration": ""
    }
   },
   "ch03": {
@@ -10228,6 +10723,11 @@ window.CHAPTER_CONTENT = {
      "Préconisation stratégique justifiée",
      "Limites et conditions de mise en œuvre"
     ]
+   },
+   "media": {
+    "youtubeId": "",
+    "audioUrl": "",
+    "audioDuration": ""
    }
   },
   "ch04": {
@@ -10330,6 +10830,11 @@ window.CHAPTER_CONTENT = {
      "Préconisation stratégique justifiée",
      "Limites et conditions de mise en œuvre"
     ]
+   },
+   "media": {
+    "youtubeId": "",
+    "audioUrl": "",
+    "audioDuration": ""
    }
   },
   "ch05": {
@@ -10432,6 +10937,11 @@ window.CHAPTER_CONTENT = {
      "Préconisation stratégique justifiée",
      "Limites et conditions de mise en œuvre"
     ]
+   },
+   "media": {
+    "youtubeId": "",
+    "audioUrl": "",
+    "audioDuration": ""
    }
   },
   "ch06": {
@@ -10534,6 +11044,11 @@ window.CHAPTER_CONTENT = {
      "Préconisation stratégique justifiée",
      "Limites et conditions de mise en œuvre"
     ]
+   },
+   "media": {
+    "youtubeId": "",
+    "audioUrl": "",
+    "audioDuration": ""
    }
   },
   "ch07": {
@@ -10636,6 +11151,11 @@ window.CHAPTER_CONTENT = {
      "Préconisation stratégique justifiée",
      "Limites et conditions de mise en œuvre"
     ]
+   },
+   "media": {
+    "youtubeId": "",
+    "audioUrl": "",
+    "audioDuration": ""
    }
   },
   "ch08": {
@@ -10738,6 +11258,11 @@ window.CHAPTER_CONTENT = {
      "Préconisation stratégique justifiée",
      "Limites et conditions de mise en œuvre"
     ]
+   },
+   "media": {
+    "youtubeId": "",
+    "audioUrl": "",
+    "audioDuration": ""
    }
   },
   "ch09": {
@@ -10840,6 +11365,11 @@ window.CHAPTER_CONTENT = {
      "Préconisation stratégique justifiée",
      "Limites et conditions de mise en œuvre"
     ]
+   },
+   "media": {
+    "youtubeId": "",
+    "audioUrl": "",
+    "audioDuration": ""
    }
   },
   "ch10": {
@@ -10942,6 +11472,11 @@ window.CHAPTER_CONTENT = {
      "Préconisation stratégique justifiée",
      "Limites et conditions de mise en œuvre"
     ]
+   },
+   "media": {
+    "youtubeId": "",
+    "audioUrl": "",
+    "audioDuration": ""
    }
   }
  },
@@ -11046,6 +11581,11 @@ window.CHAPTER_CONTENT = {
      "Interprétation opérationnelle",
      "Décision et préconisation"
     ]
+   },
+   "media": {
+    "youtubeId": "",
+    "audioUrl": "",
+    "audioDuration": ""
    }
   },
   "ch02": {
@@ -11148,6 +11688,11 @@ window.CHAPTER_CONTENT = {
      "Interprétation opérationnelle",
      "Décision et préconisation"
     ]
+   },
+   "media": {
+    "youtubeId": "",
+    "audioUrl": "",
+    "audioDuration": ""
    }
   },
   "ch03": {
@@ -11250,6 +11795,11 @@ window.CHAPTER_CONTENT = {
      "Interprétation opérationnelle",
      "Décision et préconisation"
     ]
+   },
+   "media": {
+    "youtubeId": "",
+    "audioUrl": "",
+    "audioDuration": ""
    }
   },
   "ch04": {
@@ -11352,6 +11902,11 @@ window.CHAPTER_CONTENT = {
      "Interprétation opérationnelle",
      "Décision et préconisation"
     ]
+   },
+   "media": {
+    "youtubeId": "",
+    "audioUrl": "",
+    "audioDuration": ""
    }
   },
   "ch05": {
@@ -11454,6 +12009,11 @@ window.CHAPTER_CONTENT = {
      "Interprétation opérationnelle",
      "Décision et préconisation"
     ]
+   },
+   "media": {
+    "youtubeId": "",
+    "audioUrl": "",
+    "audioDuration": ""
    }
   },
   "ch06": {
@@ -11556,6 +12116,11 @@ window.CHAPTER_CONTENT = {
      "Interprétation opérationnelle",
      "Décision et préconisation"
     ]
+   },
+   "media": {
+    "youtubeId": "",
+    "audioUrl": "",
+    "audioDuration": ""
    }
   }
  },
@@ -11660,6 +12225,11 @@ window.CHAPTER_CONTENT = {
      "Interprétation opérationnelle",
      "Décision et préconisation"
     ]
+   },
+   "media": {
+    "youtubeId": "",
+    "audioUrl": "",
+    "audioDuration": ""
    }
   },
   "ch02": {
@@ -11762,6 +12332,11 @@ window.CHAPTER_CONTENT = {
      "Interprétation opérationnelle",
      "Décision et préconisation"
     ]
+   },
+   "media": {
+    "youtubeId": "",
+    "audioUrl": "",
+    "audioDuration": ""
    }
   },
   "ch03": {
@@ -11864,6 +12439,11 @@ window.CHAPTER_CONTENT = {
      "Interprétation opérationnelle",
      "Décision et préconisation"
     ]
+   },
+   "media": {
+    "youtubeId": "",
+    "audioUrl": "",
+    "audioDuration": ""
    }
   },
   "ch04": {
@@ -11966,6 +12546,11 @@ window.CHAPTER_CONTENT = {
      "Interprétation opérationnelle",
      "Décision et préconisation"
     ]
+   },
+   "media": {
+    "youtubeId": "",
+    "audioUrl": "",
+    "audioDuration": ""
    }
   }
  },
@@ -12070,6 +12655,11 @@ window.CHAPTER_CONTENT = {
      "Interprétation opérationnelle",
      "Décision et préconisation"
     ]
+   },
+   "media": {
+    "youtubeId": "",
+    "audioUrl": "",
+    "audioDuration": ""
    }
   },
   "ch02": {
@@ -12172,6 +12762,11 @@ window.CHAPTER_CONTENT = {
      "Interprétation opérationnelle",
      "Décision et préconisation"
     ]
+   },
+   "media": {
+    "youtubeId": "",
+    "audioUrl": "",
+    "audioDuration": ""
    }
   },
   "ch03": {
@@ -12274,6 +12869,11 @@ window.CHAPTER_CONTENT = {
      "Interprétation opérationnelle",
      "Décision et préconisation"
     ]
+   },
+   "media": {
+    "youtubeId": "",
+    "audioUrl": "",
+    "audioDuration": ""
    }
   },
   "ch04": {
@@ -12376,6 +12976,11 @@ window.CHAPTER_CONTENT = {
      "Interprétation opérationnelle",
      "Décision et préconisation"
     ]
+   },
+   "media": {
+    "youtubeId": "",
+    "audioUrl": "",
+    "audioDuration": ""
    }
   },
   "ch05": {
@@ -12478,6 +13083,11 @@ window.CHAPTER_CONTENT = {
      "Interprétation opérationnelle",
      "Décision et préconisation"
     ]
+   },
+   "media": {
+    "youtubeId": "",
+    "audioUrl": "",
+    "audioDuration": ""
    }
   }
  },
@@ -12582,6 +13192,11 @@ window.CHAPTER_CONTENT = {
      "Interprétation opérationnelle",
      "Décision et préconisation"
     ]
+   },
+   "media": {
+    "youtubeId": "",
+    "audioUrl": "",
+    "audioDuration": ""
    }
   },
   "ch02": {
@@ -12684,6 +13299,11 @@ window.CHAPTER_CONTENT = {
      "Interprétation opérationnelle",
      "Décision et préconisation"
     ]
+   },
+   "media": {
+    "youtubeId": "",
+    "audioUrl": "",
+    "audioDuration": ""
    }
   },
   "ch03": {
@@ -12786,6 +13406,11 @@ window.CHAPTER_CONTENT = {
      "Interprétation opérationnelle",
      "Décision et préconisation"
     ]
+   },
+   "media": {
+    "youtubeId": "",
+    "audioUrl": "",
+    "audioDuration": ""
    }
   },
   "ch04": {
@@ -12888,6 +13513,11 @@ window.CHAPTER_CONTENT = {
      "Interprétation opérationnelle",
      "Décision et préconisation"
     ]
+   },
+   "media": {
+    "youtubeId": "",
+    "audioUrl": "",
+    "audioDuration": ""
    }
   },
   "ch05": {
@@ -12990,6 +13620,11 @@ window.CHAPTER_CONTENT = {
      "Interprétation opérationnelle",
      "Décision et préconisation"
     ]
+   },
+   "media": {
+    "youtubeId": "",
+    "audioUrl": "",
+    "audioDuration": ""
    }
   },
   "ch06": {
@@ -13092,6 +13727,11 @@ window.CHAPTER_CONTENT = {
      "Interprétation opérationnelle",
      "Décision et préconisation"
     ]
+   },
+   "media": {
+    "youtubeId": "",
+    "audioUrl": "",
+    "audioDuration": ""
    }
   },
   "ch07": {
@@ -13194,6 +13834,11 @@ window.CHAPTER_CONTENT = {
      "Interprétation opérationnelle",
      "Décision et préconisation"
     ]
+   },
+   "media": {
+    "youtubeId": "",
+    "audioUrl": "",
+    "audioDuration": ""
    }
   },
   "ch08": {
@@ -13296,6 +13941,11 @@ window.CHAPTER_CONTENT = {
      "Interprétation opérationnelle",
      "Décision et préconisation"
     ]
+   },
+   "media": {
+    "youtubeId": "",
+    "audioUrl": "",
+    "audioDuration": ""
    }
   }
  }

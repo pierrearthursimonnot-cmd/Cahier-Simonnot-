@@ -125,15 +125,27 @@ test("Aucun résidu audio dans le socle (styles, lecteur, contenu généré)", (
   assert.ok(!/audioUrl|audioDuration/.test(read("assets/chapter-content.js")), "Aucun champ audio dans le contenu généré");
 });
 
-test("Les 22 cours complets du pilote (Terminale STMG Droit et Éco) sont embarqués et rendus", () => {
+test("Les 81 cours complets du pilote sont embarqués et rendus, par parcours", () => {
   const sandbox = { window: {} };
   vm.createContext(sandbox);
-  for (const file of ["assets/quiz-tstmg.js", "assets/chapter-content.js"]) {
+  for (const file of ["assets/quiz-tstmg.js", "assets/quiz-bts.js", "assets/quiz-1stmg.js", "assets/quiz-sup.js", "assets/quiz-ses.js", "assets/quiz-lot2-msgn.js", "assets/quiz-lot2-nego.js", "assets/quiz-lot2-wp.js", "assets/quiz-lot2-sp3s.js", "assets/quiz-lot2-paid.js", "assets/chapter-content.js"]) {
     vm.runInContext(read(file), sandbox, { filename: file });
   }
   const cc = sandbox.window.CHAPTER_CONTENT;
-  assert.equal(Object.keys(cc["tstmg-droit"]).filter((k) => cc["tstmg-droit"][k].coursComplet).length, 10);
-  assert.equal(Object.keys(cc["tstmg-eco"]).filter((k) => cc["tstmg-eco"][k].coursComplet).length, 12);
+  const attendu = {
+    "tstmg-droit": 10, "tstmg-eco": 12,
+    "1stmg-droit": 9, "1stmg-eco": 9, "1stmg-mgmt": 8,
+    "bts-cejm": 12, "bts-ndrc": 1, "bts-sam": 1, "bts-sp3s": 1,
+    "bts-ndrc-nego": 1, "bts-ndrc-wp": 3,
+    "sup-luxe": 2, "sup-strategie": 6, "ses-seconde": 6
+  };
+  let total = 0;
+  for (const [course, count] of Object.entries(attendu)) {
+    const n = Object.keys(cc[course]).filter((k) => cc[course][k].coursComplet).length;
+    assert.equal(n, count, `cours complets attendus pour ${course}`);
+    total += n;
+  }
+  assert.equal(total, 81, "81 cours complets du pilote au total");
   const chapitre = cc["tstmg-droit"].ch01;
   assert.match(chapitre.coursComplet.titre, /formation du contrat/i);
   assert.ok(chapitre.coursComplet.blocs.length >= 20, "cours magistral complet embarqué");
@@ -145,6 +157,12 @@ test("Les 22 cours complets du pilote (Terminale STMG Droit et Éco) sont embarq
     for (let i = 1; i <= count; i++) {
       const entry = cc[course][`ch${String(i).padStart(2, "0")}`].coursComplet;
       assert.ok(entry && entry.blocs.length >= 20, `cours complet insuffisant ${course}.ch${i}`);
+    }
+  }
+  for (const [course, chapters] of Object.entries(attendu)) {
+    for (const ch of Object.keys(cc[course])) {
+      const entry = cc[course][ch].coursComplet;
+      if (entry) assert.ok(entry.blocs.length >= 10, `cours complet insuffisant ${course}.${ch}`);
     }
   }
   const home = read("assets/home-v3.js");

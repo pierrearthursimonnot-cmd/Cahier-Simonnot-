@@ -10,6 +10,14 @@ Date du contrôle : 31 décembre 2026 (dernier ajout : 1er janvier 2027).
 - Contrôles exécutés : syntaxe `node --check`, suite complète des tests (dont `tests/parcours-tests.mjs` : 10 tests), audits CSS, contraste, ARIA, CSP, JSON-LD, équilibre QCM, liens externes et registre média, contrôle de dérive des fiches, kit Wix `--check`, plan de site et publication avec adresse de base.
 - Limites : aucun test dans un navigateur réel ni sur iPhone, iPad ou TBI ; les champs vidéo et audio du registre restent vides tant que le pilote n'a pas validé d'identifiants ; la page n'est pas ajoutée au précache du service worker.
 
+## Mise en page moderne et performante livrée le 1er janvier 2027
+
+- Accueil repensé en grille Bento (`assets/home-v4.js` + `assets/home-v4.css`, chargés par `index.html` en complément de `home-v3.js`, inchangé) : bannière « Reprendre ma session » à hauteur réservée de 88 px (anti-CLS), filtres instantanés par cycle (Lycée, BTS, Supérieur), tuiles de parcours avec compteur « X/N acquis » et jauge dorée de 4 px alimentée par `portail_acad_progress_v2`, repositionnées par un `MutationObserver` après chaque re-rendu des cartes. `content-visibility: auto` avec `contain-intrinsic-size` sur les tuiles, transitions coupées si `prefers-reduced-motion`.
+- Lecture dynamique : bouton « Mode classe » (TBI) masquant l'en-tête, le pied de page et la navigation, colonne centrée à 960 px, typographie agrandie, sortie par Échap ; la façade vidéo réserve son cadre 16/9 (`aspect-ratio`) pour un CLS nul au chargement de l'iframe.
+- `tests/home-v4-tests.mjs` : 7 tests (câblage de l'accueil et plafonds, cycles, cible de reprise, jauge de maîtrise, mode classe, anti-CLS).
+- Contrôles exécutés : syntaxe `node --check`, toutes les suites de tests vertes, audits CSS, contraste, ARIA, CSP, JSON-LD, équilibre QCM, liens externes et registre média, dérive des fiches, kit Wix `--check`, plan de site et publication avec adresse de base.
+- Limites inchangées : pas de test navigateur réel, médias toujours en attente d'identifiants validés par le pilote.
+
 ## Parcours manquants livrés le 1er janvier 2027
 
 Le périmètre cible du Document Maître (11 parcours, 97 chapitres, 970 QCM) est atteint dans le dépôt.

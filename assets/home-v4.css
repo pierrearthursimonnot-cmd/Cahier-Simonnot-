@@ -1,0 +1,182 @@
+/*
+ * assets/home-v4.css : mise en page Bento de l'accueil (index.html)
+ * Jetons Bleu & Or existants, hauteur réservée anti-CLS, zéro ressource externe.
+ */
+
+.home-v4-bar {
+  display: grid;
+  gap: 1rem;
+  margin-bottom: 1.4rem;
+}
+
+.reprise-banner {
+  min-height: 88px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+  background: var(--blue-deep);
+  color: #ffffff;
+  border-top: 3px solid var(--gold);
+  border-radius: var(--radius);
+  padding: 0.9rem 1.2rem;
+}
+
+.reprise-title {
+  margin: 0;
+  font-weight: 700;
+  font-size: 1.05rem;
+}
+
+.reprise-hint {
+  margin: 0;
+  font-size: 0.9rem;
+  color: #c4d3ff;
+}
+
+.reprise-link {
+  flex: none;
+}
+
+.cycle-filters {
+  display: flex;
+  gap: 0.4rem;
+  flex-wrap: wrap;
+  padding: 0.35rem;
+  border-radius: 999px;
+  background: var(--surface-soft);
+  border: 1px solid var(--border);
+  width: fit-content;
+}
+
+.cycle-filter {
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--muted);
+  border-radius: 999px;
+  padding: 0.45rem 1rem;
+  min-height: 44px;
+  font-size: 0.95rem;
+  cursor: pointer;
+}
+
+.cycle-filter.is-active {
+  background: var(--surface);
+  color: var(--ink);
+  border-color: var(--border);
+  font-weight: 600;
+}
+
+.course-grid {
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.course-card {
+  grid-column: span 2;
+  display: flex;
+  flex-direction: column;
+  contain-intrinsic-size: auto 340px;
+  content-visibility: auto;
+}
+
+.course-card.is-hidden {
+  display: none;
+}
+
+.tile-gauge {
+  height: 4px;
+  border-radius: 999px;
+  background: var(--surface-soft);
+  border: 1px solid var(--border);
+  overflow: hidden;
+  margin-top: auto;
+}
+
+.tile-gauge-fill {
+  height: 100%;
+  background: var(--gold-dark);
+  transition: width 220ms ease;
+}
+
+.tile-count {
+  display: block;
+  margin-top: 0.45rem;
+  font-size: 0.8rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--muted);
+}
+
+.hero {
+  border-radius: calc(var(--radius) + 8px);
+}
+
+.hero h1 {
+  font-size: clamp(2rem, 5.5vw, 3.2rem);
+  letter-spacing: -0.02em;
+}
+
+.hero-stats {
+  display: flex;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.hero-stats li {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 0.6rem 1rem;
+  display: flex;
+  flex-direction: column;
+  min-width: 96px;
+}
+
+.hero-stats strong {
+  font-size: 1.4rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--blue);
+}
+
+.hero-stats span {
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+@media (max-width: 1024px) {
+  .course-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .course-card,
+  .course-card[style] {
+    grid-column: span 1;
+  }
+}
+
+@media (max-width: 640px) {
+  .course-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .reprise-banner {
+    min-height: 88px;
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .reprise-link {
+    width: 100%;
+    text-align: center;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tile-gauge-fill {
+    transition: none;
+  }
+}

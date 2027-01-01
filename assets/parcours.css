@@ -147,6 +147,39 @@
   margin-bottom: 1.4rem;
 }
 
+.media-video {
+  aspect-ratio: 16 / 9;
+}
+
+.course-actions {
+  margin-top: 0.9rem;
+}
+
+body.mode-classe .site-header,
+body.mode-classe .site-footer,
+body.mode-classe .breadcrumb,
+body.mode-classe .chapter-nav {
+  display: none;
+}
+
+body.mode-classe .page-shell {
+  max-width: 960px;
+}
+
+body.mode-classe .temps-nav {
+  position: static;
+}
+
+body.mode-classe .temps-panel {
+  font-size: 1.22rem;
+  line-height: 1.68;
+}
+
+body.mode-classe .quiz-option,
+body.mode-classe .temps-tab {
+  font-size: 1.12rem;
+}
+
 @media (min-width: 900px) {
   .media-block:has(.media-video):has(.media-audio) {
     grid-template-columns: 3fr 2fr;

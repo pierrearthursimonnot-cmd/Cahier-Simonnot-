@@ -356,6 +356,7 @@
           <p class="course-lead">${chapterIds.length} chapitres et ${chapterIds.reduce((total, id) => total + bank[state.course.id][id].length, 0)} QCM locaux, seuil de maîtrise ${core.masteryThreshold}/10.</p>
           <div class="course-progress" role="progressbar" aria-valuenow="${percent}" aria-valuemin="0" aria-valuemax="100" aria-label="Chapitres maîtrisés"><div class="course-progress-fill" style="width:${percent}%"></div></div>
           <p class="course-progress-label">${done}/${chapterIds.length} chapitres maîtrisés</p>
+          <div class="course-actions"><button type="button" class="button button-secondary" id="mode-classe" aria-pressed="false">Mode classe</button></div>
         </header>
         <div class="chapter-nav">
           <button type="button" class="button button-secondary" id="chapter-prev"${index === 0 ? " disabled" : ""}>Chapitre précédent</button>
@@ -410,6 +411,13 @@
           render();
         });
       });
+      const modeButton = doc.getElementById("mode-classe");
+      if (modeButton) {
+        modeButton.addEventListener("click", () => {
+          const active = doc.body.classList.toggle("mode-classe");
+          modeButton.setAttribute("aria-pressed", String(active));
+        });
+      }
       const save = doc.getElementById("quiz-save");
       if (save) save.addEventListener("click", () => {
         const questions = quizForChapter(bank, state.course.id, state.chapterId);
@@ -425,6 +433,13 @@
     win.addEventListener("hashchange", () => {
       const hashChapter = String(win.location.hash || "").replace(/^#/, "");
       if (hashChapter && hashChapter !== state.chapterId) setChapter(hashChapter, false);
+    });
+    doc.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && doc.body.classList.contains("mode-classe")) {
+        doc.body.classList.remove("mode-classe");
+        const button = doc.getElementById("mode-classe");
+        if (button) button.setAttribute("aria-pressed", "false");
+      }
     });
 
     render();

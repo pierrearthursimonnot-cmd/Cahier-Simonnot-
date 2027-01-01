@@ -54,3 +54,38 @@ Date : 2027-01-01. Portée : fiches de révision (`bts-cejm.html`, `bts-ndrc.htm
 - **Segments scindés** : pour les couples ch07/ch09 et ch10/ch12 (CEJM) et ch01/ch02 (NDRC), l'intitulé référentiel unique a été découpé à la conjonction « et » ; chaque segment reste verbatim.
 - **Préfixe « Thème N : »** retiré des intitulés complets appliqués : il appartient au référentiel, pas à la fiche.
 - **Non bijection** : l'appariement banque → référentiel n'est pas bijectif (chapitres fusionnés, scindés ou absents). C'est constaté et assumé : la règle retenue est la fidélité du titre au contenu, pas l'alignement des rangs.
+
+## Parcours ajoutés le 1er janvier 2027 (ses-seconde, tstmg-droit, tstmg-eco)
+
+Même méthode : intitulés verbatim, dossiers Drive cités dans `docs/wix/referentiel-editorial-source.md`. Chaque chapitre de ces banques a été construit pour l'intitulé correspondant : le titre appliqué est l'intitulé complet (préfixe « Chapitre N : » retiré).
+
+| Chapitre banque | Décision | Intitulé référentiel (verbatim) | Segment retenu / motif |
+|---|---|---|---|
+| ses-seconde ch01 | Titre appliqué | Comment les économistes, les sociologues et les politistes raisonnent-ils et travaillent-ils ? | Comment les économistes, les sociologues et les politistes raisonnent-ils et travaillent-ils ? |
+| ses-seconde ch02 | Titre appliqué | Comment la richesse se crée-t-elle et se répartit-elle ? | Comment la richesse se crée-t-elle et se répartit-elle ? |
+| ses-seconde ch03 | Titre appliqué | Comment se forment les prix sur un marché ? | Comment se forment les prix sur un marché ? |
+| ses-seconde ch04 | Titre appliqué | Comment devenons-nous des acteurs sociaux ? | Comment devenons-nous des acteurs sociaux ? |
+| ses-seconde ch05 | Titre appliqué | Comment s'organise la vie politique ? | Comment s'organise la vie politique ? |
+| ses-seconde ch06 | Titre appliqué | Quelles relations entre le diplôme, l'emploi et le salaire ? | Quelles relations entre le diplôme, l'emploi et le salaire ? |
+| tstmg-droit ch01 | Titre appliqué | La formation du contrat | La formation du contrat |
+| tstmg-droit ch02 | Titre appliqué | L'exécution du contrat | L'exécution du contrat |
+| tstmg-droit ch03 | Titre appliqué | Le dommage réparable | Le dommage réparable |
+| tstmg-droit ch04 | Titre appliqué | Les différents régimes de responsabilité | Les différents régimes de responsabilité |
+| tstmg-droit ch05 | Titre appliqué | Le contrat de travail | Le contrat de travail |
+| tstmg-droit ch06 | Titre appliqué | La rupture du contrat de travail | La rupture du contrat de travail |
+| tstmg-droit ch07 | Titre appliqué | Les libertés individuelles et collectives des salariés | Les libertés individuelles et collectives des salariés |
+| tstmg-droit ch08 | Titre appliqué | L'entreprise individuelle et la société commerciale | L'entreprise individuelle et la société commerciale |
+| tstmg-droit ch09 | Titre appliqué | Le respect de la concurrence | Le respect de la concurrence |
+| tstmg-droit ch10 | Titre appliqué | Les partenariats contractuels | Les partenariats contractuels |
+| tstmg-eco ch01 | Titre appliqué | L'intervention de l'État | L'intervention de l'État |
+| tstmg-eco ch02 | Titre appliqué | Défaillances des marchés et défaillances de l'État | Défaillances des marchés et défaillances de l'État |
+| tstmg-eco ch03 | Titre appliqué | Les politiques économiques de l'État et de l'Europe | Les politiques économiques de l'État et de l'Europe |
+| tstmg-eco ch04 | Titre appliqué | Les politiques sociales | Les politiques sociales |
+| tstmg-eco ch05 | Titre appliqué | Activité et chômage | Activité et chômage |
+| tstmg-eco ch06 | Titre appliqué | L'offre et la demande de travail | L'offre et la demande de travail |
+| tstmg-eco ch07 | Titre appliqué | Politiques de l'emploi | Politiques de l'emploi |
+| tstmg-eco ch08 | Titre appliqué | Les transformations du commerce mondial | Les transformations du commerce mondial |
+| tstmg-eco ch09 | Titre appliqué | Des politiques commerciales divergentes | Des politiques commerciales divergentes |
+| tstmg-eco ch10 | Titre appliqué | Une organisation mondiale pour gérer les différends | Une organisation mondiale pour gérer les différends |
+| tstmg-eco ch11 | Titre appliqué | Les sources d'une croissance économique soutenable | Les sources d'une croissance économique soutenable |
+| tstmg-eco ch12 | Titre appliqué | La réduction de la pauvreté et le rôle de l'éducation | La réduction de la pauvreté et le rôle de l'éducation |

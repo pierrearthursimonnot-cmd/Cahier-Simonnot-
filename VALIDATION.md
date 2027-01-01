@@ -2,6 +2,14 @@
 
 Date du contrôle : 31 décembre 2026 (dernier ajout : 1er janvier 2027).
 
+## Base du site dynamique livrée le 1er janvier 2027
+
+- `cours.html?parcours=<slug>#chNN` : page de lecture dynamique couvrant les 11 parcours, construite depuis `window.QUIZ_BANK`, `assets/chapter-titles.js` et `window.MEDIA_BANK`. Aucun contenu inventé : les libellés de chapitres non sourcés restent « Chapitre NN ».
+- `assets/parcours-app.js` : moteur des 4 temps (1. Essentiel & Médias, 2. Cours, 3. Méthode & Cas, 4. Quiz 10) conforme à la charte qualité de la note de cadrage. Vidéo montée au clic via la façade `youtube-lite-rgpd.js` sur `www.youtube-nocookie.com` (CSP `frame-src` limité à cet hôte) ; lecteur vidéo et audio masqués sans rupture tant que le registre média est vide, conformément à la règle de résilience. Quiz de 10 QCM au mélange déterministe (graine `parcours/chapitre`), réponse remappée, règle affichée après validation, meilleur score enregistré via `CahiersCore.recordScore` sous `portail_acad_progress_v2` avec événement `portail:progress-updated` ; seuil de maîtrise 8/10.
+- `assets/parcours.css` : composants du lecteur, jetons Bleu & Or existants, cibles tactiles de 44 à 48 px, `prefers-reduced-motion` respecté. `assets/home-v3.js` relie chaque carte de parcours à `cours.html?parcours=<slug>`.
+- Contrôles exécutés : syntaxe `node --check`, suite complète des tests (dont `tests/parcours-tests.mjs` : 10 tests), audits CSS, contraste, ARIA, CSP, JSON-LD, équilibre QCM, liens externes et registre média, contrôle de dérive des fiches, kit Wix `--check`, plan de site et publication avec adresse de base.
+- Limites : aucun test dans un navigateur réel ni sur iPhone, iPad ou TBI ; les champs vidéo et audio du registre restent vides tant que le pilote n'a pas validé d'identifiants ; la page n'est pas ajoutée au précache du service worker.
+
 ## Parcours manquants livrés le 1er janvier 2027
 
 Le périmètre cible du Document Maître (11 parcours, 97 chapitres, 970 QCM) est atteint dans le dépôt.

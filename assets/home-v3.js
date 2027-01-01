@@ -124,6 +124,7 @@ window.addEventListener("DOMContentLoaded", () => {
         <h3>${escapeHtml(course.name)}</h3>
         <p class="course-description">${chapterIds.length} chapitres avec correction et règle pédagogique.</p>
         <div class="chapter-grid">${chapterButtons}</div>
+        <a class="course-open" href="cours.html?parcours=${escapeHtml(course.id)}">Lire le cours et ses médias</a>
       </article>`;
     }).join("");
   }
